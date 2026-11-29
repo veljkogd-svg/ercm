@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outputRoot = path.join(projectRoot, 'dist');
-const entries = ['index.html', 'styles.css', 'app.js', 'data', 'assets', '_headers'];
+const entries = ['index.html', 'styles.css', 'app.js', 'data', 'assets', 'blog', 'projekti', '_headers'];
 const manifestPath = path.join(projectRoot, '.build-files.json');
 const generatedFiles = new Set();
 let previousFiles = [];

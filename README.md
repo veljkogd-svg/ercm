@@ -2,7 +2,7 @@
 
 Responzivna prezentaciona stranica na srpskoj latinici. Čist HTML, CSS i JavaScript, bez biblioteka, CMS-a, baze podataka ili serverske aplikacije. Potreban je Node.js 20 ili noviji samo za lokalni pregled i pripremu fajlova.
 
-Fontovi Manrope (promenljiva težina od 400 do 800) i Instrument Serif italic hostuju se lokalno iz `assets/fonts/`, sa podrškom za srpsku latinicu. SIL Open Font License tekstovi nalaze se uz fontove. Posetioci ne kontaktiraju Google Fonts servere.
+Fontovi IBM Plex Sans (promenljiva težina od 400 do 700, za tekst i naslove) i IBM Plex Mono (400 i 500, za male oznake) hostuju se lokalno iz `assets/fonts/`, sa podrškom za srpsku latinicu. Licenca (SIL Open Font License) je u `assets/fonts/IBMPlex-OFL.txt`. Posetioci ne kontaktiraju Google Fonts servere.
 
 ## Lokalni pregled
 
@@ -62,18 +62,43 @@ Svaki objekat podržava sledeća polja:
 
 Fotografije smestite u `assets/`. Koristite optimizovane WebP/AVIF/JPEG fajlove i stvarne podatke. Projekat bez URL-a ne vodi na posebnu stranicu. Raspored podržava proširivanje niza.
 
+## Projekat „Pitaj pametno“ (blog)
+
+„Pitaj pametno“ je predstavljen kao projekat na dva mesta: u sekciji `#pitaj-pametno` (traka „Novi projekat“, naslov, osnovni podaci) i kao prvi unos u `data/projects.js`, pa se pojavljuje i među „Našim projektima“.
+
+Tekstovi projekta su u folderu `blog/`, jedan HTML fajl po tekstu. Novi tekst dodaješ ovako:
+
+1. Kopiraj postojeći fajl iz `blog/` (na primer `deca-i-ai.html`) pod novim imenom, malim slovima i sa crticama, bez č, ć, š, ž, đ u imenu fajla.
+2. U novom fajlu promeni `<title>`, `description`, naslov, datum, tekst i izvore.
+3. U `index.html`, u sekciji `#pitaj-pametno`, kopiraj jednu `<a class="post-card">` karticu i promeni link, naslov i opis.
+
+U tekstovima stoje samo proverljive tvrdnje: svaka brojka ima izvor na dnu teksta. Iskustva sa radionica pišu se samo ako su stvarna. Za to u svakom tekstu postoji komentar „SA NAŠIH RADIONICA“.
+
+## Stranice realizovanih projekata
+
+Detaljan opis projekta ide u folder `projekti/` (trenutno `kultura-podrske.html`). Stranica koristi iste stilove kao blog. Da bi kartica u „Našim projektima“ vodila na nju, u `data/projects.js` upiši putanju u polje `url`, na primer `'projekti/kultura-podrske.html'`.
+
+Projekat „Kultura podrške – mladi za zdravu porodicu“ je istaknut i velikim blokom na početnoj strani (`featured-project` u `index.html`). Na sajtu ne objavljujemo iznose novca iz izveštaja.
+
+## Plan za 2027.
+
+Sekcija `#plan-2027` u `index.html` prikazuje tri projekta. Dok Upravni odbor ne usvoji plan, status kaže da je plan u pripremi. Posle sednice zameni tekst kod komentara „STATUS PLANA“ (primer rečenice je u samom komentaru).
+
 ## Struktura
 
 ```text
 index.html         Sadržaj i SEO metapodaci
 styles.css         Vizuelni sistem i responzivni prikaz
 app.js             Navigacija, animacije i dinamički sadržaj
+blog/              Tekstovi projekta „Pitaj pametno“ i blog.js (traka čitanja)
+projekti/          Stranice sa detaljnim opisom realizovanih projekata
 data/site.js       Podaci radionice
 data/projects.js   Lista projekata
-assets/            Logo i ostali javni resursi
+assets/            Logo, fontovi i ostali javni resursi
 scripts/           Lokalni server i priprema za hosting
 _headers           HTTP zaglavlja za Cloudflare Pages
 dist/              Pripremljen sajt nakon build-a
+dokumenti/         Interni dokumenti (nije u gitu i ne ide na sajt)
 ```
 
 Animacije poštuju `prefers-reduced-motion` i mogu se pauzirati kružnim dugmetom u donjem levom uglu. Broj članova organizacije je 21. Kontakt, broj članova i projekti menjaju se samo prema potvrđenim podacima.

@@ -12,3 +12,6 @@ Thumbs.db
 .dev.vars*
 !.dev.vars.example
 !.env.example
+
+# interni dokumenti organizacije (ne idu na sajt ni u git)
+dokumenti/

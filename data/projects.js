@@ -11,6 +11,20 @@
 // }
 export const projects = [
   {
+    title: 'Pitaj pametno',
+    category: 'Aktuelni projekat',
+    description: 'Projekat o pametnom i bezbednom korišćenju veštačke inteligencije, iz ugla mladih, dece i porodice.',
+    url: '#pitaj-pametno', // vodi na sekciju projekta na ovoj stranici
+  },
+  {
+    title: 'Kultura podrške – mladi za zdravu porodicu',
+    // Period je privremeno sklonjen dok ne budemo imali periode za sve projekte.
+    // Da ga vratiš, obriši "//" ispred sledećeg reda:
+    // category: 'Period realizacije: decembar 2025 – jul 2026.',
+    description: 'Radionice, obuke, paneli i Forum mladih. Uz finansijsku podršku Ministarstva za brigu o porodici i demografiju.',
+    url: 'projekti/kultura-podrske.html', // posebna stranica sa opisom projekta
+  },
+  {
     title: 'Most jednakih prava',
     description: 'Gradimo most ka društvu u kome svaki mladi čovek ima ista prava i iste šanse.',
   },
@@ -25,9 +39,5 @@ export const projects = [
   {
     title: 'Izaberi zdravlje – mladi bez stresa',
     description: 'Učimo kako da sačuvamo mentalno i fizičko zdravlje i da stres savladamo na vreme.',
-  },
-  {
-    title: 'Kultura podrške mladima',
-    description: 'Stvaramo okruženje u kome se mladi osećaju saslušano, sigurno i podržano.',
   },
 ];

@@ -262,6 +262,20 @@ reducedMotion.addEventListener('change', event => {
   if (event.matches) stopMotion();
 });
 
+// Kada korisnik skroluje nadole, zaglavlje dobija senku (klasa is-scrolled u styles.css).
+const siteHeader = document.querySelector('.site-header');
+
+function updateHeaderShadow() {
+  if (window.scrollY > 20) {
+    siteHeader.classList.add('is-scrolled');
+  } else {
+    siteHeader.classList.remove('is-scrolled');
+  }
+}
+
+window.addEventListener('scroll', updateHeaderShadow);
+updateHeaderShadow();
+
 // A small scroll response keeps the hero's type connected to the growth motif.
 // Trake se pri skrolovanju naginju i razmiču kao makaze.
 const ribbonStage = document.querySelector('#project-ribbons');
