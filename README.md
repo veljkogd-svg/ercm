@@ -21,18 +21,25 @@ npm run preview
 
 Build kopira samo javne fajlove u `dist/`. Taj direktorijum sadrži sve što je potrebno za hosting. Lokalna evidencija `.build-files.json` omogućava uklanjanje starih kopija kada se izvorni fajl ukloni. Build briše samo ranije generisane fajlove, a ne nepoznate datoteke ili direktorijume.
 
-## Cloudflare Pages
+## Objavljivanje (Vercel)
 
-Postavite projekat u GitHub repozitorijum i povežite ga sa Cloudflare Pages. Koristite sledeća build podešavanja:
+Sajt je na Vercel-u, koji je povezan sa privatnim repozitorijumom `ercmpr`. Kod se čuva u dva repozitorijuma, pa posle commit-a idu dve komande:
 
-| Podešavanje | Vrednost |
-| --- | --- |
-| Framework preset | None |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory | koren ovog projekta |
+```sh
+git push origin main
+git push ercmpr main
+```
 
-Za ručno postavljanje pripremite `dist/` komandom `npm run build` i objavite njegov sadržaj. Fajl `index.html` mora ostati u korenu izlaznog direktorijuma. Detalji: [Cloudflare Pages: statički HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) i [build podešavanja](https://developers.cloudflare.com/pages/configuration/build-configuration/).
+Druga komanda objavljuje sajt: Vercel sam pokreće `npm run build` i objavljuje folder `dist` (podešeno u `vercel.json`).
+
+**Važno:** Vercel je na besplatnom (Hobby) planu, pa privatni repozitorijum prihvata samo commit-e koje potpiše vlasnik naloga, GitHub nalog `veljkogd-svg`. Zato je u ovom projektu (samo ovde, ne globalno) podešen taj potpis. Proverava se ovako:
+
+```sh
+git config user.name
+git config user.email
+```
+
+Treba da piše `veljkogd-svg` i `352119862+veljkogd-svg@users.noreply.github.com`. Ako commit potpiše drugi nalog, Vercel prikaže „Deployment Blocked“.
 
 ## Radionica i prijave
 
@@ -69,10 +76,10 @@ Fotografije smestite u `assets/`. Koristite optimizovane WebP/AVIF/JPEG fajlove 
 Tekstovi projekta su u folderu `blog/`, jedan HTML fajl po tekstu. Novi tekst dodaješ ovako:
 
 1. Kopiraj postojeći fajl iz `blog/` (na primer `deca-i-ai.html`) pod novim imenom, malim slovima i sa crticama, bez č, ć, š, ž, đ u imenu fajla.
-2. U novom fajlu promeni `<title>`, `description`, naslov, datum, tekst i izvore.
+2. U novom fajlu promeni `<title>`, `description`, naslov, vreme čitanja, tekst i izvore.
 3. U `index.html`, u sekciji `#pitaj-pametno`, kopiraj jednu `<a class="post-card">` karticu i promeni link, naslov i opis.
 
-U tekstovima stoje samo proverljive tvrdnje: svaka brojka ima izvor na dnu teksta. Iskustva sa radionica pišu se samo ako su stvarna. Za to u svakom tekstu postoji komentar „SA NAŠIH RADIONICA“.
+U tekstovima stoje samo proverljive tvrdnje: svaka brojka ima izvor na dnu teksta. Iskustva sa radionica pišu se samo ako su stvarna.
 
 ## Stranice realizovanih projekata
 
@@ -82,7 +89,7 @@ Projekat „Kultura podrške – mladi za zdravu porodicu“ je istaknut i velik
 
 ## Plan za 2027.
 
-Sekcija `#plan-2027` u `index.html` prikazuje tri projekta. Dok Upravni odbor ne usvoji plan, status kaže da je plan u pripremi. Posle sednice zameni tekst kod komentara „STATUS PLANA“ (primer rečenice je u samom komentaru).
+Sekcija `#plan-2027` u `index.html` prikazuje tri projekta, svaki sa jednom rečenicom. Iznad njih stoji traka „Plan projekata za 2027.“ (`plan-status`). Tekst u traci menjaš samo kad Upravni odbor usvoji odluku.
 
 ## Struktura
 
@@ -96,7 +103,8 @@ data/site.js       Podaci radionice
 data/projects.js   Lista projekata
 assets/            Logo, fontovi i ostali javni resursi
 scripts/           Lokalni server i priprema za hosting
-_headers           HTTP zaglavlja za Cloudflare Pages
+vercel.json        Podešavanja za Vercel (build komanda i folder dist)
+_headers           HTTP zaglavlja za staru Cloudflare kopiju (Vercel ga ne čita)
 dist/              Pripremljen sajt nakon build-a
 dokumenti/         Interni dokumenti (nije u gitu i ne ide na sajt)
 ```
