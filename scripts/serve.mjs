@@ -52,7 +52,7 @@ const server = http.createServer(async (request, response) => {
     if (parts.some((part) => part === '..' || part.startsWith('.'))) {
       return fail(response, 403, 'Pristup nije dozvoljen.');
     }
-    const allowedRootFiles = ['index.html', 'styles.css', 'app.js', 'robots.txt', 'sitemap.xml', 'favicon.ico'];
+    const allowedRootFiles = ['index.html', 'styles.css', 'app.js', 'robots.txt', 'sitemap.xml', 'google4393c7f614b64c0a.html', 'favicon.ico'];
     if (parts.length && !['assets', 'data', 'blog', 'projekti'].includes(parts[0]) && !allowedRootFiles.includes(pathname.slice(1))) {
       return fail(response, 404, 'Stranica nije pronađena.');
     }

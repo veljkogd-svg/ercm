@@ -138,6 +138,7 @@ Adresa sajta je **https://www.ercmprogres.org.rs** (adresa bez `www` automatski 
 - `sitemap.xml` je spisak svih stranica. Svaka nova stranica mora da se doda i ovde.
 - Svaka stranica u `<head>` ima `<link rel="canonical">` sa svojom punom adresom i `og:` podatke za deljenje na mrežama (sa punom adresom slike).
 - `index.html` ima podatke o organizaciji za Google (`<script type="application/ld+json">`).
+- `google4393c7f614b64c0a.html` je potvrda da je sajt naš za Google Search Console. **Ne brisati** ga i ne menjati mu sadržaj, inače Google gubi potvrdu. Nalazi se na spisku fajlova u `scripts/build.mjs`.
 
 Jednom (ručno) treba prijaviti sajt Google-u:
 

@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outputRoot = path.join(projectRoot, 'dist');
-const entries = ['index.html', 'styles.css', 'app.js', 'data', 'assets', 'blog', 'projekti', '_headers', 'robots.txt', 'sitemap.xml'];
+// google4393c7f614b64c0a.html je potvrda vlasništva za Google Search Console. Ne brisati.
+const entries = ['index.html', 'styles.css', 'app.js', 'data', 'assets', 'blog', 'projekti', '_headers', 'robots.txt', 'sitemap.xml', 'google4393c7f614b64c0a.html'];
 const manifestPath = path.join(projectRoot, '.build-files.json');
 const generatedFiles = new Set();
 let previousFiles = [];
