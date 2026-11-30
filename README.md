@@ -52,9 +52,52 @@ Podaci su u `data/site.js`:
 
 Posle promene podataka ponovo pokrenite build i objavite ažuriranje. Vidljivi statički tekst u `index.html` služi i kao sadržaj pre učitavanja JavaScripta; uskladite ga kada menjate termine ili kontakt.
 
-## Dodavanje projekata
+## Projekti kroz godine (vremenska linija i prozori)
 
-U `data/projects.js` dodajte objekte u niz `projects`. Dok je niz prazan, prikazuje se dizajnirana najava budućih projekata. Nema izmišljenih rezultata ili projekata.
+U sekciji `#projekti` u `index.html` je vremenska linija „Projekti kroz godine“ (2025. → 2026. → 2027.). Realizovani projekti su:
+
+| Projekat | Period | Podrška | Stranica |
+| --- | --- | --- | --- |
+| Most jednakih prava | mart – jun 2025. | Grad Beograd – Sekretarijat za socijalnu zaštitu | `projekti/most-jednakih-prava.html` |
+| Sport i inovacije | jul – avgust 2025. | Ministarstvo prosvete | `projekti/sport-i-inovacije.html` |
+| StudRun 2025 | jul – novembar 2025. | Ministarstvo turizma i omladine | `projekti/studrun.html` |
+| Zelena agenda za mlade | tokom 2025. | nije dostavljena | nema (kratka kartica) |
+| Izaberi zdravlje – mladi bez stresa | tokom 2025. | nije dostavljena | nema (kratka kartica) |
+| Kultura podrške | decembar 2025 – jul 2026. | Ministarstvo za brigu o porodici i demografiju | `projekti/kultura-podrske.html` |
+| Porodica kao izbor budućnosti | 1. jul – 31. avgust 2026. | Ministarstvo za brigu o porodici i demografiju | `projekti/porodica-kao-izbor-buducnosti.html` |
+| StudRun 2026 | jul – oktobar 2026. | Ministarstvo turizma i omladine | `projekti/studrun.html#studrun-2026` |
+
+StudRun 2025 i 2026 dele jednu stranicu; deo za 2026. ima `id="studrun-2026"`. Kada stigne izveštaj za 2026, u prozor `dialog-studrun-2026` dodaj rezultate.
+
+**Ko je podržao projekat ne piše na karticama.** Vidi se tek kad se klikne: u prozoru (`dialog-support`) i na stranici projekta (`project-support` i „Podrška“ u osnovnim podacima).
+
+Kako radi:
+
+- Svaka kartica (`history-card`) ima link u naslovu sa `data-dialog="id prozora"`. Klik otvara prozor (`<dialog class="project-dialog">`, na dnu `index.html`) sa kratkim opisom i dugmetom „Pročitaj ceo opis“.
+- Bez JavaScript-a (i za Google) taj link vodi pravo na stranicu projekta u folderu `projekti/`.
+- Dok se skroluje, zelena linija se puni, a tačka pored projekta „zasvetli“ kad linija stigne do nje (`updateHistory` u `app.js`). Godina levo ostaje zalepljena dok prolaze projekti te godine (`position: sticky`).
+- Naslovi kartica se sami pojavljuju i na pokretnim trakama iznad.
+
+Novi realizovan projekat dodaješ u četiri koraka:
+
+1. Kopiraj stranicu iz `projekti/` (na primer `studrun.html`), promeni ime fajla, `<title>`, `description`, canonical i `og:` adrese i tekst.
+2. U `index.html` kopiraj jedan `<li class="history-item">` i promeni datum, naziv, opis, link i `data-dialog`.
+3. Na dnu `index.html` kopiraj jedan `<dialog class="project-dialog">`, daj mu isti `id` kao u `data-dialog` i upiši podršku i rezultate.
+4. Dodaj stranicu u `sitemap.xml`.
+
+Na sajtu ne objavljujemo iznose novca, a ni brojeve učesnika iz izveštaja: rezultate pišemo rečima. Podršku ističemo formulom „Uz finansijsku podršku …“.
+
+## Od ideje do akcije (animacija u „O nama“)
+
+Na kraju sekcije `#o-nama` je traka sa četiri koraka iz opisa organizacije: Ideja → Učimo → Povezujemo se → Pravimo pomak. Dok se skroluje nadole, strelica iz logotipa putuje udesno i pali korake, a krupan slogan „Ideje pokreću · Mladi menjaju · ERCM Progres“ klizi ulevo. Kad se skroluje nagore, sve ide nazad.
+
+Sve pokreće jedna CSS promenljiva `--progress` (od 0 do 1) koju računa `updateJourney()` u `app.js`. Kada su animacije pauzirane ili isključene, strelica mirno stoji na poslednjem koraku i svi koraci su upaljeni.
+
+## Kratke kartice
+
+Zelena agenda za mlade i Izaberi zdravlje su realizovani tokom 2025, ali za njih još nemamo mesece, podršku ni izveštaj. Zato imaju kratku karticu (`history-card-short`): datum „Tokom 2025.“, naziv i jednu rečenicu, bez prozora i bez stranice. Kada stignu podaci, kartica dobija link sa `data-dialog`, „Pogledaj projekat“, prozor i stranicu u `projekti/` (koraci iznad), a klasa `history-card-short` se briše.
+
+Svi projekti su sada na vremenskoj liniji; ranija lista kartica iz `data/projects.js` je uklonjena. Nema izmišljenih rezultata ili projekata.
 
 Svaki objekat podržava sledeća polja:
 
@@ -71,7 +114,7 @@ Fotografije smestite u `assets/`. Koristite optimizovane WebP/AVIF/JPEG fajlove 
 
 ## Projekat „Pitaj pametno“ (blog)
 
-„Pitaj pametno“ je predstavljen kao projekat na dva mesta: u sekciji `#pitaj-pametno` (traka „Novi projekat“, naslov, osnovni podaci) i kao prvi unos u `data/projects.js`, pa se pojavljuje i među „Našim projektima“.
+„Pitaj pametno“ je predstavljen kao projekat na dva mesta: u sekciji `#pitaj-pametno` (traka „Novi projekat“, naslov, osnovni podaci) i kao tamna kartica „U toku“ za 2026. na vremenskoj liniji u „Našim projektima“.
 
 Tekstovi projekta su u folderu `blog/`, jedan HTML fajl po tekstu. Novi tekst dodaješ ovako:
 
@@ -83,9 +126,25 @@ U tekstovima stoje samo proverljive tvrdnje: svaka brojka ima izvor na dnu tekst
 
 ## Stranice realizovanih projekata
 
-Detaljan opis projekta ide u folder `projekti/` (trenutno `kultura-podrske.html`). Stranica koristi iste stilove kao blog. Da bi kartica u „Našim projektima“ vodila na nju, u `data/projects.js` upiši putanju u polje `url`, na primer `'projekti/kultura-podrske.html'`.
+Detaljan opis projekta ide u folder `projekti/`. Stranica koristi iste stilove kao blog. Stranice su povezane linkom „Sledeći projekat“ na dnu: Most jednakih prava → Sport i inovacije → StudRun → Kultura podrške → Porodica kao izbor budućnosti → Pitaj pametno.
 
-Projekat „Kultura podrške – mladi za zdravu porodicu“ je istaknut i velikim blokom na početnoj strani (`featured-project` u `index.html`). Na sajtu ne objavljujemo iznose novca iz izveštaja.
+Tekst za „Porodica kao izbor budućnosti“ je **okvirni**: napisan je prema nazivu projekta (ciljevi i teme, bez rezultata). Kada stigne izveštaj, proveri ga i dopuni rezultatima, i na stranici i u prozoru `dialog-porodica`.
+
+## Google i SEO
+
+Adresa sajta je **https://www.ercmprogres.org.rs** (adresa bez `www` automatski vodi na nju).
+
+- `robots.txt` kaže pretraživačima da smeju da čitaju ceo sajt i gde je spisak stranica.
+- `sitemap.xml` je spisak svih stranica. Svaka nova stranica mora da se doda i ovde.
+- Svaka stranica u `<head>` ima `<link rel="canonical">` sa svojom punom adresom i `og:` podatke za deljenje na mrežama (sa punom adresom slike).
+- `index.html` ima podatke o organizaciji za Google (`<script type="application/ld+json">`).
+
+Jednom (ručno) treba prijaviti sajt Google-u:
+
+1. Otvori [Google Search Console](https://search.google.com/search-console) i dodaj sajt `https://www.ercmprogres.org.rs`.
+2. Potvrdi da je sajt vaš (najlakše preko DNS zapisa kod registra domena ili HTML oznake koju Google da).
+3. U meniju „Sitemaps“ upiši `sitemap.xml` i pošalji.
+4. Za novu stranicu možeš u polje na vrhu upisati njenu adresu i kliknuti „Request indexing“.
 
 ## Plan za 2027.
 
@@ -100,9 +159,10 @@ app.js             Navigacija, animacije i dinamički sadržaj
 blog/              Tekstovi projekta „Pitaj pametno“ i blog.js (traka čitanja)
 projekti/          Stranice sa detaljnim opisom realizovanih projekata
 data/site.js       Podaci radionice
-data/projects.js   Lista projekata
 assets/            Logo, fontovi i ostali javni resursi
 scripts/           Lokalni server i priprema za hosting
+robots.txt         Pravila za pretraživače
+sitemap.xml        Spisak svih stranica za Google
 vercel.json        Podešavanja za Vercel (build komanda i folder dist)
 _headers           HTTP zaglavlja za staru Cloudflare kopiju (Vercel ga ne čita)
 dist/              Pripremljen sajt nakon build-a
@@ -111,4 +171,4 @@ dokumenti/         Interni dokumenti (nije u gitu i ne ide na sajt)
 
 Animacije poštuju `prefers-reduced-motion` i mogu se pauzirati kružnim dugmetom u donjem levom uglu. Broj članova organizacije je 21. Kontakt, broj članova i projekti menjaju se samo prema potvrđenim podacima.
 
-Godina, datumi i kontakt su već uneti. Vreme početka i Zoom link nisu dostavljeni i nisu izmišljeni. Kada bude poznat konačni domen, postavite apsolutnu adresu za `og:image` i dodajte canonical URL u `index.html`.
+Godina, datumi i kontakt su već uneti. Vreme početka i Zoom link nisu dostavljeni i nisu izmišljeni.

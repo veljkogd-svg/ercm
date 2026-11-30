@@ -4,13 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b28">
-  <meta name="description" content="ERCM Progres. Prostor za znanje, razvoj i nove prilike za mlade. Projekat Pitaj pametno o bezbednom korišćenju veštačke inteligencije i online LinkedIn i CV radionica 2027.">
+  <!-- Naslov i opis su ono što Google prikazuje u rezultatima pretrage.
+       Naslov do oko 60 znakova, opis do oko 160 znakova. -->
+  <title>ERCM Progres · Organizacija za mlade iz Beograda</title>
+  <meta name="description" content="ERCM Progres je organizacija iz Beograda koja kroz projekte, radionice i kampanje podstiče mlade na znanje, zdrav život i aktivizam. Pogledaj naše projekte.">
+  <!-- Canonical: jedna "prava" adresa ove stranice, da Google ne broji iste stranice dvaput. -->
+  <link rel="canonical" href="https://www.ercmprogres.org.rs/">
+  <!-- og: podaci se koriste kada neko podeli link na Facebook-u, LinkedIn-u ili WhatsApp-u. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sr_RS">
+  <meta property="og:site_name" content="ERCM Progres">
   <meta property="og:title" content="ERCM Progres. Ideje pokreću. Mladi menjaju.">
-  <meta property="og:description" content="Projekat Pitaj pametno: kako mladi i porodice mogu pametno i bezbedno da koriste veštačku inteligenciju.">
-  <meta property="og:image" content="/assets/ercm-progres-logo.png">
-  <title>ERCM Progres. Ideje pokreću. Mladi menjaju.</title>
+  <meta property="og:description" content="Organizacija iz Beograda koja za mlade organizuje projekte, radionice i kampanje o zdravlju, jednakim pravima, porodici, sportu i novim tehnologijama.">
+  <meta property="og:url" content="https://www.ercmprogres.org.rs/">
+  <meta property="og:image" content="https://www.ercmprogres.org.rs/assets/ercm-progres-logo.png">
+  <!-- Podaci o organizaciji za Google (JSON-LD). Posetioci ih ne vide, Google ih čita. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "ERCM Progres",
+    "alternateName": "Edukativni-razvojni centar za mlade Progres",
+    "url": "https://www.ercmprogres.org.rs/",
+    "logo": "https://www.ercmprogres.org.rs/assets/ercm-progres-logo.png",
+    "email": "ercmprogres@gmail.com",
+    "description": "Organizacija iz Beograda koja za mlade organizuje radionice, obuke i projekte o zdravlju, jednakim pravima, porodici, sportu i novim tehnologijama.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Beograd",
+      "addressCountry": "RS"
+    }
+  }
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
@@ -18,6 +43,8 @@
 </head>
 <body>
   <a class="skip-link" href="#sadrzaj">Pređi na sadržaj</a>
+  <!-- Tanka traka na vrhu: koliko je stranice pređeno. Širinu menja app.js. -->
+  <div class="reading-progress page-progress" aria-hidden="true"></div>
 
   <!-- ===== ZAGLAVLJE ===== -->
   <header class="site-header">
@@ -27,7 +54,7 @@
           <i class="status-dot" aria-hidden="true"></i>
           <span>PRIJAVE SU OTVORENE <span class="announcement-divider">/</span> <strong>LinkedIn & CV</strong></span>
         </span>
-        <span class="announcement-dates">24. januar & 21. februar 2027. <span>· Online / Zoom</span></span>
+        <span class="announcement-dates">24. januar i 21. februar 2027. <span>· Online / Zoom</span></span>
         <span class="announcement-action">
           <span class="registration-count"><b data-registration-count>17</b> prijava</span>
           <a href="mailto:ercmprogres@gmail.com?subject=Prijava%20za%20LinkedIn%20i%20CV%20radionicu" data-register>Prijavi se <span aria-hidden="true">↗</span></a>
@@ -48,7 +75,7 @@
         <a href="#timovi">Timovi</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
-      <a class="nav-cta" href="#radionica">Napravi prvi korak <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#radionica">Radionica 2027 <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Otvori meni"><span></span><span></span></button>
     </div>
   </header>
@@ -88,7 +115,7 @@
         <a class="hero-workshop" href="#radionica">
           <span class="workshop-mini-icon" aria-hidden="true">in<span>+</span></span>
           <span>
-            <small>TVOJ SLEDEĆI KORAK</small>
+            <small>ONLINE RADIONICA</small>
             <strong>LinkedIn & CV radionica</strong>
             <span>24. januar / 21. februar 2027. · Zoom</span>
           </span>
@@ -97,7 +124,7 @@
       </div>
 
       <div class="hero-bottom">
-        <p>Stvaramo prostor za znanje,<br>razvoj i nove prilike.</p>
+        <p>Organizacija iz Beograda koja<br>pravi projekte i radionice za mlade.</p>
         <a href="#o-nama" class="scroll-cue"><span>UPOZNAJ PROGRES</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
         <div class="hero-news">
           <a href="#pitaj-pametno"><b>Novi projekat:</b> #PitajPametno</a>
@@ -108,13 +135,15 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>ZNANJE KOJE POKREĆE</span><span class="ticker-star">•</span>
-        <span>ENERGIJA KOJA POVEZUJE</span><span class="ticker-star">•</span>
-        <span>IDEJE KOJE RASTU</span><span class="ticker-star">•</span>
+        <span>ZDRAV ŽIVOT</span><span class="ticker-star">•</span>
+        <span>JEDNAKA PRAVA</span><span class="ticker-star">•</span>
+        <span>ŽIVOTNA SREDINA</span><span class="ticker-star">•</span>
+        <span>SPORT</span><span class="ticker-star">•</span>
         <span>#PITAJPAMETNO</span><span class="ticker-star">•</span>
-        <span>ZNANJE KOJE POKREĆE</span><span class="ticker-star">•</span>
-        <span>ENERGIJA KOJA POVEZUJE</span><span class="ticker-star">•</span>
-        <span>IDEJE KOJE RASTU</span><span class="ticker-star">•</span>
+        <span>ZDRAV ŽIVOT</span><span class="ticker-star">•</span>
+        <span>JEDNAKA PRAVA</span><span class="ticker-star">•</span>
+        <span>ŽIVOTNA SREDINA</span><span class="ticker-star">•</span>
+        <span>SPORT</span><span class="ticker-star">•</span>
         <span>#PITAJPAMETNO</span><span class="ticker-star">•</span>
       </div>
     </div>
@@ -126,11 +155,11 @@
         <div class="about-grid">
           <div class="about-copy reveal">
             <h2 id="about-title">Prostor za<br>nove <span class="mark-word">ideje.</span></h2>
-            <p>ERCM Progres je organizacija iz Beograda koja kroz edukaciju, saradnju i društveno korisne inicijative podstiče mlade da razvijaju svoje potencijale i aktivno oblikuju budućnost.</p>
-            <a href="#oblasti" class="text-link">Upoznaj ono što nas pokreće <span aria-hidden="true">↘</span></a>
+            <p>ERCM Progres je organizacija iz Beograda koja za mlade organizuje radionice, obuke i projekte o zdravlju, jednakim pravima, porodici, sportu i novim tehnologijama.</p>
+            <a href="#oblasti" class="text-link">Oblasti kojima se bavimo <span aria-hidden="true">↘</span></a>
           </div>
           <div class="member-composition reveal">
-            <div class="member-caption"><span>Različiti ljudi.<br>Zajednička energija.</span></div>
+            <div class="member-caption"><span>Ljudi koji<br>stoje iza Progresa.</span></div>
             <div class="member-number" data-count-to="21">21</div>
             <div class="member-footer">
               <span>član organizacije</span>
@@ -138,9 +167,35 @@
             </div>
           </div>
         </div>
-        <div class="about-foot">
+      </div>
+
+      <!-- ===== OD IDEJE DO AKCIJE (animacija pri skrolu) =====
+           Dok skroluješ nadole, strelica iz logotipa putuje udesno kroz četiri koraka,
+           a krupan slogan klizi ulevo. Kad skroluješ nagore, sve ide nazad.
+           Položaj računa funkcija updateJourney() u app.js. -->
+      <div class="journey">
+        <!-- Slogan je samo ukras (aria-hidden), isti tekst je već u naslovu stranice. -->
+        <p class="journey-slogan" aria-hidden="true">IDEJE POKREĆU <span>✳</span> MLADI MENJAJU <span>✳</span> ERCM PROGRES <span>✳</span> IDEJE POKREĆU <span>✳</span> MLADI MENJAJU <span>✳</span> ERCM PROGRES <span>✳</span></p>
+
+        <div class="wrap">
           <span class="small-label">Od ideje do akcije.</span>
-          <p>Učimo. Povezujemo se. <strong>Pravimo pomak.</strong></p>
+          <div class="journey-path">
+            <!-- Strelica iz logotipa (isti oblik kao u velikoj slici na vrhu stranice). -->
+            <span class="journey-arrow" aria-hidden="true">
+              <svg viewBox="0 0 500 500" fill="none">
+                <path d="M75 341 277 139H165V61H423V319H345V207L143 409Z" fill="#173c2f" transform="translate(0 23)"/>
+                <path d="M75 341 277 139H165V61H423V319H345V207L143 409Z" fill="#91ca49"/>
+                <path d="M75 341 277 139H165V61H423L143 409Z" fill="#b9ed73"/>
+                <path d="M165 61H423L345 139H165Z" fill="#c5f38a"/>
+              </svg>
+            </span>
+            <ol class="journey-steps">
+              <li class="journey-step">Ideja</li>
+              <li class="journey-step">Učimo</li>
+              <li class="journey-step">Povezujemo se</li>
+              <li class="journey-step">Pravimo pomak</li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -150,29 +205,29 @@
       <div class="wrap">
         <div class="section-meta"><span class="eyebrow">Oblasti delovanja</span></div>
         <div class="section-heading reveal">
-          <h2 id="areas-title">Različite ideje.<br><span class="mark-word">Zajednički cilj.</span></h2>
-          <p>Biramo teme koje su važne.<br>Pokrećemo promene koje ostaju.</p>
+          <h2 id="areas-title">Teme kojima<br><span class="mark-word">se bavimo.</span></h2>
+          <p>Pet oblasti u kojima<br>radimo sa mladima.</p>
         </div>
         <div class="area-list">
           <details class="area-row reveal">
             <summary><span class="area-index">01</span><span class="area-name">Zdrav život</span><span class="area-symbol" aria-hidden="true">✳</span><span class="area-plus" aria-hidden="true">+</span></summary>
-            <div class="area-content"><p>Fizičko i mentalno zdravlje. Zdrave navike za život sa više ravnoteže i energije.</p><span class="small-label">Dobrobit počinje od nas.</span></div>
+            <div class="area-content"><p>Fizičko i mentalno zdravlje mladih, zdrave navike i kako da se izborimo sa stresom.</p><span class="small-label">Projekti: Izaberi zdravlje, Sport i inovacije</span></div>
           </details>
           <details class="area-row reveal">
             <summary><span class="area-index">02</span><span class="area-name">Društvene vrednosti</span><span class="area-symbol" aria-hidden="true">◎</span><span class="area-plus" aria-hidden="true">+</span></summary>
-            <div class="area-content"><p>Solidarnost, tolerancija i odgovornost. Zajednica u kojoj svako ima prostor da doprinese.</p><span class="small-label">Jači smo kada smo zajedno.</span></div>
+            <div class="area-content"><p>Jednaka prava, solidarnost i podrška porodici. Radimo na tome da svi mladi imaju iste šanse.</p><span class="small-label">Projekti: Most jednakih prava, Kultura podrške, Porodica kao izbor budućnosti</span></div>
           </details>
           <details class="area-row reveal">
             <summary><span class="area-index">03</span><span class="area-name">Životna sredina</span><span class="area-symbol" aria-hidden="true">✺</span><span class="area-plus" aria-hidden="true">+</span></summary>
-            <div class="area-content"><p>Razvijamo ekološku svest, odgovorno ponašanje i održive navike. Zaštita životne sredine počinje malim koracima.</p><span class="small-label">Naša planeta. Naša odgovornost.</span></div>
+            <div class="area-content"><p>Ekološka svest i održive navike. Mladi predlažu ideje i prave male korake koji čuvaju životnu sredinu.</p><span class="small-label">Projekat: Zelena agenda za mlade</span></div>
           </details>
           <details class="area-row reveal">
             <summary><span class="area-index">04</span><span class="area-name">Preduzetništvo</span><span class="area-symbol" aria-hidden="true">↗</span><span class="area-plus" aria-hidden="true">+</span></summary>
-            <div class="area-content"><p>Poslovne veštine, kreativnost i hrabrost da ideje pretvorimo u prilike.</p><span class="small-label">Od „šta ako“ do „hajde“.</span></div>
+            <div class="area-content"><p>Poslovne veštine koje mladima pomažu da nađu posao ili pokrenu nešto svoje, od pisanja CV-ja do predstavljanja na LinkedIn-u.</p><span class="small-label">Aktuelno: radionica LinkedIn i CV</span></div>
           </details>
           <details class="area-row reveal">
             <summary><span class="area-index">05</span><span class="area-name">Sport i aktivizam</span><span class="area-symbol" aria-hidden="true">↗</span><span class="area-plus" aria-hidden="true">+</span></summary>
-            <div class="area-content"><p>Rekreacija, timski duh i aktivno učešće mladih. Energiju pretvaramo u zajedničku akciju.</p><span class="small-label">Pokret koji nas povezuje.</span></div>
+            <div class="area-content"><p>Sport, rekreacija i volontiranje. Mladi zajedno organizuju sportske događaje i uključuju se u život zajednice.</p><span class="small-label">Projekat: StudRun</span></div>
           </details>
         </div>
       </div>
@@ -187,12 +242,12 @@
         </div>
         <div class="workshop-grid">
           <div class="workshop-main reveal">
-            <span class="workshop-kicker">Nova znanja. Nove prilike.</span>
-            <h2 id="workshop-title">Tvoj potencijal.<br><span class="mark-word">Tvoja sledeća</span><br>prilika.</h2>
-            <p>Predstavi ono što znaš. Pridruži nam se na online webinar radionici posvećenoj LinkedIn profilu i CV-ju.</p>
-            <div class="workshop-topics"><span>LinkedIn profil</span><span>CV koji govori za tebe</span></div>
+            <span class="workshop-kicker">Online radionica preko Zooma</span>
+            <h2 id="workshop-title">Sredi svoj<br><span class="mark-word">LinkedIn</span><br>i CV.</h2>
+            <p>Na online radionici učimo kako da napraviš LinkedIn profil i CV iz kojih poslodavac odmah vidi šta znaš i šta si radio.</p>
+            <div class="workshop-topics"><span>LinkedIn profil</span><span>Pisanje CV-ja</span></div>
             <a href="mailto:ercmprogres@gmail.com?subject=Prijava%20za%20LinkedIn%20i%20CV%20radionicu" class="button button-dark magnetic" data-register>Prijavi se za radionicu <span aria-hidden="true">↗</span></a>
-            <span class="signup-note">Prijava putem emaila. Jedan korak do novih znanja.</span>
+            <span class="signup-note">Prijava ide putem emaila.</span>
           </div>
           <div class="workshop-poster reveal">
             <div class="poster-top"><span>ERCM PROGRES<br>WEBINAR / RADIONICA</span><span class="poster-spark" aria-hidden="true">✳</span></div>
@@ -210,38 +265,138 @@
       </div>
     </section>
 
-    <!-- ===== NAŠI PROJEKTI (lista dolazi iz data/projects.js) ===== -->
+    <!-- ===== NAŠI PROJEKTI (svi projekti su na vremenskoj liniji ispod) ===== -->
     <section class="projects section-pad" id="projekti" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-meta"><span class="eyebrow">Naši projekti</span></div>
         <div class="section-heading reveal">
           <h2 id="projects-title">Ideje pretvaramo<br>u <span class="mark-word">dela.</span></h2>
-          <p>Projekti kroz koje zajedno<br>stvaramo promene.</p>
+          <p>Šta smo radili od 2025.<br>i šta planiramo dalje.</p>
         </div>
       </div>
       <div id="project-ribbons" class="ribbons" aria-hidden="true" hidden></div>
       <div class="wrap">
-        <!-- Istaknut realizovan projekat. Vodi na posebnu stranicu u folderu projekti/. -->
-        <a class="featured-project reveal" href="projekti/kultura-podrske.html">
-          <span class="featured-label">Period realizacije: decembar 2025 – jul 2026. · Beograd</span>
-          <h3>Kultura podrške – mladi za zdravu porodicu</h3>
-          <div class="featured-text">
-            <p>Radionice, obuke, paneli i Forum mladih.</p>
-            <span class="featured-support">Uz finansijsku podršku Ministarstva za brigu o porodici i demografiju</span>
-            <span class="post-more">Pročitaj o projektu<span aria-hidden="true">→</span></span>
+        <!-- ===== PROJEKTI KROZ GODINE (vremenska linija) =====
+             Svaki projekat ima karticu (history-card). Link u naslovu ima data-dialog="id prozora":
+             klik otvara prozor (popup) sa kratkim opisom. Prozori su na dnu ove stranice.
+             Bez JavaScript-a link vodi pravo na stranicu projekta u folderu projekti/.
+             Naslovi kartica se pojavljuju i na pokretnim trakama iznad (app.js ih sam pokupi). -->
+        <div class="history" id="realizovani">
+          <div class="history-head reveal">
+            <span class="small-label">Projekti kroz godine</span>
+            <p>Klikni na projekat i pogledaj šta smo uradili.</p>
           </div>
-        </a>
 
-        <div id="project-list" class="project-list"></div>
-        <div id="projects-empty" class="projects-empty reveal">
-          <div class="empty-graphic" aria-hidden="true"><span></span><span></span><span></span><b>↗</b></div>
-          <div>
-            <span class="small-label">Prostor za ono što dolazi</span>
-            <h3>Sledeća priča<br>tek počinje.</h3>
-            <p>Ovde ćemo deliti naše projekte i inicijative.<br>Do tada upoznaj aktuelnu radionicu.</p>
-            <a class="text-link" href="#radionica">LinkedIn & CV radionica <span aria-hidden="true">↗</span></a>
+          <!-- Jedna godina: levo velika godina, desno projekti te godine. -->
+          <div class="history-year">
+            <span class="history-year-label">2025.</span>
+            <ol class="history-list">
+              <li class="history-item">
+                <span class="history-dot" aria-hidden="true"></span>
+                <article class="history-card reveal">
+                  <span class="history-date">Mart - jun 2025.</span>
+                  <h3><a class="history-open" href="projekti/most-jednakih-prava.html" data-dialog="dialog-most">Most jednakih prava</a></h3>
+                  <p>Rodna ravnopravnost i jednake šanse za sve mlade.</p>
+                  <span class="history-more" aria-hidden="true">Pogledaj projekat <span>+</span></span>
+                </article>
+              </li>
+              <li class="history-item">
+                <span class="history-dot" aria-hidden="true"></span>
+                <article class="history-card reveal">
+                  <span class="history-date">Jul - avgust 2025.</span>
+                  <h3><a class="history-open" href="projekti/sport-i-inovacije.html" data-dialog="dialog-sport">Sport i inovacije</a></h3>
+                  <p>Savremena nastava fizičkog i zdravstvenog obrazovanja i zdrave navike učenika.</p>
+                  <span class="history-more" aria-hidden="true">Pogledaj projekat <span>+</span></span>
+                </article>
+              </li>
+              <li class="history-item">
+                <span class="history-dot" aria-hidden="true"></span>
+                <article class="history-card reveal">
+                  <span class="history-date">Jul - novembar 2025.</span>
+                  <h3><a class="history-open" href="projekti/studrun.html" data-dialog="dialog-studrun">StudRun 2025</a></h3>
+                  <p>Studentska trka koja spaja sport, zdrave navike i društvenu odgovornost.</p>
+                  <span class="history-more" aria-hidden="true">Pogledaj projekat <span>+</span></span>
+                </article>
+              </li>
+              <!-- Kratke kartice (history-card-short): za ova dva projekta još nemamo mesece,
+                   opis i izveštaj, pa nemaju prozor ni stranicu. Kad stignu podaci, dodaj
+                   link sa data-dialog, "Pogledaj projekat", prozor i stranicu, kao kod ostalih. -->
+              <li class="history-item">
+                <span class="history-dot" aria-hidden="true"></span>
+                <article class="history-card history-card-short reveal">
+                  <span class="history-date">Tokom 2025.</span>
+                  <h3>Zelena agenda za mlade</h3>
+                  <p>Mladi predlažu ideje i prave male korake koji čuvaju životnu sredinu.</p>
+                </article>
+              </li>
+              <li class="history-item">
+                <span class="history-dot" aria-hidden="true"></span>
+                <article class="history-card history-card-short reveal">
+                  <span class="history-date">Tokom 2025.</span>
+                  <h3>Izaberi zdravlje - mladi bez stresa</h3>
+                  <p>Učimo kako da sačuvamo mentalno i fizičko zdravlje i da stres savladamo na vreme.</p>
+                </article>
+              </li>
+              <li class="history-item">
+                <span class="history-dot" aria-hidden="true"></span>
+                <article class="history-card reveal">
+                  <span class="history-date">Decembar 2025 - jul 2026.</span>
+                  <h3><a class="history-open" href="projekti/kultura-podrske.html" data-dialog="dialog-kultura">Kultura podrške - mladi za zdravu porodicu</a></h3>
+                  <p>Radionice, obuke, paneli i Forum mladih za zdrave porodične odnose.</p>
+                  <span class="history-more" aria-hidden="true">Pogledaj projekat <span>+</span></span>
+                </article>
+              </li>
+            </ol>
           </div>
-          <span class="empty-footnote">IDEJE U POKRETU / ERCM PROGRES</span>
+
+          <div class="history-year">
+            <span class="history-year-label">2026.</span>
+            <ol class="history-list">
+              <li class="history-item">
+                <span class="history-dot" aria-hidden="true"></span>
+                <article class="history-card reveal">
+                  <span class="history-date">Jul - avgust 2026.</span>
+                  <h3><a class="history-open" href="projekti/porodica-kao-izbor-buducnosti.html" data-dialog="dialog-porodica">Porodica kao izbor budućnosti</a></h3>
+                  <p>Edukacija mladih o demografskim izazovima i porodici kao izboru za budućnost.</p>
+                  <span class="history-more" aria-hidden="true">Pogledaj projekat <span>+</span></span>
+                </article>
+              </li>
+              <li class="history-item">
+                <span class="history-dot" aria-hidden="true"></span>
+                <article class="history-card reveal">
+                  <span class="history-date">Jul - oktobar 2026.</span>
+                  <h3><a class="history-open" href="projekti/studrun.html#studrun-2026" data-dialog="dialog-studrun-2026">StudRun 2026</a></h3>
+                  <p>Studentska trka StudRun realizovana je i u 2026. godini.</p>
+                  <span class="history-more" aria-hidden="true">Pogledaj projekat <span>+</span></span>
+                </article>
+              </li>
+              <li class="history-item">
+                <span class="history-dot" aria-hidden="true"></span>
+                <!-- Aktuelni projekat: tamna kartica, vodi na sekciju Pitaj pametno (bez prozora). -->
+                <article class="history-card history-card-now reveal">
+                  <span class="history-date"><i class="status-dot" aria-hidden="true"></i> U toku</span>
+                  <h3><a class="history-open" href="#pitaj-pametno">Pitaj pametno</a></h3>
+                  <p>Kako veštačku inteligenciju koristiti pametno i bezbedno.</p>
+                  <span class="history-more" aria-hidden="true">Pogledaj projekat <span>↓</span></span>
+                </article>
+              </li>
+            </ol>
+          </div>
+
+          <div class="history-year">
+            <span class="history-year-label">2027.</span>
+            <ol class="history-list">
+              <li class="history-item">
+                <span class="history-dot" aria-hidden="true"></span>
+                <!-- Plan nije projekat, pa nije history-card (ne ide na pokretne trake). -->
+                <a class="history-plan reveal" href="#plan-2027">
+                  <span class="history-date">Plan</span>
+                  <strong>Sajber štit · AI u učionici · Kod za budućnost</strong>
+                  <span class="history-more">Pogledaj plan za 2027. <span aria-hidden="true">↓</span></span>
+                </a>
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -276,7 +431,7 @@
         <p class="campaign-highlight reveal">Na našim radionicama u 2025. i 2026. godini veštačka inteligencija je bila tema koja je mlade najviše zanimala.</p>
 
         <div class="campaign-intro reveal">
-          <p class="campaign-lead">Veštačka inteligencija je za mnoge mlade postala deo svakog dana: za učenje, pisanje, savete i zabavu. Zato projekat „Pitaj pametno“ nastavlja razgovore sa naših radionica: pišemo o tome kako AI koristiti pametno i bezbedno, iz ugla mladih, dece, porodice i zaštite.</p>
+          <p class="campaign-lead">Mnogi mladi danas svakodnevno koriste veštačku inteligenciju, za učenje, pisanje, savete i zabavu. Projekat „Pitaj pametno“ nastavlja razgovore koje smo o tome vodili na našim radionicama. Pišemo o tome kako AI koristiti pametno i bezbedno, iz ugla mladih, dece, porodice i zaštite.</p>
           <ul class="campaign-topics">
             <li>Kako pravilno koristiti AI</li>
             <li>Koji sajtovi i alati su bezbedni</li>
@@ -288,12 +443,12 @@
 
         <div class="post-list">
           <a class="post-card reveal" href="blog/pitaj-pametno-5-pravila.html">
-            <h3>Pitaj pametno: 5 pravila za korišćenje veštačke inteligencije</h3>
+            <h3>5 pravila za pametno korišćenje veštačke inteligencije</h3>
             <p>Kako da AI koristiš za učenje, a da ne veruješ svemu, ne deliš previše i ne upadneš u zamku.</p>
             <span class="post-more">Pročitaj tekst<span aria-hidden="true">→</span></span>
           </a>
           <a class="post-card reveal" href="blog/deca-i-ai.html">
-            <h3>Deca i AI: zabraniti, dozvoliti ili istraživati zajedno?</h3>
+            <h3>Treba li deci zabraniti veštačku inteligenciju?</h3>
             <p>Šta pravila popularnih AI alata kažu o uzrastu i kako decu uvesti u svet veštačke inteligencije korak po korak.</p>
             <span class="post-more">Pročitaj tekst<span aria-hidden="true">→</span></span>
           </a>
@@ -303,13 +458,13 @@
             <span class="post-more">Pročitaj tekst<span aria-hidden="true">→</span></span>
           </a>
           <a class="post-card reveal" href="blog/deepfake-i-prevare.html">
-            <h3>Deepfake i prevare: kako prepoznati lažno</h3>
-            <p>Lažni glas, lažni snimak, lažna poruka. Kako da proveriš pre nego što poveruješ, platiš ili podeliš.</p>
+            <h3>Kako da prepoznaš deepfake i AI prevare</h3>
+            <p>Kako da proveriš sumnjiv snimak, glas ili poruku pre nego što reaguješ.</p>
             <span class="post-more">Pročitaj tekst<span aria-hidden="true">→</span></span>
           </a>
           <a class="post-card reveal" href="blog/ai-u-svakodnevici-mladih.html">
             <h3>Kako je AI postao deo svakodnevice mladih i šta se promenilo</h3>
-            <p>Od jednog sajta do svakog telefona: vremenska linija i sedam stvari koje su se promenile.</p>
+            <p>Vremenska linija od 2022. godine do danas i sedam stvari koje su se promenile.</p>
             <span class="post-more">Pročitaj tekst<span aria-hidden="true">→</span></span>
           </a>
         </div>
@@ -359,21 +514,21 @@
       <div class="wrap">
         <div class="section-meta"><span class="eyebrow">Naši timovi</span></div>
         <div class="section-heading reveal">
-          <h2 id="team-title">Tri tima.<br><span class="mark-word">Jedna ekipa.</span></h2>
-          <p>Svako radi ono što najbolje ume.<br>Zajedno pravimo Progres.</p>
+          <h2 id="team-title">Kako smo<br><span class="mark-word">organizovani.</span></h2>
+          <p>Rad organizacije je<br>podeljen na tri tima.</p>
         </div>
         <div class="team-grid reveal">
           <article class="team-card">
             <div class="team-top"><span class="small-label">Tim 01</span><span class="team-glyph" aria-hidden="true">↗</span></div>
-            <div class="team-body"><h3>Korporativni odnosi</h3><p>Grade saradnje sa partnerima, sponzorima i institucijama.</p><span class="small-label">Partneri. Saradnja.</span></div>
+            <div class="team-body"><h3>Korporativni odnosi</h3><p>Grade saradnje sa partnerima, sponzorima i institucijama.</p></div>
           </article>
           <article class="team-card">
             <div class="team-top"><span class="small-label">Tim 02</span><span class="team-glyph" aria-hidden="true">◎</span></div>
-            <div class="team-body"><h3>Međuljudski odnosi</h3><p>Brinu o ekipi i zajednici, komunikaciji i timskom duhu.</p><span class="small-label">Ljudi. Zajednica.</span></div>
+            <div class="team-body"><h3>Međuljudski odnosi</h3><p>Brinu o ekipi i zajednici, komunikaciji i timskom duhu.</p></div>
           </article>
           <article class="team-card">
             <div class="team-top"><span class="small-label">Tim 03</span><span class="team-glyph" aria-hidden="true">&lt;/&gt;</span></div>
-            <div class="team-body"><h3>IT tim</h3><p>Prave i održavaju sajt i digitalne alate organizacije.</p><span class="small-label">Sajt. Alati.</span></div>
+            <div class="team-body"><h3>IT tim</h3><p>Prave i održavaju sajt i digitalne alate organizacije.</p></div>
           </article>
         </div>
       </div>
@@ -390,13 +545,26 @@
           </span>
         </div>
         <div class="contact-bottom">
-          <p>Imaš ideju?<br>Verujemo u snagu saradnje.</p>
+          <p>Imaš ideju ili predlog<br>za saradnju? Piši nam.</p>
           <a href="mailto:ercmprogres@gmail.com" class="email-link">ercmprogres@gmail.com <span aria-hidden="true">↗</span></a>
         </div>
         <div class="contact-workshop">
           <span><i class="status-dot" aria-hidden="true"></i> LinkedIn & CV · Zoom · 24. januar / 21. februar 2027. · <b data-registration-count>17</b> prijava</span>
           <a href="mailto:ercmprogres@gmail.com?subject=Prijava%20za%20LinkedIn%20i%20CV%20radionicu" data-register>Prijave su otvorene <span aria-hidden="true">↗</span></a>
         </div>
+      </div>
+    </section>
+    <section class="holiday-drive wrap" id="paketici" aria-labelledby="holiday-title">
+      <div class="holiday-paper" aria-hidden="true">
+        <span class="holiday-bow"></span>
+        <span class="holiday-tag">✳</span>
+      </div>
+      <div class="holiday-copy">
+        <span class="eyebrow holiday-status">Akcija je u toku</span>
+        <h2 id="holiday-title">Spakuj malo <span class="mark-word">radosti.</span></h2>
+        <p>Prikupljamo novogodišnje paketiće koje ćemo odneti u jedno od svratišta za decu. I mali poklon može detetu da ulepša praznike i pokaže da neko misli na njega.</p>
+        <p>Želiš da pošalješ paketić ili nešto za njega? Piši nam da se dogovorimo.</p>
+        <a class="button button-dark" href="mailto:ercmprogres@gmail.com?subject=Novogodi%C5%A1nji%20paketi%C4%87i">ercmprogres@gmail.com <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
@@ -413,7 +581,7 @@
   <dialog class="registration-dialog" id="registration-dialog" aria-labelledby="registration-title">
     <button class="dialog-close" aria-label="Zatvori prijavu">×</button>
     <span class="eyebrow">Online · Zoom · 2027.</span>
-    <h2 id="registration-title">Tvoj sledeći<br><span class="mark-word">korak.</span></h2>
+    <h2 id="registration-title">Prijava za<br><span class="mark-word">radionicu.</span></h2>
     <p>Prijavi se za LinkedIn i CV radionicu. Označi šta te zanima i pošalji nam email.</p>
     <fieldset>
       <legend>Zanimaju me</legend>
@@ -424,6 +592,131 @@
     <a class="button button-dark" id="registration-email" href="mailto:ercmprogres@gmail.com?subject=Prijava%20za%20LinkedIn%20i%20CV%20radionicu">Nastavi putem emaila <span aria-hidden="true">↗</span></a>
     <p class="dialog-note">Otvoriće se tvoja email aplikacija sa pripremljenom porukom. Prijava se šalje tek kada pošalješ email.</p>
     <a class="dialog-address" href="mailto:ercmprogres@gmail.com">ercmprogres@gmail.com</a>
+  </dialog>
+
+  <!-- ===== PROZORI (POPUP) SA PROJEKTIMA =====
+       Svaki prozor ima svoj id. Otvara ga kartica sa vremenske linije (data-dialog="isti id").
+       Unutrašnji div (project-dialog-inner) pokriva ceo prozor. Zato klik na tamnu pozadinu
+       zatvara prozor, a klik bilo gde unutar prozora ne (vidi app.js).
+       Novi prozor: kopiraj jedan <dialog>, promeni id, tekst i link na stranicu projekta. -->
+  <dialog class="project-dialog" id="dialog-most" aria-labelledby="dialog-most-title">
+    <div class="project-dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Zatvori">×</button>
+      <span class="eyebrow">Mart - jun 2025.</span>
+      <h2 id="dialog-most-title">Most jednakih prava</h2>
+      <p class="dialog-support">Uz finansijsku podršku Grada Beograda - Sekretarijata za socijalnu zaštitu</p>
+      <p class="dialog-lead">Projekat je razvijao principe rodne ravnopravnosti i doprinosio boljem životu mladih sa posebnim potrebama, posebno učenika i studenata.</p>
+      <span class="small-label">Najvažniji rezultati</span>
+      <ul class="dialog-results">
+        <li>Mladi su saznali zašto je rodna ravnopravnost važna.</li>
+        <li>Učesnici su naučili da prepoznaju stereotipe i da im se suprotstave.</li>
+        <li>Kampanja i medijske aktivnosti približile su javnosti značaj jednakih prava.</li>
+        <li>U zajednici je porasla svest i otvoren je prostor za dijalog.</li>
+      </ul>
+      <div class="dialog-actions">
+        <a class="button button-dark" href="projekti/most-jednakih-prava.html">Pročitaj ceo opis <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="dialog-sport" aria-labelledby="dialog-sport-title">
+    <div class="project-dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Zatvori">×</button>
+      <span class="eyebrow">Jul - avgust 2025.</span>
+      <h2 id="dialog-sport-title">Sport i inovacije - osnova razvoja fizičkog i zdravstvenog obrazovanja</h2>
+      <p class="dialog-support">Uz finansijsku podršku Ministarstva prosvete</p>
+      <p class="dialog-lead">Program je unapredio nastavu fizičkog i zdravstvenog obrazovanja. Nastavnici i vaspitači naučili su nove metode rada, a učenici su dobili aktivniju i zanimljiviju nastavu.</p>
+      <span class="small-label">Najvažniji rezultati</span>
+      <ul class="dialog-results">
+        <li>Nastavnici i vaspitači su kroz obuke, radionice i praktičan rad unapredili stručna i pedagoška znanja.</li>
+        <li>Nove nastavne metode i inovativni sportski programi postali su deo redovne nastave.</li>
+        <li>Učenici pokazuju veće interesovanje za fizičku aktivnost i pozitivniji stav prema školskom sportu i zdravim navikama.</li>
+        <li>Nastavnici i posle programa primenjuju nove pristupe, a saradnja škola i stručnjaka se nastavlja.</li>
+      </ul>
+      <div class="dialog-actions">
+        <a class="button button-dark" href="projekti/sport-i-inovacije.html">Pročitaj ceo opis <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="dialog-studrun" aria-labelledby="dialog-studrun-title">
+    <div class="project-dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Zatvori">×</button>
+      <span class="eyebrow">Jul - novembar 2025.</span>
+      <h2 id="dialog-studrun-title">StudRun 2025</h2>
+      <p class="dialog-support">Uz finansijsku podršku Ministarstva turizma i omladine</p>
+      <p class="dialog-lead">StudRun je više od trke. To je mesto susreta akademske zajednice i privrede, koje kroz sport, humanitarno delovanje i omladinski aktivizam povezuje mlade i podstiče zdrave navike i društvenu odgovornost.</p>
+      <p class="dialog-strategy">Program je usklađen sa ciljevima i merama Strategije za mlade u Republici Srbiji za period od 2023. do 2030. godine.</p>
+      <span class="small-label">Najvažniji rezultati</span>
+      <ul class="dialog-results">
+        <li>Studentska trka StudRun okupila je veliki broj studenata i mladih.</li>
+        <li>Volonteri su prošli selekciju i obuku i stekli iskustvo u organizaciji velikog sportskog događaja.</li>
+        <li>Predavanja, promocija zdravih stilova života i digitalna kampanja stigli su do studentske i šire omladinske zajednice.</li>
+        <li>Program je ponovo realizovan 2026. godine, od jula do oktobra.</li>
+      </ul>
+      <div class="dialog-actions">
+        <a class="button button-dark" href="projekti/studrun.html">Pročitaj ceo opis <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="https://www.studrun.rs" target="_blank" rel="noopener">studrun.rs <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- OKVIRNI TEKST (napisan prema nazivu projekta). Kada stigne izveštaj,
+       "Ciljevi projekta" zameni sa "Najvažniji rezultati" iz izveštaja. -->
+  <dialog class="project-dialog" id="dialog-porodica" aria-labelledby="dialog-porodica-title">
+    <div class="project-dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Zatvori">×</button>
+      <span class="eyebrow">1. jul - 31. avgust 2026.</span>
+      <h2 id="dialog-porodica-title">Porodica kao izbor budućnosti - edukacija mladih o demografskim izazovima</h2>
+      <p class="dialog-support">Uz finansijsku podršku Ministarstva za brigu o porodici i demografiju</p>
+      <p class="dialog-lead">Projekat je mladima približio demografske izazove sa kojima se naše društvo suočava i otvorio razgovor o porodici kao vrednosti i svesnom izboru za budućnost.</p>
+      <span class="small-label">Ciljevi projekta</span>
+      <ul class="dialog-results">
+        <li>Da mladi bolje razumeju demografske izazove i njihov uticaj na društvo.</li>
+        <li>Da porodicu vide kao vrednost i izbor koji se donosi svesno i odgovorno.</li>
+        <li>Da dobiju prostor da otvoreno razgovaraju o porodici i planovima za budućnost.</li>
+        <li>Da dobiju pouzdane informacije za odluke o svom životu.</li>
+      </ul>
+      <div class="dialog-actions">
+        <a class="button button-dark" href="projekti/porodica-kao-izbor-buducnosti.html">Pročitaj ceo opis <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Kad stigne izveštaj za 2026, ovde dodaj rezultate (dialog-results),
+       isto kao u prozoru za StudRun 2025 iznad. -->
+  <dialog class="project-dialog" id="dialog-studrun-2026" aria-labelledby="dialog-studrun-2026-title">
+    <div class="project-dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Zatvori">×</button>
+      <span class="eyebrow">Jul - oktobar 2026.</span>
+      <h2 id="dialog-studrun-2026-title">StudRun 2026</h2>
+      <p class="dialog-support">Uz finansijsku podršku Ministarstva turizma i omladine</p>
+      <p class="dialog-lead">Posle programa iz 2025. godine, StudRun je ponovo realizovan od jula do oktobra 2026. Program i dalje kroz sport, humanitarno delovanje i omladinski aktivizam povezuje mlade, akademsku zajednicu i privredu.</p>
+      <div class="dialog-actions">
+        <a class="button button-dark" href="projekti/studrun.html#studrun-2026">Pročitaj o StudRun-u <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="https://www.studrun.rs" target="_blank" rel="noopener">studrun.rs <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="dialog-kultura" aria-labelledby="dialog-kultura-title">
+    <div class="project-dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Zatvori">×</button>
+      <span class="eyebrow">Decembar 2025 - jul 2026. · Beograd</span>
+      <h2 id="dialog-kultura-title">Kultura podrške - mladi za zdravu porodicu</h2>
+      <p class="dialog-support">Uz finansijsku podršku Ministarstva za brigu o porodici i demografiju</p>
+      <p class="dialog-lead">Projekat je jačao porodicu kroz edukaciju mladih, roditelja i budućih roditelja, sa ciljem da gradimo zdrave i stabilne porodice zasnovane na razumevanju, poštovanju i solidarnosti.</p>
+      <span class="small-label">Šta smo radili</span>
+      <ul class="dialog-results">
+        <li>Radionice i obuke koje su vodili stručnjaci iz psihologije, pedagogije i socijalnog rada.</li>
+        <li>Panel-diskusije i okrugli stolovi mladih, roditelja i stručnjaka.</li>
+        <li>Obuka mladih volontera i završni Forum mladih i porodica.</li>
+        <li>Edukativni materijali i medijska kampanja koji ostaju i posle projekta.</li>
+      </ul>
+      <div class="dialog-actions">
+        <a class="button button-dark" href="projekti/kultura-podrske.html">Pročitaj ceo opis <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </dialog>
 </body>
 </html>

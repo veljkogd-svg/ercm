@@ -707,24 +707,6 @@ nav a.active:after {
   stroke-width: 1;
 }
 
-.about-foot {
-  border-top: 1px solid var(--line);
-  margin-top: 85px;
-  padding-top: 22px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.about-foot p {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.about-foot strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
 .areas {
   background: var(--ink);
   color: var(--paper);
@@ -1041,147 +1023,6 @@ nav a.active:after {
   font-size: 13px;
 }
 
-.projects-empty {
-  position: relative;
-  border: 1px solid var(--line);
-  min-height: 330px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 40px;
-  padding: 50px 65px;
-  background: #eef0e7;
-}
-
-.empty-graphic {
-  position: relative;
-  max-width: 270px;
-  width: 100%;
-  height: 215px;
-  justify-self: center;
-}
-
-.empty-graphic>span {
-  position: absolute;
-  width: 140px;
-  height: 140px;
-  border: 1px solid #456b49;
-  left: 20px;
-  top: 60px;
-  transform: rotate(-12deg);
-  transition: transform .6s var(--ease);
-}
-
-.empty-graphic>span:nth-child(2) {
-  left: 60px;
-  top: 30px;
-  transform: rotate(0);
-  background: #dce7cf;
-}
-
-.empty-graphic>span:nth-child(3) {
-  left: 100px;
-  top: 0;
-  transform: rotate(12deg);
-  background: var(--lime);
-}
-
-.empty-graphic b {
-  position: absolute;
-  right: 50px;
-  top: 5px;
-  font-size: 110px;
-  line-height: 1;
-  font-weight: 400;
-  transform: rotate(12deg);
-}
-
-.projects-empty:hover .empty-graphic>span:first-child {
-  transform: rotate(-19deg) translateX(-10px);
-}
-
-.projects-empty:hover .empty-graphic>span:nth-child(3) {
-  transform: rotate(19deg) translateX(10px);
-}
-
-.projects-empty h3 {
-  font-size: 39px;
-  letter-spacing: -.023em;
-  line-height: 1.15;
-  margin-top: 15px;
-}
-
-.projects-empty p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin: 20px 0;
-}
-
-.empty-footnote {
-  position: absolute;
-  bottom: 18px;
-  left: 24px;
-  font-size: 11px;
-  letter-spacing: .04em;
-  color: var(--muted);
-}
-
-.project-list {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 28px;
-}
-
-.project-item {
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 24px;
-  margin-bottom: 32px;
-}
-
-.project-visual {
-  aspect-ratio: 4/3;
-  background: #e5ecd9;
-  overflow: hidden;
-  margin-bottom: 22px;
-}
-
-.project-visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .7s var(--ease);
-  animation: project-reveal .8s var(--ease);
-}
-
-.project-item:hover img {
-  transform: scale(1.05);
-}
-
-.project-item h3 {
-  font-size: 25px;
-  letter-spacing: -.018em;
-  margin: 8px 0 14px;
-}
-
-.project-item p {
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--muted);
-}
-
-.project-item .text-link {
-  margin-top: 20px;
-}
-
-.project-placeholder {
-  height: 100%;
-  display: grid;
-  place-items: center;
-  font-size: 100px;
-  color: var(--green);
-}
-
 .contact {
   background: var(--ink);
   color: var(--paper);
@@ -1298,6 +1139,155 @@ nav a.active:after {
 .contact-workshop>a>span {
   margin-left: 20px;
   font-size: 17px;
+}
+
+/* Praznična akcija: levi deo kartice izgleda kao upakovan poklon. */
+.holiday-drive {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  margin-block: clamp(36px, 6vw, 88px);
+  border: 1px solid var(--line);
+}
+
+.holiday-paper {
+  --ribbon: #a63a34;
+  --ribbon-edge: #efaaa0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #bcdab7;
+  background-image: radial-gradient(#547c55 1px, transparent 1.5px),
+                    radial-gradient(#547c55 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+.holiday-paper::before,
+.holiday-paper::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  padding: 4px;
+  background: var(--ribbon);
+  outline: 1px dashed var(--ribbon-edge);
+  outline-offset: -4px;
+}
+
+.holiday-paper::before {
+  inset: -5px auto -5px calc(44% - 18px);
+  width: 36px;
+  box-sizing: border-box;
+}
+
+.holiday-paper::after {
+  inset: calc(49% - 18px) -5px auto;
+  height: 36px;
+  box-sizing: border-box;
+}
+
+.holiday-bow {
+  position: absolute;
+  left: 44%;
+  top: 49%;
+  width: 22px;
+  height: 23px;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  border-radius: 7px;
+  background: #cc6659;
+}
+
+.holiday-bow::before,
+.holiday-bow::after {
+  content: '';
+  position: absolute;
+  bottom: 9px;
+  width: 42px;
+  height: 21px;
+  border: 8px solid var(--ribbon);
+  border-top-color: #c2584d;
+}
+
+.holiday-bow::before {
+  right: 95%;
+  border-radius: 60% 70% 5% 65%;
+  transform: skewY(22deg);
+}
+
+.holiday-bow::after {
+  left: 95%;
+  border-radius: 70% 60% 65% 5%;
+  transform: skewY(-22deg);
+}
+
+.holiday-tag {
+  position: absolute;
+  top: calc(49% + 8px);
+  left: calc(44% - 14px);
+  width: 42px;
+  padding-block: 20px 6px;
+  transform: rotate(-30deg);
+  transform-origin: 50% 0;
+  clip-path: polygon(24% 0, 76% 0, 100% 18%, 100% 100%, 0 100%, 0 18%);
+  background: radial-gradient(circle at 50% 8px, var(--ribbon) 2px, transparent 3px), var(--paper);
+  color: var(--green);
+  font-size: 25px;
+  line-height: 1;
+  text-align: center;
+}
+
+.holiday-copy {
+  padding: clamp(24px, 4vw, 60px);
+}
+
+.holiday-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+.holiday-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.holiday-copy h2 {
+  margin-block: 12px 18px;
+  font-size: clamp(36px, 4.4vw, 64px);
+  text-wrap: balance;
+}
+
+.holiday-copy p {
+  max-width: 50ch;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.holiday-copy p + p,
+.holiday-copy .button {
+  margin-top: 16px;
+}
+
+.holiday-copy .button {
+  max-width: 100%;
+  gap: 16px;
+  padding: 12px 16px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .holiday-drive {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .holiday-paper {
+    height: 142px;
+  }
 }
 
 .footer {
@@ -1520,15 +1510,6 @@ nav a.active:after {
   }
 }
 
-@keyframes project-reveal {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-
 @media(min-width:1600px) {
   .hero-composition {
     min-height: 500px;
@@ -1632,9 +1613,6 @@ nav a.active:after {
   .contact-spark {
     font-size: 210px;
     right: 5px;
-  }
-  .projects-empty {
-    padding: 45px;
   }
   .footer {
     font-size: 11px;
@@ -1803,12 +1781,6 @@ nav a.active:after {
   .member-footer svg {
     width: 60px;
   }
-  .about-foot .small-label {
-    font-size: 11px;
-  }
-  .about-foot>p {
-    font-size: 12px;
-  }
   .area-name {
     font-size: 30px;
   }
@@ -1858,23 +1830,6 @@ nav a.active:after {
   }
   .poster-dates strong {
     font-size: 24px;
-  }
-  .projects-empty {
-    padding: 36px;
-    gap: 20px;
-  }
-  .projects-empty h3 {
-    font-size: 32px;
-  }
-  .projects-empty .small-label {
-    font-size: 11px;
-  }
-  .empty-graphic {
-    transform: scale(.85);
-    transform-origin: center;
-  }
-  .project-list {
-    grid-template-columns: repeat(2,minmax(0,1fr));
   }
   .contact-spark {
     font-size: 160px;
@@ -2109,20 +2064,6 @@ nav a.active:after {
   .member-footer svg {
     width: 77px;
   }
-  .about-foot {
-    margin-top: 43px;
-    gap: 15px;
-    align-items: flex-start;
-  }
-  .about-foot>.small-label {
-    font-size: 11px;
-  }
-  .about-foot>p {
-    font-size: 12px;
-    max-width: 160px;
-    line-height: 1.8;
-    text-align: right;
-  }
   .section-heading {
     display: block;
     margin-bottom: 35px;
@@ -2250,33 +2191,6 @@ nav a.active:after {
   }
   .poster-bottom>span:first-child {
     gap: 6px;
-  }
-  .projects-empty {
-    grid-template-columns: 1fr;
-    padding: 25px 25px 45px;
-    gap: 25px;
-  }
-  .empty-graphic {
-    transform: scale(.8);
-    height: 185px;
-    width: 250px;
-    margin-top: 5px;
-  }
-  .projects-empty h3 {
-    font-size: 35px;
-  }
-  .projects-empty p {
-    font-size: 13px;
-  }
-  .empty-footnote {
-    font-size: 5px;
-    left: 25px;
-  }
-  .project-list {
-    grid-template-columns: 1fr;
-  }
-  .project-item h3 {
-    font-size: 27px;
   }
   .contact h2 {
     font-size: 14.3vw;
@@ -2498,12 +2412,6 @@ nav a.active:after {
   .area-content>.small-label {
     font-size: 11px;
   }
-  .projects-empty .small-label {
-    font-size: 12px;
-  }
-  .empty-footnote {
-    font-size: 11px;
-  }
   .contact-workshop {
     font-size: 12px;
   }
@@ -2696,34 +2604,6 @@ nav a.active:after {
   }
 }
 
-.project-placeholder {
-  font-size: clamp(88px,10vw,140px);
-  font-weight: 700;
-  letter-spacing: -.036em;
-  color: var(--green);
-  transition: transform .7s var(--ease);
-}
-
-.project-item:nth-child(3n+2) .project-visual {
-  background: var(--lime);
-}
-
-.project-item:nth-child(3n+2) .project-placeholder {
-  color: var(--ink);
-}
-
-.project-item:nth-child(3n) .project-visual {
-  background: var(--ink);
-}
-
-.project-item:nth-child(3n) .project-placeholder {
-  color: var(--lime);
-}
-
-.project-item:hover .project-placeholder {
-  transform: scale(1.08) rotate(-3deg);
-}
-
 .motion-paused .ribbon {
   transition: none!important;
 }
@@ -2842,14 +2722,6 @@ nav a.active:after {
 
 .team-card:nth-child(2) .team-body p {
   color: #c1cfc3;
-}
-
-.team-body .small-label {
-  display: block;
-  font-size: 11px;
-  padding-top: 16px;
-  border-top: 1px solid currentColor;
-  opacity: .75;
 }
 
 @media(max-width:850px) {
@@ -3161,68 +3033,6 @@ a.post-card:hover {
 
 a.post-card:hover .post-more span {
   transform: translateX(6px);
-}
-
-/* ---------- Istaknut realizovan projekat (sekcija Naši projekti) ---------- */
-.featured-project {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: end;
-  gap: 24px 56px;
-  margin-bottom: 64px;
-  padding: 44px;
-  background: var(--ink);
-  color: var(--paper);
-}
-
-a.featured-project:hover {
-  background: #193a32;
-}
-
-/* Oznaka preko obe kolone (grid-column: 1 / -1 znači "od prve do poslednje kolone"). */
-.featured-label {
-  grid-column: 1 / -1;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
-  color: var(--lime);
-}
-
-.featured-project h3 {
-  font-size: clamp(32px, 3.6vw, 52px);
-  line-height: 1.1;
-  letter-spacing: -.02em;
-}
-
-.featured-text p {
-  margin-bottom: 18px;
-  font-size: 16px;
-  line-height: 1.7;
-  color: #c1cfc3;
-}
-
-.featured-support {
-  display: inline-block;
-  margin-bottom: 22px;
-  padding: 10px 14px;
-  border: 1px solid var(--lime);
-  color: var(--lime);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.featured-project .post-more {
-  display: block;
-}
-
-a.featured-project:hover .post-more span {
-  transform: translateX(6px);
-}
-
-@media (max-width: 850px) {
-  .featured-project {
-    grid-template-columns: 1fr;
-    padding: 32px 24px;
-  }
 }
 
 /* ---------- Stranica jednog projekta (folder projekti/) ---------- */
@@ -3963,4 +3773,592 @@ a.featured-project:hover .post-more span {
 
 .timeline .timeline-ours::before {
   background: var(--ink);
+}
+
+/* =========================================================
+   Početna strana: traka napretka i "Projekti kroz godine"
+   ========================================================= */
+
+/* Traka napretka na početnoj strani je svetlozelena, da se vidi preko tamne trake na vrhu.
+   Osnovni izgled (.reading-progress) je isti kao na blogu. */
+.page-progress {
+  background: var(--lime);
+}
+
+/* Mali naslov iznad vremenske linije (i iznad "Još naših projekata"). */
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 48px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.history-head p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Jedna godina: levo velika godina, desno projekti te godine. */
+.history-year {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
+  margin-bottom: 24px;
+}
+
+/* position: sticky: godina "stoji" na ekranu dok skroluješ kroz projekte te godine.
+   top je razmak od vrha ekrana, ispod zaglavlja sajta. */
+.history-year-label {
+  position: sticky;
+  top: calc(var(--header-height) + 40px);
+  align-self: start;
+  font-size: clamp(56px, 6vw, 96px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--green);
+}
+
+/* Lista projekata. Levo (padding-left) ostavljamo mesto za liniju i tačke. */
+.history-list {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 56px;
+  list-style: none;
+}
+
+/* Dve linije na istom mestu: ::before je siva (cela visina), ::after je zelena preko nje. */
+.history-list::before,
+.history-list::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11px;
+  width: 2px;
+  background: var(--line);
+}
+
+/* Zelena linija. Dok skroluješ, app.js menja --fill od 0 (prazna) do 1 (puna).
+   scaleY menja visinu linije, a transform-origin: top znači da raste odozgo nadole. */
+.history-list::after {
+  background: var(--green);
+  transform-origin: top;
+}
+
+.motion-ready .history-list::after {
+  transform: scaleY(var(--fill, 0));
+}
+
+.history-item {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+/* Tačka na liniji. left je negativan da bi tačka stajala tačno na liniji
+   (linija je 12px od leve ivice liste, a kartica počinje na 56px). */
+.history-dot {
+  position: absolute;
+  left: -52px;
+  top: 30px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: var(--lime);
+  transition: background .4s, transform .4s var(--ease);
+}
+
+/* Dok linija ne stigne do tačke, tačka je prazna. Kad stigne, app.js dodaje is-reached. */
+.motion-ready .history-dot {
+  background: var(--paper);
+}
+
+.motion-ready .history-dot.is-reached {
+  background: var(--lime);
+  transform: scale(1.3);
+}
+
+/* Kartica projekta. position: relative je potreban za link preko cele kartice (.history-open). */
+.history-card {
+  position: relative;
+  padding: 28px 32px 26px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  transition: background .3s;
+}
+
+.history-card:hover {
+  background: var(--lime);
+}
+
+/* Kratka kartica (projekat bez prozora i stranice) ne vodi nigde,
+   pa ne menja boju na prelaz mišem, da ne izgleda kao da može da se klikne. */
+.history-card-short:hover {
+  background: var(--paper);
+}
+
+.history-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--green);
+}
+
+.history-card h3 {
+  margin-bottom: 10px;
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+
+/* Link je u naslovu, ali se njegov ::after raširi preko cele kartice (inset: 0),
+   pa klik bilo gde na kartici radi isto što i klik na naslov. */
+.history-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.history-card p {
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Ko je podržao projekat namerno ne piše na kartici: vidi se tek u prozoru i na stranici projekta. */
+.history-more {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.history-more span {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform .3s;
+}
+
+/* Na prelaz mišem znak + se okrene. */
+.history-card:hover .history-more span {
+  transform: rotate(90deg);
+}
+
+/* Aktuelni projekat: tamna kartica. */
+.history-card-now {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.history-card-now:hover {
+  background: #193a32;
+}
+
+.history-card-now p {
+  color: #c1cfc3;
+}
+
+.history-card-now .history-date {
+  color: var(--lime);
+}
+
+.history-card-now .status-dot {
+  width: 9px;
+  height: 9px;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* Na tamnoj kartici strelica ide nadole umesto okretanja. */
+.history-card-now:hover .history-more span {
+  transform: translateY(4px);
+}
+
+/* Plan za 2027: isprekidan okvir, jer je to tek plan. */
+.history-plan {
+  display: block;
+  padding: 26px 32px;
+  border: 1px dashed var(--ink);
+  transition: background .3s;
+}
+
+.history-plan:hover {
+  background: #e9efdf;
+}
+
+.history-plan strong {
+  display: block;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.3;
+}
+
+/* Kartice uleću sa desne strane (ostali delovi sajta dolaze odozdo).
+   transition ponavlja i background, da prelaz boje na hover i dalje radi. */
+.motion-ready .history-card.reveal,
+.motion-ready .history-plan.reveal {
+  transform: translateX(60px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease), background .3s;
+}
+
+.motion-ready .history-card.reveal.is-visible,
+.motion-ready .history-plan.reveal.is-visible {
+  transform: none;
+}
+
+@media (max-width: 850px) {
+  /* Na telefonu godina stoji iznad projekata i ne lepi se. */
+  .history-year {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .history-year-label {
+    position: static;
+    font-size: 52px;
+  }
+  .history-list {
+    padding-left: 40px;
+  }
+  .history-dot {
+    left: -36px;
+  }
+  .history-card,
+  .history-plan {
+    padding: 24px 20px;
+  }
+  .motion-ready .history-card.reveal,
+  .motion-ready .history-plan.reveal {
+    transform: translateX(30px);
+  }
+}
+
+/* =========================================================
+   Prozori (popup) sa projektima
+   ========================================================= */
+.project-dialog {
+  width: min(660px, calc(100% - 32px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-top: 8px solid var(--lime);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.project-dialog::backdrop {
+  background: #08241acc;
+  backdrop-filter: blur(5px);
+}
+
+/* Unutrašnji deo ima sav razmak i sam se skroluje kad je tekst duži od ekrana.
+   Zato je klik na sam <dialog> uvek klik na tamnu pozadinu (vidi app.js). */
+.project-dialog-inner {
+  max-height: calc(100dvh - 60px);
+  overflow-y: auto;
+  padding: 44px 40px 40px;
+}
+
+/* Dok je prozor otvoren, stranica ispod se ne skroluje.
+   :has znači "html koji u sebi ima otvoren prozor projekta". */
+html:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+
+.project-dialog h2 {
+  margin: 14px 0 20px;
+  padding-right: 30px;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+
+/* Istaknuta podrška ministarstva ili grada. */
+.dialog-support {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background: var(--lime);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.dialog-lead {
+  margin-bottom: 26px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Rečenica o Strategiji za mlade (StudRun). */
+.dialog-strategy {
+  margin-bottom: 26px;
+  padding-left: 14px;
+  border-left: 3px solid var(--green);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.dialog-results {
+  margin: 12px 0 30px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.dialog-results li {
+  position: relative;
+  padding: 12px 0 12px 30px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Strelica ispred svakog rezultata. */
+.dialog-results li::before {
+  content: '↗';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+/* Animacija otvaranja: prozor iskoči odozdo, a rezultati se pojave jedan za drugim.
+   Sve je pod .motion-ready, pa se ne pokreće kad su animacije pauzirane ili isključene. */
+.motion-ready .project-dialog[open] {
+  animation: dialog-in .5s var(--ease);
+}
+
+.motion-ready .project-dialog[open]::backdrop {
+  animation: backdrop-in .4s ease;
+}
+
+.motion-ready .project-dialog[open] .dialog-results li {
+  animation: dialog-item .6s var(--ease) both;
+}
+
+.motion-ready .project-dialog[open] .dialog-results li:nth-child(1) {
+  animation-delay: .15s;
+}
+
+.motion-ready .project-dialog[open] .dialog-results li:nth-child(2) {
+  animation-delay: .25s;
+}
+
+.motion-ready .project-dialog[open] .dialog-results li:nth-child(3) {
+  animation-delay: .35s;
+}
+
+.motion-ready .project-dialog[open] .dialog-results li:nth-child(4) {
+  animation-delay: .45s;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(.97);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-item {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@media (max-width: 580px) {
+  .project-dialog-inner {
+    padding: 36px 22px 28px;
+  }
+  .dialog-actions .button {
+    width: 100%;
+  }
+}
+
+/* Link u osnovnim podacima projekta (npr. sajt studrun.rs). */
+.project-facts a {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   Od ideje do akcije (kraj sekcije "O nama")
+   Sve se pomera preko jedne promenljive: --progress (od 0 do 1).
+   Menja je app.js (updateJourney) dok skroluješ.
+   ========================================================= */
+.journey {
+  margin-top: 90px;
+  overflow: hidden; /* slogan je širi od ekrana, višak se ne vidi */
+}
+
+/* Krupan slogan u jednom redu (white-space: nowrap = bez prelamanja). */
+.journey-slogan {
+  margin-bottom: 48px;
+  white-space: nowrap;
+  font-size: clamp(54px, 9vw, 140px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+
+.journey-slogan span {
+  color: var(--green);
+}
+
+/* Slogan klizi ulevo dok skroluješ nadole (do 30% svoje širine). */
+.motion-ready .journey-slogan {
+  transform: translateX(calc(var(--progress, 0) * -30%));
+}
+
+.journey .small-label {
+  display: block;
+  color: var(--muted);
+}
+
+/* Prostor sa strelicom, linijom i četiri koraka. padding-top je mesto za strelicu. */
+.journey-path {
+  position: relative;
+  padding-top: 72px;
+}
+
+/* Dve linije na istom mestu, kao kod vremenske linije projekata: siva (::before) i zelena (::after).
+   Tačke su na sredini svake od 4 kolone, pa linija počinje na 12.5% i dugačka je 75%.
+   top: 72px (mesto za strelicu) + 9px (pola tačke) - 1px (pola debljine linije) = 80px. */
+.journey-path::before,
+.journey-path::after {
+  content: '';
+  position: absolute;
+  top: 80px;
+  left: 12.5%;
+  width: 75%;
+  height: 2px;
+  background: var(--line);
+}
+
+.journey-path::after {
+  background: var(--green);
+  transform-origin: left;
+}
+
+.motion-ready .journey-path::after {
+  transform: scaleX(var(--progress, 0));
+}
+
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Jedan korak: tačka (::before), pa ispod nje naziv. */
+.journey-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  font-size: clamp(15px, 1.8vw, 22px);
+  font-weight: 600;
+  transition: color .4s;
+}
+
+/* position + z-index: tačka stoji iznad linije, a ne ispod nje. */
+.journey-step::before {
+  content: '';
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: var(--lime);
+  transition: background .4s, transform .4s var(--ease);
+}
+
+/* Dok strelica ne stigne, korak je bled. Kad stigne, app.js dodaje is-reached. */
+.motion-ready .journey-step {
+  color: var(--muted);
+}
+
+.motion-ready .journey-step::before {
+  background: var(--paper);
+}
+
+.motion-ready .journey-step.is-reached {
+  color: var(--ink);
+}
+
+.motion-ready .journey-step.is-reached::before {
+  background: var(--lime);
+  transform: scale(1.3);
+}
+
+/* Strelica iz logotipa. Bez animacije stoji na poslednjem koraku (87.5%).
+   margin-left je minus pola širine, da sredina strelice bude tačno iznad tačke. */
+.journey-arrow {
+  position: absolute;
+  top: 0;
+  left: 87.5%;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+}
+
+/* Sa animacijom putuje od prve tačke (12.5%) do poslednje (12.5% + 75% = 87.5%). */
+.motion-ready .journey-arrow {
+  left: calc(12.5% + var(--progress, 0) * 75%);
+}
+
+.journey-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 580px) {
+  .journey {
+    margin-top: 60px;
+  }
+  .journey-slogan {
+    margin-bottom: 32px;
+  }
+  .journey-path {
+    padding-top: 52px;
+  }
+  /* 52px + 9px - 1px = 60px */
+  .journey-path::before,
+  .journey-path::after {
+    top: 60px;
+  }
+  .journey-arrow {
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+  }
+  .journey-step {
+    font-size: 13px;
+  }
 }

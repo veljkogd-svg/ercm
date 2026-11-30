@@ -1,0 +1,6 @@
+# Pravila za pretraživače (Google, Bing...).
+# Svi smeju da čitaju ceo sajt. Na dnu je adresa spiska svih stranica.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.ercmprogres.org.rs/sitemap.xml

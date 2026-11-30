@@ -23,6 +23,7 @@ const mimeTypes = {
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 const isContained = (target) => {
@@ -51,7 +52,7 @@ const server = http.createServer(async (request, response) => {
     if (parts.some((part) => part === '..' || part.startsWith('.'))) {
       return fail(response, 403, 'Pristup nije dozvoljen.');
     }
-    const allowedRootFiles = ['index.html', 'styles.css', 'app.js', 'robots.txt', 'favicon.ico'];
+    const allowedRootFiles = ['index.html', 'styles.css', 'app.js', 'robots.txt', 'sitemap.xml', 'favicon.ico'];
     if (parts.length && !['assets', 'data', 'blog', 'projekti'].includes(parts[0]) && !allowedRootFiles.includes(pathname.slice(1))) {
       return fail(response, 404, 'Stranica nije pronađena.');
     }

@@ -1,5 +1,4 @@
 import { workshop } from './data/site.js';
-import { projects } from './data/projects.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -83,7 +82,38 @@ dialog.addEventListener('click', event => {
 const dialogObserver = new MutationObserver(() => { document.documentElement.style.overflow = dialog.open ? 'hidden' : ''; });
 dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] });
 
-// Dve trake se ukrštaju i klize u suprotnim smerovima. Nazivi dolaze iz data/projects.js.
+// ----- Prozori (popup) sa projektima -----
+// Link na kartici ima data-dialog="id prozora". Klik otvara prozor umesto nove stranice.
+// Bez JavaScript-a link i dalje vodi na stranicu projekta (a Google prati taj link).
+document.querySelectorAll('[data-dialog]').forEach(link => {
+  link.addEventListener('click', event => {
+    // Ctrl/Cmd/Shift + klik ostaje običan link (na primer, otvaranje u novom tabu).
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+    const projectDialog = document.getElementById(link.dataset.dialog);
+    if (!projectDialog) return;
+
+    event.preventDefault(); // ne idi na stranicu projekta
+    projectDialog.showModal();
+  });
+});
+
+// Zatvaranje: dugme × ili klik na tamnu pozadinu. Taster Escape prozor zatvara sam.
+document.querySelectorAll('.project-dialog').forEach(projectDialog => {
+  projectDialog.querySelector('.dialog-close').addEventListener('click', () => {
+    projectDialog.close();
+  });
+
+  projectDialog.addEventListener('click', event => {
+    // Sadržaj (project-dialog-inner) pokriva ceo prozor. Zato je event.target
+    // sam <dialog> samo kada se klikne na tamnu pozadinu oko prozora.
+    if (event.target === projectDialog) {
+      projectDialog.close();
+    }
+  });
+});
+
+// Dve trake se ukrštaju i klize u suprotnim smerovima. Nazivi dolaze sa vremenske linije.
 function buildRibbons(titles) {
   const stage = document.querySelector('#project-ribbons');
   if (!stage || !titles.length) return;
@@ -118,60 +148,12 @@ function buildRibbons(titles) {
   stage.hidden = false;
 }
 
-const projectList = document.querySelector('#project-list');
-const validProjects = projects.filter(project => project && typeof project.title === 'string' && project.title.trim());
-if (validProjects.length) {
-  document.querySelector('#projects-empty').hidden = true;
-  buildRibbons(validProjects.map(project => project.title));
-  for (const [index, project] of validProjects.entries()) {
-    const article = document.createElement('article');
-    article.className = 'project-item reveal';
-    const visual = document.createElement('div');
-    visual.className = 'project-visual';
-    const imageUrl = safeWebUrl(project.image);
-    if (imageUrl) {
-      const img = document.createElement('img');
-      img.src = imageUrl;
-      img.alt = project.imageAlt || project.title;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.width = 640;
-      img.height = 480;
-      visual.append(img);
-    } else {
-      const placeholder = document.createElement('span');
-      placeholder.className = 'project-placeholder';
-      placeholder.textContent = String(index + 1).padStart(2, '0');
-      placeholder.setAttribute('aria-hidden', 'true');
-      visual.append(placeholder);
-    }
-    article.append(visual);
-    if (project.category) {
-      const category = document.createElement('span');
-      category.className = 'small-label';
-      category.textContent = project.category;
-      article.append(category);
-    }
-    const title = document.createElement('h3');
-    title.textContent = project.title;
-    article.append(title);
-    if (project.description) {
-      const description = document.createElement('p');
-      description.textContent = project.description;
-      article.append(description);
-    }
-    const projectUrl = safeWebUrl(project.url);
-    if (projectUrl) {
-      const link = document.createElement('a');
-      link.className = 'text-link';
-      link.href = projectUrl;
-      link.textContent = 'Pogledaj projekat ↗';
-      link.setAttribute('aria-label', `Pogledaj projekat: ${project.title}`);
-      article.append(link);
-    }
-    projectList.append(article);
-  }
-}
+// Nazivi za pokretne trake: naslovi kartica sa vremenske linije (index.html).
+const ribbonTitles = [];
+document.querySelectorAll('.history-card h3').forEach(heading => {
+  ribbonTitles.push(heading.textContent.trim());
+});
+buildRibbons(ribbonTitles);
 
 // Reveals are progressive enhancement: content stays visible without JavaScript.
 let revealObserver;
@@ -276,6 +258,91 @@ function updateHeaderShadow() {
 window.addEventListener('scroll', updateHeaderShadow);
 updateHeaderShadow();
 
+// Traka na vrhu pokazuje koliko je stranice pređeno (isti kod kao u blog/blog.js).
+const pageProgress = document.querySelector('.page-progress');
+
+function updatePageProgress() {
+  // Koliko je korisnik skrolovao od vrha.
+  const scrolled = window.scrollY;
+  // Koliko ukupno može da se skroluje (visina stranice minus visina ekrana).
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+
+  let percent = 0;
+  if (total > 0) {
+    percent = (scrolled / total) * 100;
+  }
+
+  pageProgress.style.width = percent + '%';
+}
+
+window.addEventListener('scroll', updatePageProgress);
+window.addEventListener('resize', updatePageProgress);
+updatePageProgress();
+
+// ----- Vremenska linija projekata -----
+// Zelena linija se puni dok skroluješ, a tačka "zasvetli" kada linija stigne do nje.
+// Granica je zamišljena linija na 60% visine ekrana: sve iznad nje je "pređeno".
+const historyLists = document.querySelectorAll('.history-list');
+const historyDots = document.querySelectorAll('.history-dot');
+
+function updateHistory() {
+  const limit = window.innerHeight * 0.6;
+
+  historyLists.forEach(list => {
+    const rect = list.getBoundingClientRect();
+    // Koliki deo liste je iznad granice: 0 = ništa, 1 = cela lista.
+    let fill = (limit - rect.top) / rect.height;
+    if (fill < 0) fill = 0;
+    if (fill > 1) fill = 1;
+    // styles.css čita --fill i od njega pravi visinu zelene linije.
+    list.style.setProperty('--fill', fill);
+  });
+
+  historyDots.forEach(dot => {
+    const dotTop = dot.getBoundingClientRect().top;
+    if (dotTop < limit) {
+      dot.classList.add('is-reached');
+    } else {
+      dot.classList.remove('is-reached');
+    }
+  });
+}
+
+updateHistory();
+
+// ----- Od ideje do akcije: strelica putuje levo-desno dok skroluješ -----
+// Isti princip kao vremenska linija, samo vodoravno.
+const journey = document.querySelector('.journey');
+const journeySteps = document.querySelectorAll('.journey-step');
+
+function updateJourney() {
+  const rect = journey.getBoundingClientRect();
+  // Strelica kreće kada vrh trake dođe na 90% visine ekrana (tek se pojavila odozdo)
+  // i stiže na kraj kada vrh trake dođe na 30% visine ekrana.
+  const start = window.innerHeight * 0.9;
+  const end = window.innerHeight * 0.3;
+
+  // 0 = strelica na prvom koraku, 1 = strelica na poslednjem koraku.
+  let progress = (start - rect.top) / (start - end);
+  if (progress < 0) progress = 0;
+  if (progress > 1) progress = 1;
+  // styles.css od --progress pravi položaj strelice, zelenu liniju i pomeranje slogana.
+  journey.style.setProperty('--progress', progress);
+
+  // Korak "zasvetli" kada strelica stigne do njega.
+  // Sa 4 koraka: prvi je na 0, drugi na 1/3, treći na 2/3, poslednji na 1.
+  journeySteps.forEach((step, index) => {
+    const stepPosition = index / (journeySteps.length - 1);
+    if (progress >= stepPosition) {
+      step.classList.add('is-reached');
+    } else {
+      step.classList.remove('is-reached');
+    }
+  });
+}
+
+updateJourney();
+
 // A small scroll response keeps the hero's type connected to the growth motif.
 // Trake se pri skrolovanju naginju i razmiču kao makaze.
 const ribbonStage = document.querySelector('#project-ribbons');
@@ -292,6 +359,8 @@ window.addEventListener('scroll', () => {
         ribbonStage.style.setProperty('--tilt', `${((progress - .5) * 14).toFixed(2)}deg`);
       }
     }
+    updateHistory();
+    updateJourney();
     scrollFrame = 0;
   });
 }, { passive: true });
