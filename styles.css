@@ -474,14 +474,6 @@ nav a.active:after {
   color: var(--ink);
 }
 
-.art-grid {
-  position: absolute;
-  inset: 35px 10px 0;
-  background-image: linear-gradient(#102b2806 1px,transparent 1px),linear-gradient(90deg,#102b2806 1px,transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse,black 30%,transparent 72%);
-}
-
 .growth-art {
   height: 100%;
   transform: translate(var(--mouse-x,0px),var(--mouse-y,0px));
@@ -491,6 +483,23 @@ nav a.active:after {
 .growth-arrow {
   height: 100%;
   width: 100%;
+}
+
+/* Brojevi na stepenicama (01-04). */
+.growth-steps text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  fill: #102b28;
+  opacity: .55;
+}
+
+/* Samo strelica dolazi i lebdi, stepenice stoje mirno.
+   U SVG-u se pomeranje i okretanje inače računaju od gornjeg levog ugla
+   celog crteža. transform-box: fill-box kaže: računaj od same strelice,
+   pa se ona okreće oko svoje sredine. */
+.arrow-shape {
+  transform-box: fill-box;
+  transform-origin: center;
   animation: arrow-arrive 1.3s var(--ease) both,float-arrow 7s ease-in-out 1.3s infinite;
 }
 
@@ -573,11 +582,6 @@ nav a.active:after {
   justify-content: space-between;
   align-items: flex-end;
   margin-top: 36px;
-}
-
-.hero-bottom>p {
-  font-size: 13px;
-  line-height: 1.8;
 }
 
 .scroll-cue {
@@ -1756,9 +1760,6 @@ nav a.active:after {
   .hero-bottom {
     margin-top: 22px;
   }
-  .hero-bottom>p {
-    font-size: 13px;
-  }
   .scroll-cue {
     font-size: 11px;
   }
@@ -1997,9 +1998,6 @@ nav a.active:after {
   }
   .hero-bottom {
     margin-top: 23px;
-  }
-  .hero-bottom>p {
-    font-size: 12px;
   }
   .scroll-cue {
     font-size: 11px;
@@ -2756,13 +2754,6 @@ nav a.active:after {
 
 .site-header.is-scrolled {
   box-shadow: 0 8px 24px #102b2814;
-}
-
-/* Isprekidani krug oko strelice u hero delu se polako okreće.
-   transform-origin je centar SVG-a (viewBox je 500 x 500). */
-.growth-arrow circle:first-child {
-  transform-origin: 250px 250px;
-  animation: slow-spin 80s linear infinite;
 }
 
 /* Dva linka dole desno u hero delu: kampanja i plan 2027. */

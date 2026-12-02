@@ -1,54 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Spisak svih stranica sajta za Google.
-     Kad dodaš novu stranicu (projekat ili blog tekst), dodaj i jedan <url> blok ovde.
+<!-- Spisak stranica koje želimo u Google pretrazi.
+     Želimo SAMO početnu stranu. Ostale stranice (projekti/ i blog/) imaju
+     <meta name="robots" content="noindex, follow"> i zato NE idu ovde.
      lastmod je datum poslednje izmene stranice (godina-mesec-dan). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.ercmprogres.org.rs/</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-
-  <!-- Realizovani projekti -->
-  <url>
-    <loc>https://www.ercmprogres.org.rs/projekti/most-jednakih-prava.html</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://www.ercmprogres.org.rs/projekti/sport-i-inovacije.html</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://www.ercmprogres.org.rs/projekti/studrun.html</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://www.ercmprogres.org.rs/projekti/kultura-podrske.html</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://www.ercmprogres.org.rs/projekti/porodica-kao-izbor-buducnosti.html</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-
-  <!-- Tekstovi projekta Pitaj pametno -->
-  <url>
-    <loc>https://www.ercmprogres.org.rs/blog/pitaj-pametno-5-pravila.html</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://www.ercmprogres.org.rs/blog/deca-i-ai.html</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://www.ercmprogres.org.rs/blog/bezbedni-ai-alati.html</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://www.ercmprogres.org.rs/blog/deepfake-i-prevare.html</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://www.ercmprogres.org.rs/blog/ai-u-svakodnevici-mladih.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>

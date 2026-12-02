@@ -97,17 +97,27 @@
         </h1>
 
         <div class="hero-art" aria-hidden="true">
-          <div class="art-grid"></div>
           <div class="growth-art">
             <svg class="growth-arrow" viewBox="0 0 500 500" fill="none">
-              <circle cx="250" cy="250" r="222" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6" opacity=".22"/>
-              <circle cx="250" cy="250" r="174" stroke="currentColor" stroke-width="1" opacity=".12"/>
-              <path class="arrow-shadow" d="M75 341 277 139H165V61H423V319H345V207L143 409Z" fill="#173c2f" transform="translate(0 23)"/>
-              <path d="M75 341 277 139H165V61H423V319H345V207L143 409Z" fill="#91ca49"/>
-              <path d="M75 341 277 139H165V61H423L143 409Z" fill="#b9ed73"/>
-              <path d="M165 61H423L345 139H165Z" fill="#c5f38a"/>
-              <path d="M75 341 143 409M277 139 345 207M345 207 423 129" stroke="#173c2f" opacity=".17"/>
-              <path d="M34 250H52M43 241V259M450 360H468M459 351V369" stroke="#173c2f"/>
+              <!-- Četiri stepenika: Ideja, Učimo, Povezujemo se, Pravimo pomak
+                   (isti koraci kao u sekciji "O nama"). Strelica se penje preko njih. -->
+              <g class="growth-steps">
+                <path d="M40 470V420H130V370H220V320H310V270H400V470Z" fill="#102b28" opacity=".07"/>
+                <path d="M40 420H130M130 370H220M220 320H310M310 270H400" stroke="#102b28" stroke-width="2"/>
+                <path d="M130 420V470M220 370V470M310 320V470" stroke="#102b28" opacity=".15"/>
+                <text x="52" y="456">01</text>
+                <text x="142" y="456">02</text>
+                <text x="232" y="456">03</text>
+                <text x="322" y="456">04</text>
+              </g>
+              <!-- Strelica (ista kao u logotipu). Ona jedina se pomera. -->
+              <g class="arrow-shape">
+                <path d="M75 341 277 139H165V61H423V319H345V207L143 409Z" fill="#173c2f" transform="translate(0 23)"/>
+                <path d="M75 341 277 139H165V61H423V319H345V207L143 409Z" fill="#91ca49"/>
+                <path d="M75 341 277 139H165V61H423L143 409Z" fill="#b9ed73"/>
+                <path d="M165 61H423L345 139H165Z" fill="#c5f38a"/>
+                <path d="M75 341 143 409M277 139 345 207M345 207 423 129" stroke="#173c2f" opacity=".17"/>
+              </g>
             </svg>
           </div>
         </div>
@@ -124,7 +134,6 @@
       </div>
 
       <div class="hero-bottom">
-        <p>Organizacija iz Beograda koja<br>pravi projekte i radionice za mlade.</p>
         <a href="#o-nama" class="scroll-cue"><span>UPOZNAJ PROGRES</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
         <div class="hero-news">
           <a href="#pitaj-pametno"><b>Novi projekat:</b> #PitajPametno</a>
@@ -300,13 +309,13 @@
                   <span class="history-more" aria-hidden="true">Pogledaj projekat <span>+</span></span>
                 </article>
               </li>
+              <!-- Sport i inovacije namerno ima samo kratku karticu: bez prozora i bez stranice. -->
               <li class="history-item">
                 <span class="history-dot" aria-hidden="true"></span>
-                <article class="history-card reveal">
+                <article class="history-card history-card-short reveal">
                   <span class="history-date">Jul - avgust 2025.</span>
-                  <h3><a class="history-open" href="projekti/sport-i-inovacije.html" data-dialog="dialog-sport">Sport i inovacije</a></h3>
-                  <p>Savremena nastava fizičkog i zdravstvenog obrazovanja i zdrave navike učenika.</p>
-                  <span class="history-more" aria-hidden="true">Pogledaj projekat <span>+</span></span>
+                  <h3>Sport i inovacije</h3>
+                  <p>Sport kao deo zdravog odrastanja, od školskog časa do svakodnevnih navika.</p>
                 </article>
               </li>
               <li class="history-item">
@@ -604,7 +613,6 @@
       <button class="dialog-close" type="button" aria-label="Zatvori">×</button>
       <span class="eyebrow">Mart - jun 2025.</span>
       <h2 id="dialog-most-title">Most jednakih prava</h2>
-      <p class="dialog-support">Uz finansijsku podršku Grada Beograda - Sekretarijata za socijalnu zaštitu</p>
       <p class="dialog-lead">Projekat je razvijao principe rodne ravnopravnosti i doprinosio boljem životu mladih sa posebnim potrebama, posebno učenika i studenata.</p>
       <span class="small-label">Najvažniji rezultati</span>
       <ul class="dialog-results">
@@ -615,26 +623,6 @@
       </ul>
       <div class="dialog-actions">
         <a class="button button-dark" href="projekti/most-jednakih-prava.html">Pročitaj ceo opis <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog class="project-dialog" id="dialog-sport" aria-labelledby="dialog-sport-title">
-    <div class="project-dialog-inner">
-      <button class="dialog-close" type="button" aria-label="Zatvori">×</button>
-      <span class="eyebrow">Jul - avgust 2025.</span>
-      <h2 id="dialog-sport-title">Sport i inovacije - osnova razvoja fizičkog i zdravstvenog obrazovanja</h2>
-      <p class="dialog-support">Uz finansijsku podršku Ministarstva prosvete</p>
-      <p class="dialog-lead">Program je unapredio nastavu fizičkog i zdravstvenog obrazovanja. Nastavnici i vaspitači naučili su nove metode rada, a učenici su dobili aktivniju i zanimljiviju nastavu.</p>
-      <span class="small-label">Najvažniji rezultati</span>
-      <ul class="dialog-results">
-        <li>Nastavnici i vaspitači su kroz obuke, radionice i praktičan rad unapredili stručna i pedagoška znanja.</li>
-        <li>Nove nastavne metode i inovativni sportski programi postali su deo redovne nastave.</li>
-        <li>Učenici pokazuju veće interesovanje za fizičku aktivnost i pozitivniji stav prema školskom sportu i zdravim navikama.</li>
-        <li>Nastavnici i posle programa primenjuju nove pristupe, a saradnja škola i stručnjaka se nastavlja.</li>
-      </ul>
-      <div class="dialog-actions">
-        <a class="button button-dark" href="projekti/sport-i-inovacije.html">Pročitaj ceo opis <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </dialog>

@@ -1,5 +1,8 @@
 # Pravila za pretraživače (Google, Bing...).
-# Svi smeju da čitaju ceo sajt. Na dnu je adresa spiska svih stranica.
+# Svi smeju da ČITAJU ceo sajt. To je namerno: Google mora da otvori stranicu
+# da bi video oznaku noindex na njoj. Ako bismo ovde zabranili folder (Disallow),
+# Google ne bi video noindex i adresa bi ipak mogla da se pojavi u pretrazi.
+# Koje stranice se ne prikazuju u pretrazi određuje <meta name="robots"> u samoj stranici.
 User-agent: *
 Allow: /
 

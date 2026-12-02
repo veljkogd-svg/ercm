@@ -58,8 +58,8 @@ U sekciji `#projekti` u `index.html` je vremenska linija „Projekti kroz godine
 
 | Projekat | Period | Podrška | Stranica |
 | --- | --- | --- | --- |
-| Most jednakih prava | mart – jun 2025. | Grad Beograd – Sekretarijat za socijalnu zaštitu | `projekti/most-jednakih-prava.html` |
-| Sport i inovacije | jul – avgust 2025. | Ministarstvo prosvete | `projekti/sport-i-inovacije.html` |
+| Most jednakih prava | mart – jun 2025. | ne navodi se | `projekti/most-jednakih-prava.html` |
+| Sport i inovacije | jul – avgust 2025. | ne navodi se | nema (namerno samo kratka kartica) |
 | StudRun 2025 | jul – novembar 2025. | Ministarstvo turizma i omladine | `projekti/studrun.html` |
 | Zelena agenda za mlade | tokom 2025. | nije dostavljena | nema (kratka kartica) |
 | Izaberi zdravlje – mladi bez stresa | tokom 2025. | nije dostavljena | nema (kratka kartica) |
@@ -69,7 +69,7 @@ U sekciji `#projekti` u `index.html` je vremenska linija „Projekti kroz godine
 
 StudRun 2025 i 2026 dele jednu stranicu; deo za 2026. ima `id="studrun-2026"`. Kada stigne izveštaj za 2026, u prozor `dialog-studrun-2026` dodaj rezultate.
 
-**Ko je podržao projekat ne piše na karticama.** Vidi se tek kad se klikne: u prozoru (`dialog-support`) i na stranici projekta (`project-support` i „Podrška“ u osnovnim podacima).
+**Ko je podržao projekat ne piše na karticama.** Vidi se tek kad se klikne: u prozoru (`dialog-support`) i na stranici projekta (`project-support` i „Podrška“ u osnovnim podacima). Za Most jednakih prava i Sport i inovacije podrška se namerno ne navodi nigde.
 
 Kako radi:
 
@@ -80,10 +80,10 @@ Kako radi:
 
 Novi realizovan projekat dodaješ u četiri koraka:
 
-1. Kopiraj stranicu iz `projekti/` (na primer `studrun.html`), promeni ime fajla, `<title>`, `description`, canonical i `og:` adrese i tekst.
+1. Kopiraj stranicu iz `projekti/` (na primer `studrun.html`), promeni ime fajla, `<title>`, `description`, canonical i `og:` adrese i tekst. Red `<meta name="robots" content="noindex, follow">` ostavi kako jeste.
 2. U `index.html` kopiraj jedan `<li class="history-item">` i promeni datum, naziv, opis, link i `data-dialog`.
 3. Na dnu `index.html` kopiraj jedan `<dialog class="project-dialog">`, daj mu isti `id` kao u `data-dialog` i upiši podršku i rezultate.
-4. Dodaj stranicu u `sitemap.xml`.
+4. **Ne** dodaj stranicu u `sitemap.xml` (u pretrazi je samo početna, vidi „Google i SEO“).
 
 Na sajtu ne objavljujemo iznose novca, a ni brojeve učesnika iz izveštaja: rezultate pišemo rečima. Podršku ističemo formulom „Uz finansijsku podršku …“.
 
@@ -94,6 +94,8 @@ Na kraju sekcije `#o-nama` je traka sa četiri koraka iz opisa organizacije: Ide
 Sve pokreće jedna CSS promenljiva `--progress` (od 0 do 1) koju računa `updateJourney()` u `app.js`. Kada su animacije pauzirane ili isključene, strelica mirno stoji na poslednjem koraku i svi koraci su upaljeni.
 
 ## Kratke kartice
+
+**Sport i inovacije** namerno ima samo kratku karticu (datum, naziv, jedna rečenica): bez prozora, bez stranice i bez podrške. Tako je Veljko tražio, pa se to ne dopunjuje.
 
 Zelena agenda za mlade i Izaberi zdravlje su realizovani tokom 2025, ali za njih još nemamo mesece, podršku ni izveštaj. Zato imaju kratku karticu (`history-card-short`): datum „Tokom 2025.“, naziv i jednu rečenicu, bez prozora i bez stranice. Kada stignu podaci, kartica dobija link sa `data-dialog`, „Pogledaj projekat“, prozor i stranicu u `projekti/` (koraci iznad), a klasa `history-card-short` se briše.
 
@@ -126,7 +128,7 @@ U tekstovima stoje samo proverljive tvrdnje: svaka brojka ima izvor na dnu tekst
 
 ## Stranice realizovanih projekata
 
-Detaljan opis projekta ide u folder `projekti/`. Stranica koristi iste stilove kao blog. Stranice su povezane linkom „Sledeći projekat“ na dnu: Most jednakih prava → Sport i inovacije → StudRun → Kultura podrške → Porodica kao izbor budućnosti → Pitaj pametno.
+Detaljan opis projekta ide u folder `projekti/`. Stranica koristi iste stilove kao blog. Stranice su povezane linkom „Sledeći projekat“ na dnu: Most jednakih prava → StudRun → Kultura podrške → Porodica kao izbor budućnosti → Pitaj pametno.
 
 Tekst za „Porodica kao izbor budućnosti“ je **okvirni**: napisan je prema nazivu projekta (ciljevi i teme, bez rezultata). Kada stigne izveštaj, proveri ga i dopuni rezultatima, i na stranici i u prozoru `dialog-porodica`.
 
@@ -134,8 +136,9 @@ Tekst za „Porodica kao izbor budućnosti“ je **okvirni**: napisan je prema n
 
 Adresa sajta je **https://www.ercmprogres.org.rs** (adresa bez `www` automatski vodi na nju).
 
-- `robots.txt` kaže pretraživačima da smeju da čitaju ceo sajt i gde je spisak stranica.
-- `sitemap.xml` je spisak svih stranica. Svaka nova stranica mora da se doda i ovde.
+- **U Google pretrazi želimo samo početnu stranu.** Sve ostale stranice (`projekti/` i `blog/`) imaju u `<head>` red `<meta name="robots" content="noindex, follow">`: Google ih ne prikazuje u rezultatima, ali sme da prati linkove sa njih. Svaka nova stranica (projekat ili blog tekst) mora da ima taj red.
+- `robots.txt` namerno dozvoljava čitanje celog sajta. Kad bismo zabranili folder, Google ne bi mogao da vidi `noindex` i adresa bi ipak mogla da se pojavi u pretrazi.
+- `sitemap.xml` sadrži samo početnu stranu. Nove stranice se ovde **ne** dodaju.
 - Svaka stranica u `<head>` ima `<link rel="canonical">` sa svojom punom adresom i `og:` podatke za deljenje na mrežama (sa punom adresom slike).
 - `index.html` ima podatke o organizaciji za Google (`<script type="application/ld+json">`).
 - `google4393c7f614b64c0a.html` je potvrda da je sajt naš za Google Search Console. **Ne brisati** ga i ne menjati mu sadržaj, inače Google gubi potvrdu. Nalazi se na spisku fajlova u `scripts/build.mjs`.
@@ -145,7 +148,7 @@ Jednom (ručno) treba prijaviti sajt Google-u:
 1. Otvori [Google Search Console](https://search.google.com/search-console) i dodaj sajt `https://www.ercmprogres.org.rs`.
 2. Potvrdi da je sajt vaš (najlakše preko DNS zapisa kod registra domena ili HTML oznake koju Google da).
 3. U meniju „Sitemaps“ upiši `sitemap.xml` i pošalji.
-4. Za novu stranicu možeš u polje na vrhu upisati njenu adresu i kliknuti „Request indexing“.
+4. Za ostale stranice **ne** traži indeksiranje („Request indexing“). Stranice koje su već bile u pretrazi nestaju same kad Google ponovo poseti stranicu i vidi `noindex` (obično za nekoliko dana do par nedelja). Brže može preko „Removals“ u Search Console-u.
 
 ## Plan za 2027.
 
