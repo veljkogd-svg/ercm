@@ -1,0 +1,382 @@
+<!doctype html>
+<!-- Klasa campaign-page-html: ova stranica ima nisko zaglavlje, pa skok na #kviz
+     ne treba veliki razmak odozgo koji važi za početnu stranu (vidi styles.css). -->
+<html lang="sr-Latn" class="campaign-page-html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b28">
+  <title>Pitaj pametno · Kviz i alati za pametno korišćenje AI · ERCM Progres</title>
+  <meta name="description" content="Projekat Pitaj pametno: kviz o pametnom korišćenju veštačke inteligencije, alat za sastavljanje dobrog pitanja, izazov od 7 dana i rečnik AI pojmova.">
+  <!-- noindex: Google ne stavlja ovu stranicu u rezultate pretrage (u pretrazi je samo početna).
+       follow: Google i dalje sme da prati linkove sa ove stranice. -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.ercmprogres.org.rs/projekti/pitaj-pametno.html">
+  <!-- og: podaci se vide kada neko podeli link na WhatsApp-u, Viber-u, Facebook-u... -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sr_RS">
+  <meta property="og:site_name" content="ERCM Progres">
+  <meta property="og:title" content="Koliko pametno koristiš AI? Kviz #PitajPametno">
+  <meta property="og:description" content="10 situacija iz stvarnog života, 2 minuta. Proveri da li znaš kako da pitaš, proveriš i zaštitiš se kada koristiš veštačku inteligenciju.">
+  <meta property="og:url" content="https://www.ercmprogres.org.rs/projekti/pitaj-pametno.html">
+  <meta property="og:image" content="https://www.ercmprogres.org.rs/assets/ercm-progres-logo.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../styles.css">
+  <!-- blog.js: traka čitanja na vrhu i dugmad za deljenje stranice (dno stranice). -->
+  <script src="../blog/blog.js" defer></script>
+  <!-- pitaj-pametno.js: kviz i alat "Sastavi pametno pitanje". -->
+  <script src="pitaj-pametno.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#sadrzaj">Pređi na sadržaj</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="article-header">
+    <div class="wrap article-header-inner">
+      <a class="brand" href="../index.html" aria-label="ERCM Progres, početna stranica">
+        <span class="brand-mark"><img src="../assets/ercm-progres-logo.png" alt="" width="1448" height="1086"></span>
+        <span class="brand-type"><span>ERCM <b>PROGRES</b></span><small>PROSTOR ZA NOVE IDEJE</small></span>
+      </a>
+      <a class="article-back" href="../index.html#pitaj-pametno">← Početna</a>
+    </div>
+  </header>
+
+  <main id="sadrzaj">
+
+    <!-- ===== UVOD (tamna traka) =====
+         Isti delovi kao u sekciji #pitaj-pametno na početnoj: pravilo 3P i tri dugmeta. -->
+    <section class="campaign-page-hero" aria-labelledby="campaign-page-title">
+      <div class="wrap">
+        <span class="campaign-page-tag"><i class="status-dot" aria-hidden="true"></i> Projekat u toku · #PitajPametno</span>
+        <h1 id="campaign-page-title">Pitaj <span class="mark-word">pametno.</span></h1>
+        <p class="campaign-page-lead">AI ti daje odgovore. Pametna pitanja su na tebi. Projekat ERCM Progres o tome kako veštačku inteligenciju koristiti pametno i bezbedno, za mlade, decu i roditelje.</p>
+
+        <div class="campaign-actions">
+          <a class="campaign-action campaign-action-main" href="#kviz">
+            <small>Kviz · 2 minuta</small>
+            <strong>Koliko pametno koristiš AI?</strong>
+            <span>10 situacija iz stvarnog života. Posle svakog odgovora saznaš šta je tačno i zašto.</span>
+            <b class="campaign-action-go">Uradi kviz</b>
+          </a>
+          <a class="campaign-action" href="#sastavi">
+            <small>Alat</small>
+            <strong>Sastavi pametno pitanje</strong>
+            <span>Popuni četiri polja i dobiješ pitanje spremno za ChatGPT, Gemini ili Claude.</span>
+            <b class="campaign-action-go">Otvori alat</b>
+          </a>
+          <a class="campaign-action" href="#izazov">
+            <small>Izazov · 7 dana</small>
+            <strong>7 dana pametnog AI-ja</strong>
+            <span>Sedam malih zadataka, po jedan dnevno. Neke radiš sa porodicom.</span>
+            <b class="campaign-action-go">Prihvati izazov</b>
+          </a>
+        </div>
+
+        <!-- Brzi linkovi na ostale delove stranice, da ne mora da se skroluje. -->
+        <nav class="campaign-page-links" aria-label="Delovi stranice">
+          <a href="#zasto">Zašto Pitaj pametno</a>
+          <a href="#recnik">Rečnik AI pojmova</a>
+          <a href="#tekstovi">Tekstovi</a>
+          <a href="#pomoc">Kome se obratiti</a>
+          <a href="#pitanje">Pošalji pitanje</a>
+        </nav>
+      </div>
+    </section>
+
+    <article class="article wrap">
+      <div class="article-body">
+
+        <!-- ===== SMISAO PROJEKTA ===== -->
+        <h2 id="zasto">Zašto Pitaj pametno</h2>
+        <p>Veštačka inteligencija je za nekoliko godina postala deo svakodnevice. Uz nju učimo, pišemo, tražimo savete i zabavljamo se. Na našim radionicama u 2025. i 2026. godini to je bila tema koja je mlade najviše zanimala. Zato smo pokrenuli „Pitaj pametno“.</p>
+        <p>Ime projekta je i njegova ideja. AI daje odgovore, ali od pitanja zavisi kakav ćeš odgovor dobiti, da li ćeš ga proveriti i šta ćeš usput otkriti o sebi. Ne učimo te da se plašiš AI-ja, a ni da mu slepo veruješ. Učimo te da ga koristiš kao alat koji ti pomaže, dok odluke donosiš ti.</p>
+
+        <!-- Pravilo 3P: najvažnija poruka projekta. Isti tekst je i na početnoj strani. -->
+        <div class="rule-cards">
+          <div>
+            <span>01</span>
+            <strong>Pitaj.</strong>
+            <p>Reci AI-ju šta ti treba, za šta i u kom obliku. Bolje pitanje, bolji odgovor.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <strong>Proveri.</strong>
+            <p>AI zvuči sigurno i kad greši. Važne činjenice i izvore proveri pre nego što im poveruješ.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <strong>Pazi.</strong>
+            <p>Ne deli lične podatke ni tuđe fotografije. Hitnost, tajnost i novac su znaci prevare.</p>
+          </div>
+        </div>
+
+        <h3>Šta želimo da postignemo</h3>
+        <ul>
+          <li>da mladi znaju kako da postave pitanje koje daje koristan odgovor,</li>
+          <li>da proveravaju ono što AI kaže pre nego što poveruju ili podele,</li>
+          <li>da čuvaju svoje i tuđe podatke i prepoznaju prevare i deepfake sadržaj,</li>
+          <li>da roditelji i deca o veštačkoj inteligenciji razgovaraju zajedno.</li>
+        </ul>
+
+        <!-- Osnovni podaci o projektu (isti stil kao na ostalim stranicama projekata). -->
+        <div class="project-facts">
+          <div><span>Nosilac</span><strong>ERCM Progres</strong></div>
+          <div><span>Vrsta</span><strong>Edukativni projekat i kampanja</strong></div>
+          <div><span>Za koga</span><strong>Mladi, deca i roditelji</strong></div>
+          <div><span>Pravilo</span><strong>Pitaj · Proveri · Pazi</strong></div>
+          <div><span>Hešteg</span><strong>#PitajPametno</strong></div>
+          <div><span>Status</span><strong>U toku</strong></div>
+        </div>
+
+        <!-- ===== KVIZ =====
+             Pitanja, odgovori i objašnjenja su u fajlu pitaj-pametno.js (niz questions).
+             Ovde je samo "pozornica": JavaScript upisuje pitanje i pravi dugmad za odgovore. -->
+        <h2 id="kviz">Kviz: Koliko pametno koristiš AI?</h2>
+        <p>Deset situacija iz stvarnog života. Izaberi šta bi uradio, a posle svakog odgovora pročitaj kratko objašnjenje. Kviz traje oko dva minuta i ništa se ne čuva.</p>
+
+        <div class="quiz">
+          <!-- Deo koji se vidi dok traje kviz. -->
+          <div id="quiz-play">
+            <div class="quiz-top">
+              <span id="quiz-count">Pitanje 1 od 10</span>
+              <span id="quiz-score">Tačnih: 0</span>
+            </div>
+            <div class="quiz-bar" aria-hidden="true"><span id="quiz-bar"></span></div>
+
+            <span class="quiz-rule" id="quiz-rule">Pitaj</span>
+            <!-- tabindex="-1": JavaScript može da prebaci fokus na pitanje (važno za čitače ekrana). -->
+            <p class="quiz-question" id="quiz-question" tabindex="-1">Kviz se učitava...</p>
+            <div class="quiz-answers" id="quiz-answers"></div>
+
+            <!-- aria-live: čitač ekrana sam pročita objašnjenje kada se pojavi. -->
+            <div class="quiz-explanation" id="quiz-explanation" aria-live="polite" hidden>
+              <b id="quiz-explanation-title">Tačno!</b>
+              <span id="quiz-explanation-text"></span>
+            </div>
+            <button class="button button-lime quiz-next" id="quiz-next" type="button" hidden>Sledeće pitanje</button>
+          </div>
+
+          <!-- Deo koji se vidi kada se kviz završi. -->
+          <div class="quiz-result" id="quiz-result" hidden>
+            <span class="small-label">Tvoj rezultat</span>
+            <p class="quiz-result-score"><b id="quiz-result-number">0</b> / <span id="quiz-result-total">10</span></p>
+            <p class="quiz-result-title" id="quiz-result-title" tabindex="-1"></p>
+            <p class="quiz-result-text" id="quiz-result-text"></p>
+            <div class="quiz-result-actions">
+              <button class="button button-lime" id="quiz-restart" type="button">Pokušaj ponovo</button>
+              <a class="quiz-result-link" href="../blog/pitaj-pametno-5-pravila.html">Pročitaj 5 pravila</a>
+            </div>
+            <div class="quiz-share">
+              <span>Pošalji kviz drugu:</span>
+              <a id="quiz-share-whatsapp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+              <a id="quiz-share-viber" href="viber://forward">Viber</a>
+              <button id="quiz-share-copy" type="button">Kopiraj link</button>
+            </div>
+          </div>
+
+          <noscript>
+            <p class="quiz-noscript">Za kviz je potreban JavaScript. Uključi ga u pretraživaču ili pročitaj tekst <a href="../blog/pitaj-pametno-5-pravila.html">5 pravila za pametno korišćenje veštačke inteligencije</a>.</p>
+          </noscript>
+        </div>
+
+        <!-- ===== ALAT: SASTAVI PAMETNO PITANJE =====
+             Četiri dela dobrog pitanja su ista kao u tekstu "5 pravila" (Zadatak, Kontekst,
+             Ograničenja, Oblik odgovora). JavaScript od polja sastavlja pitanje (pitaj-pametno.js). -->
+        <h2 id="sastavi">Sastavi pametno pitanje</h2>
+        <p>Dobro pitanje ima četiri dela. Popuni ih, a alat će ih spojiti u pitanje koje možeš da kopiraš u ChatGPT, Gemini, Claude ili bilo koji drugi AI alat. Ništa od onoga što upišeš ne šalje se nigde.</p>
+
+        <div class="prompt-builder" id="prompt-builder">
+          <label>
+            1. Zadatak: šta tačno želiš?
+            <input id="builder-task" type="text" placeholder="Na primer: Objasni mi kako radi fotosinteza">
+          </label>
+          <label>
+            2. Kontekst: za šta ti treba i koliko već znaš?
+            <input id="builder-context" type="text" placeholder="Na primer: Učim za kontrolni iz biologije u 7. razredu">
+          </label>
+          <label>
+            3. Ograničenja: šta ne želiš ili koliko dugo?
+            <input id="builder-limits" type="text" placeholder="Na primer: Nemoj da pišeš umesto mene, koristi jednostavne reči">
+          </label>
+          <label>
+            4. Oblik odgovora
+            <select id="builder-format">
+              <option value="">Bez posebnog oblika</option>
+              <option value="u 5 kratkih koraka">U 5 kratkih koraka</option>
+              <option value="u najviše 3 rečenice">U najviše 3 rečenice</option>
+              <option value="kao tabelu">Kao tabelu</option>
+              <option value="sa jednim primerom iz svakodnevice">Sa primerom iz svakodnevice</option>
+              <option value="kao listu za i protiv">Kao listu za i protiv</option>
+              <option value="kao 5 pitanja za proveru znanja">Kao 5 pitanja za proveru znanja</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Dodaj proveru (preporuka)</legend>
+            <label><input id="builder-sources" type="checkbox" checked> Traži izvore koje možeš da proveriš</label>
+            <label><input id="builder-unsure" type="checkbox" checked> Neka ti kaže kada nije siguran</label>
+            <label><input id="builder-ask" type="checkbox"> Neka te prvo pita ako mu nešto nije jasno</label>
+          </fieldset>
+          <p class="builder-warning"><b>Pazi:</b> kontekst ne znači lične podatke. Ne upisuj ime, školu, adresu, brojeve telefona ni lozinke.</p>
+        </div>
+
+        <div class="prompt-output">
+          <span class="small-label">Tvoje pametno pitanje</span>
+          <!-- aria-live: čitač ekrana pročita pitanje kada se promeni. -->
+          <p id="builder-result" aria-live="polite">Popuni polja iznad i ovde će se pojaviti tvoje pitanje.</p>
+          <div class="prompt-output-actions">
+            <button class="button button-lime" id="builder-copy" type="button" disabled>Kopiraj pitanje</button>
+            <button class="prompt-output-example" id="builder-example" type="button">Popuni primerom</button>
+          </div>
+        </div>
+
+        <p>Evo kako izgleda razlika:</p>
+        <div class="prompt-pair">
+          <div class="prompt-example prompt-bad"><b>Slabo pitanje</b>Napiši mi CV.</div>
+          <div class="prompt-example prompt-good"><b>Pametno pitanje</b>Prvi put pišem CV za studentsku praksu u marketingu. Nemoj da izmišljaš iskustvo koje nemam. Napravi mi plan CV-ja po delovima i za svaki deo mi postavi pitanja na koja treba da odgovorim.</div>
+        </div>
+        <div class="prompt-pair">
+          <div class="prompt-example prompt-bad"><b>Slabo pitanje</b>Da li je ova vest tačna?</div>
+          <div class="prompt-example prompt-good"><b>Pametno pitanje</b>Pročitao sam vest i nisam siguran da li je tačna. Koje korake treba da uradim da sam proverim vest? Napravi mi kratku listu za proveru.</div>
+        </div>
+
+        <!-- ===== IZAZOV 7 DANA =====
+             Sedam kartica. Poslednja (7. dan) je istaknuta u styles.css (li:last-child). -->
+        <h2 id="izazov">Izazov: 7 dana pametnog AI-ja</h2>
+        <p>Sedam malih zadataka, po jedan svakog dana. Za svaki ti treba nekoliko minuta. Ako objaviš šta si uradio, dodaj <strong>#PitajPametno</strong>, da i drugi vide.</p>
+
+        <ol class="challenge-list">
+          <li>
+            <span class="challenge-day">Dan 1 <b>Pazi</b></span>
+            <strong>Proveri podešavanja</strong>
+            <p>Otvori podešavanja AI alata koji koristiš i proveri da li se tvoji razgovori koriste za treniranje. <a href="../blog/bezbedni-ai-alati.html#podesavanja">Gde se to podešava</a></p>
+          </li>
+          <li>
+            <span class="challenge-day">Dan 2 <b>Pitaj</b></span>
+            <strong>Isto pitanje, dva puta</strong>
+            <p>Postavi isto pitanje prvo kratko, pa sa kontekstom i oblikom odgovora. Uporedi odgovore. <a href="#sastavi">Pomoć: alat za pitanja</a></p>
+          </li>
+          <li>
+            <span class="challenge-day">Dan 3 <b>Proveri</b></span>
+            <strong>Lov na izvore</strong>
+            <p>Zamoli AI da navede izvore za jednu tvrdnju. Otvori bar dva i proveri da li postoje i da li kažu isto.</p>
+          </li>
+          <li>
+            <span class="challenge-day">Dan 4 <b>Pitaj</b></span>
+            <strong>Traži kritiku, ne pohvalu</strong>
+            <p>Pokaži AI-ju svoj tekst ili ideju i pitaj: „Šta nije dobro i šta bi rekao neko ko se ne slaže?“</p>
+          </li>
+          <li>
+            <span class="challenge-day">Dan 5 <b>Pazi</b></span>
+            <strong>Porodična tajna reč</strong>
+            <p>Dogovori sa porodicom tajnu reč za hitne pozive, uživo, a ne porukom. <a href="../blog/deepfake-i-prevare.html#tajna-rec">Zašto je važna</a></p>
+          </li>
+          <li>
+            <span class="challenge-day">Dan 6 <b>Pazi</b></span>
+            <strong>Nauči nekoga</strong>
+            <p>Objasni baki, deki ili roditelju kako izgleda prevara sa lažnim glasom ili lažnom reklamom poznate osobe.</p>
+          </li>
+          <li>
+            <span class="challenge-day">Dan 7 <b>Prenesi dalje</b></span>
+            <strong>Pošalji kviz dvoma prijateljima</strong>
+            <p>Uradi <a href="#kviz">kviz</a> još jednom i pošalji ga dvoma prijateljima. Ako objaviš svoj rezultat, dodaj #PitajPametno.</p>
+          </li>
+        </ol>
+
+        <!-- ===== REČNIK =====
+             Isti izgled kao "Česta pitanja" u tekstovima (klasa faq, <details> radi bez JavaScript-a). -->
+        <h2 id="recnik">Rečnik AI pojmova</h2>
+        <p>Deset reči koje ćeš često sretati. Klikni na reč da vidiš objašnjenje.</p>
+        <div class="faq">
+          <details>
+            <summary>Veštačka inteligencija (AI)</summary>
+            <p>Programi koji rade zadatke za koje je ranije bio potreban čovek: razumeju i pišu tekst, prevode, prepoznaju slike i glas.</p>
+          </details>
+          <details>
+            <summary>Četbot</summary>
+            <p>Program sa kojim se dopisuješ kao sa osobom. ChatGPT, Gemini i Claude su četbotovi.</p>
+          </details>
+          <details>
+            <summary>Jezički model</summary>
+            <p>„Mozak“ četbota. Naučen je na ogromnoj količini teksta i na osnovu toga pogađa koje reči najverovatnije treba da slede. Ne proverava činjenice i ne zna kada nešto ne zna.</p>
+          </details>
+          <details>
+            <summary>Prompt (upit)</summary>
+            <p>Pitanje ili zadatak koji upisuješ AI-ju. Od njega mnogo zavisi kakav ćeš odgovor dobiti. Zato postoji <a href="#sastavi">alat za pametno pitanje</a>.</p>
+          </details>
+          <details>
+            <summary>Halucinacija</summary>
+            <p>Kada AI sa sigurnošću napiše nešto netačno ili izmišljeno, na primer knjigu, citat ili izvor koji ne postoji.</p>
+          </details>
+          <details>
+            <summary>Deepfake</summary>
+            <p>Slika, snimak ili glas napravljen uz AI tako da izgleda kao da je neka osoba nešto rekla ili uradila, iako nije. Više u tekstu <a href="../blog/deepfake-i-prevare.html">Kako da prepoznaš deepfake i AI prevare</a>.</p>
+          </details>
+          <details>
+            <summary>Kloniranje glasa</summary>
+            <p>Pravljenje lažnog glasa koji zvuči kao određena osoba. Prevaranti ga koriste za lažne pozive „člana porodice u nevolji“.</p>
+          </details>
+          <details>
+            <summary>Treniranje modela</summary>
+            <p>Učenje AI modela na velikoj količini podataka. Kod nekih alata za to mogu da se koriste i tvoji razgovori, ako to ne isključiš u podešavanjima.</p>
+          </details>
+          <details>
+            <summary>Privremeni razgovor</summary>
+            <p>Razgovor sa četbotom koji se ne čuva u istoriji. Koristan je kada pitaš nešto što ne želiš da ostane zapisano na nalogu.</p>
+          </details>
+          <details>
+            <summary>Fišing (pecanje)</summary>
+            <p>Lažna poruka ili sajt koji se predstavlja kao banka, pošta ili poznata firma da bi od tebe izvukao lozinku, podatke kartice ili novac. Uz AI takve poruke danas mogu da budu napisane bez ijedne greške.</p>
+          </details>
+        </div>
+
+        <!-- ===== TEKSTOVI PROJEKTA ===== -->
+        <h2 id="tekstovi">Tekstovi projekta</h2>
+        <div class="related-list campaign-page-posts">
+          <a href="../blog/pitaj-pametno-5-pravila.html"><small>Za mlade · Početak</small><strong>5 pravila za pametno korišćenje veštačke inteligencije</strong></a>
+          <a href="../blog/deca-i-ai.html"><small>Za roditelje</small><strong>Treba li deci zabraniti veštačku inteligenciju?</strong></a>
+          <a href="../blog/bezbedni-ai-alati.html"><small>Zaštita</small><strong>Koji AI alati su bezbedni i kako to proveriti</strong></a>
+          <a href="../blog/deepfake-i-prevare.html"><small>Zaštita</small><strong>Kako da prepoznaš deepfake i AI prevare</strong></a>
+          <a href="../blog/ai-u-svakodnevici-mladih.html"><small>Svakodnevica</small><strong>Kako je AI postao deo svakodnevice mladih i šta se promenilo</strong></a>
+        </div>
+
+        <!-- ===== ZA RODITELJE I NASTAVNIKE ===== -->
+        <div class="article-note">
+          <p><strong>Roditelj si, nastavnik ili vodiš grupu mladih?</strong> Kviz, alat za pitanja i izazov su besplatni i rade na telefonu. Slobodno ih koristite na času, na radionici ili za porodičnim stolom. Za roditelje smo napisali tekst <a href="../blog/deca-i-ai.html">Treba li deci zabraniti veštačku inteligenciju?</a> Ako želite saradnju, pišite nam na <a href="mailto:ercmprogres@gmail.com">ercmprogres@gmail.com</a>.</p>
+        </div>
+
+        <!-- ===== KOME SE OBRATITI (isti kontakti kao u tekstu o deepfake prevarama) ===== -->
+        <h2 id="pomoc">Kome se obratiti</h2>
+        <div class="help-box">
+          <div><strong>Sajber straža</strong>Nacionalna platforma za prijavu internet prevara, krađe naloga i zloupotrebe identiteta: <a href="https://sajberstraza.gov.rs/">sajberstraza.gov.rs</a></div>
+          <div><strong>19833</strong>Nacionalni kontakt centar za bezbednost dece na internetu. Besplatan poziv i savet: <a href="https://pametnoibezbedno.gov.rs/">pametnoibezbedno.gov.rs</a></div>
+          <div><strong>192</strong>Policija. Za pretnje, ucene i uznemiravanje.</div>
+          <div><strong>Tvoja banka</strong>Odmah, ako si dao podatke kartice ili uplatio novac.</div>
+        </div>
+
+        <!-- ===== POŠALJI PITANJE ===== -->
+        <div class="tip-box" id="pitanje">
+          <b>Pošalji pitanje</b>
+          <p>Imaš pitanje o veštačkoj inteligenciji? Nešto te zbunjuje, brine ili zanima? Pošalji nam ga. Pitanja koja nam stignu biraćemo za teme novih tekstova projekta. Ne moraš da pišeš ime, a ako o tvom pitanju pišemo, objavljujemo ga bez tvojih podataka.</p>
+          <a class="button button-dark" href="mailto:ercmprogres@gmail.com?subject=Pitaj%20pametno%3A%20moje%20pitanje&amp;body=Zdravo%2C%20ERCM%20Progres!%0A%0AMoje%20pitanje%20o%20ve%C5%A1ta%C4%8Dkoj%20inteligenciji%3A%0A%0A">Pošalji pitanje</a>
+        </div>
+      </div>
+
+      <div class="share-box">
+        <span>Podeli projekat:</span>
+        <a class="share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <a class="share-linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="share-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="share-copy" type="button">Kopiraj link</button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="footer-brand" href="../index.html">ERCM <strong>PROGRES</strong></a>
+    <span>Beograd, Srbija</span>
+    <span>© 2026 ERCM Progres</span>
+    <a class="back-to-top" href="#sadrzaj">Nazad na vrh</a>
+  </footer>
+</body>
+</html>

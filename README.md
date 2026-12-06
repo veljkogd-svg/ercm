@@ -114,21 +114,44 @@ Svaki objekat podržava sledeća polja:
 
 Fotografije smestite u `assets/`. Koristite optimizovane WebP/AVIF/JPEG fajlove i stvarne podatke. Projekat bez URL-a ne vodi na posebnu stranicu. Raspored podržava proširivanje niza.
 
-## Projekat „Pitaj pametno“ (blog)
+## Projekat „Pitaj pametno“
 
-„Pitaj pametno“ je predstavljen kao projekat na dva mesta: u sekciji `#pitaj-pametno` (traka „Novi projekat“, naslov, osnovni podaci) i kao tamna kartica „U toku“ za 2026. na vremenskoj liniji u „Našim projektima“.
+**Ideja kampanje:** „AI ti daje odgovore. Pametna pitanja su na tebi.“ Sve se oslanja na jedno pravilo koje se lako pamti, **Pitaj. Proveri. Pazi.** (Pitaj jasno, proveri odgovor, pazi šta deliš). Hešteg je `#PitajPametno`.
+
+Gde se projekat vidi na sajtu:
+
+- **Početna, odmah ispod uvodnog dela** (sekcija `#pitaj-pametno`, pre trake i pre Google AI Pro dela): tri velika dugmeta (kviz, alat, izazov), pravilo 3P, istaknuta rečenica, 5 tekstova i poziv „Pošalji pitanje“. Red sa osnovnim podacima (Vrsta, Za koga, Gde, Status) je namerno sklonjen sa početne; ostao je samo na stranici projekta.
+- **Meni:** „Pitaj pametno“ je prvi link i ima svetlozeleni marker (`nav-campaign-link`).
+- **Uvod (hero):** link „Novi projekat: Kviz #PitajPametno“ vodi pravo na kviz. Traka ispod sekcije ima „PITAJ. PROVERI. PAZI.“
+- **Vremenska linija:** tamna kartica „U toku“ za 2026. vodi na stranicu projekta.
+- **Svaki tekst u `blog/`** na kraju ima zeleni poziv na kviz (`quiz-cta`).
+
+### Stranica projekta: `projekti/pitaj-pametno.html`
+
+Na njoj su kviz, alat „Sastavi pametno pitanje“, izazov „7 dana pametnog AI-ja“, rečnik AI pojmova, svi tekstovi, kontakti za pomoć i „Pošalji pitanje“. Na vrhu su ista tri dugmeta kao na početnoj, pa posetilac odmah skače gde želi (`#kviz`, `#sastavi`, `#izazov`, `#recnik`, `#tekstovi`, `#pomoc`, `#pitanje`).
+
+Kviz i alat pokreće `projekti/pitaj-pametno.js`. Sve radi u pretraživaču posetioca: ništa se ne šalje na server i ništa se ne čuva.
+
+**Novo pitanje u kvizu:** u `pitaj-pametno.js`, u nizu `questions`, kopiraj jedan blok `{ ... }` i promeni tekst. `correct` je redni broj tačnog odgovora i broji se od 0 (prvi odgovor je 0). Objašnjenje mora da se slaže sa tekstovima u `blog/`, bez izmišljenih podataka. Granice za rezultat (9+ i 6+) u funkciji `showResult` važe za 10 pitanja; ako se broj pitanja promeni, promeni i njih.
+
+**Link za deljenje kviza:** https://www.ercmprogres.org.rs/projekti/pitaj-pametno.html#kviz (ovaj link ide u opis profila na mrežama i na QR kod).
+
+Stranica ima `noindex`, kao i ostale stranice osim početne.
+
+### Tekstovi projekta (blog)
 
 Tekstovi projekta su u folderu `blog/`, jedan HTML fajl po tekstu. Novi tekst dodaješ ovako:
 
 1. Kopiraj postojeći fajl iz `blog/` (na primer `deca-i-ai.html`) pod novim imenom, malim slovima i sa crticama, bez č, ć, š, ž, đ u imenu fajla.
 2. U novom fajlu promeni `<title>`, `description`, naslov, vreme čitanja, tekst i izvore.
 3. U `index.html`, u sekciji `#pitaj-pametno`, kopiraj jednu `<a class="post-card">` karticu i promeni link, naslov i opis.
+4. U `projekti/pitaj-pametno.html`, u delu „Tekstovi projekta“, dodaj isti link.
 
 U tekstovima stoje samo proverljive tvrdnje: svaka brojka ima izvor na dnu teksta. Iskustva sa radionica pišu se samo ako su stvarna.
 
 ## Stranice realizovanih projekata
 
-Detaljan opis projekta ide u folder `projekti/`. Stranica koristi iste stilove kao blog. Stranice su povezane linkom „Sledeći projekat“ na dnu: Most jednakih prava → StudRun → Kultura podrške → Porodica kao izbor budućnosti → Pitaj pametno.
+Detaljan opis projekta ide u folder `projekti/`. Stranica koristi iste stilove kao blog. Stranice su povezane linkom „Sledeći projekat“ na dnu: Most jednakih prava → StudRun → Kultura podrške → Porodica kao izbor budućnosti → Pitaj pametno (`projekti/pitaj-pametno.html`).
 
 Tekst za „Porodica kao izbor budućnosti“ je **okvirni**: napisan je prema nazivu projekta (ciljevi i teme, bez rezultata). Kada stigne izveštaj, proveri ga i dopuni rezultatima, i na stranici i u prozoru `dialog-porodica`.
 
@@ -161,7 +184,7 @@ index.html         Sadržaj i SEO metapodaci
 styles.css         Vizuelni sistem i responzivni prikaz
 app.js             Navigacija, animacije i dinamički sadržaj
 blog/              Tekstovi projekta „Pitaj pametno“ i blog.js (traka čitanja)
-projekti/          Stranice sa detaljnim opisom realizovanih projekata
+projekti/          Stranice projekata; pitaj-pametno.html i .js su kviz i alati projekta
 data/site.js       Podaci radionice
 assets/            Logo, fontovi i ostali javni resursi
 scripts/           Lokalni server i priprema za hosting

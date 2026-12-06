@@ -77,11 +77,12 @@
         <span class="brand-mark"><img src="assets/ercm-progres-logo.png" alt="" width="1448" height="1086"></span>
         <span class="brand-type"><span>ERCM <b>PROGRES</b></span><small>PROSTOR ZA NOVE IDEJE</small></span>
       </a>
+      <!-- Linkovi idu istim redom kao sekcije na stranici. -->
       <nav id="main-nav" aria-label="Glavna navigacija">
+        <a class="nav-campaign-link" href="#pitaj-pametno">Pitaj pametno</a>
         <a class="nav-ai-link" href="#google-ai-pro">AI Pro popust</a>
         <a href="#o-nama">O nama</a>
         <a href="#projekti">Projekti</a>
-        <a href="#pitaj-pametno">Pitaj pametno</a>
         <a href="#plan-2027">Plan 2027</a>
         <a href="#timovi">Timovi</a>
         <a href="#kontakt">Kontakt</a>
@@ -147,8 +148,114 @@
         <a href="#google-ai-pro" class="scroll-cue"><span>GOOGLE AI PRO POPUST</span></a>
         <div class="hero-news">
           <a href="#google-ai-pro"><b>Aktuelno:</b> Google AI Pro za studente iz Srbije</a>
-          <a href="#pitaj-pametno"><b>Novi projekat:</b> #PitajPametno</a>
+          <a href="projekti/pitaj-pametno.html#kviz"><b>Novi projekat:</b> Kviz #PitajPametno</a>
           <a href="#plan-2027"><b>2027:</b> godina IT-a za mlade</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJEKAT "PITAJ PAMETNO" =====
+         Stoji odmah ispod početka stranice, da posetilac ne mora mnogo da skroluje.
+         Kviz, alat za pitanja i izazov su na posebnoj stranici: projekti/pitaj-pametno.html.
+         Novi tekst dodaješ u dva koraka:
+         1. napraviš novi fajl u folderu blog/ (kopiraj postojeći tekst i promeni sadržaj)
+         2. ovde kopiraš jednu <a class="post-card"> karticu i promeniš link, naslov i opis -->
+    <section class="campaign section-pad" id="pitaj-pametno" aria-labelledby="campaign-title">
+      <div class="wrap">
+
+        <!-- Traka na vrhu: predstavlja "Pitaj pametno" kao projekat organizacije. -->
+        <div class="campaign-banner reveal">
+          <span class="campaign-banner-label"><i class="status-dot" aria-hidden="true"></i> Novi projekat</span>
+          <span class="campaign-banner-tag">#PitajPametno</span>
+        </div>
+
+        <div class="section-heading reveal">
+          <h2 id="campaign-title">Pitaj <span class="mark-word">pametno.</span></h2>
+          <p>AI ti daje odgovore.<br>Pametna pitanja su na tebi.</p>
+        </div>
+
+        <!-- Tri dugmeta za akciju. Vode na delove stranice projekta.
+             Isti blok postoji i na vrhu stranice projekta. -->
+        <div class="campaign-actions reveal">
+          <a class="campaign-action campaign-action-main" href="projekti/pitaj-pametno.html#kviz">
+            <small>Kviz · 2 minuta</small>
+            <strong>Koliko pametno koristiš AI?</strong>
+            <span>10 situacija iz stvarnog života. Posle svakog odgovora saznaš šta je tačno i zašto.</span>
+            <b class="campaign-action-go">Uradi kviz</b>
+          </a>
+          <a class="campaign-action" href="projekti/pitaj-pametno.html#sastavi">
+            <small>Alat</small>
+            <strong>Sastavi pametno pitanje</strong>
+            <span>Popuni četiri polja i dobiješ pitanje spremno za ChatGPT, Gemini ili Claude.</span>
+            <b class="campaign-action-go">Otvori alat</b>
+          </a>
+          <a class="campaign-action" href="projekti/pitaj-pametno.html#izazov">
+            <small>Izazov · 7 dana</small>
+            <strong>7 dana pametnog AI-ja</strong>
+            <span>Sedam malih zadataka, po jedan dnevno. Neke radiš sa porodicom.</span>
+            <b class="campaign-action-go">Prihvati izazov</b>
+          </a>
+        </div>
+
+        <!-- Pravilo 3P: najvažnija poruka projekta. Isti tekst je i na stranici projekta. -->
+        <span class="small-label campaign-label">Pravilo projekta</span>
+        <div class="campaign-rule reveal">
+          <div>
+            <strong>Pitaj.</strong>
+            <p>Reci AI-ju šta ti treba, za šta i u kom obliku. Bolje pitanje, bolji odgovor.</p>
+          </div>
+          <div>
+            <strong>Proveri.</strong>
+            <p>AI zvuči sigurno i kad greši. Važne činjenice i izvore proveri pre nego što im poveruješ.</p>
+          </div>
+          <div>
+            <strong>Pazi.</strong>
+            <p>Ne deli lične podatke ni tuđe fotografije. Hitnost, tajnost i novac su znaci prevare.</p>
+          </div>
+        </div>
+
+        <!-- Istaknuta rečenica: zašto smo pokrenuli projekat. -->
+        <p class="campaign-highlight reveal">Na našim radionicama u 2025. i 2026. godini veštačka inteligencija je bila tema koja je mlade najviše zanimala.</p>
+
+        <span class="small-label campaign-label">Tekstovi projekta</span>
+        <div class="post-list">
+          <a class="post-card reveal" href="blog/pitaj-pametno-5-pravila.html">
+            <h3>5 pravila za pametno korišćenje veštačke inteligencije</h3>
+            <p>Kako da AI koristiš za učenje, a da ne veruješ svemu, ne deliš previše i ne upadneš u zamku.</p>
+            <span class="post-more">Pročitaj tekst</span>
+          </a>
+          <a class="post-card reveal" href="blog/deca-i-ai.html">
+            <h3>Treba li deci zabraniti veštačku inteligenciju?</h3>
+            <p>Šta pravila popularnih AI alata kažu o uzrastu i kako decu uvesti u svet veštačke inteligencije korak po korak.</p>
+            <span class="post-more">Pročitaj tekst</span>
+          </a>
+          <a class="post-card reveal" href="blog/bezbedni-ai-alati.html">
+            <h3>Koji AI alati su bezbedni i kako to proveriti</h3>
+            <p>Sedam pitanja pre nego što počneš, podešavanja privatnosti u popularnim alatima i kako prepoznati lažne aplikacije.</p>
+            <span class="post-more">Pročitaj tekst</span>
+          </a>
+          <a class="post-card reveal" href="blog/deepfake-i-prevare.html">
+            <h3>Kako da prepoznaš deepfake i AI prevare</h3>
+            <p>Kako da proveriš sumnjiv snimak, glas ili poruku pre nego što reaguješ.</p>
+            <span class="post-more">Pročitaj tekst</span>
+          </a>
+          <a class="post-card reveal" href="blog/ai-u-svakodnevici-mladih.html">
+            <h3>Kako je AI postao deo svakodnevice mladih i šta se promenilo</h3>
+            <p>Vremenska linija od 2022. godine do danas i sedam stvari koje su se promenile.</p>
+            <span class="post-more">Pročitaj tekst</span>
+          </a>
+        </div>
+
+        <!-- Poziv da posetilac pošalje pitanje. Iz pitanja biramo teme novih tekstova. -->
+        <div class="campaign-ask reveal">
+          <div>
+            <h3>Imaš pitanje o AI?</h3>
+            <p>Pošalji nam ga. Pitanja koja nam stignu biraćemo za teme novih tekstova projekta.</p>
+          </div>
+          <div class="campaign-ask-links">
+            <a class="button button-lime" href="mailto:ercmprogres@gmail.com?subject=Pitaj%20pametno%3A%20moje%20pitanje&amp;body=Zdravo%2C%20ERCM%20Progres!%0A%0AMoje%20pitanje%20o%20ve%C5%A1ta%C4%8Dkoj%20inteligenciji%3A%0A%0A">Pošalji pitanje</a>
+            <a class="text-link" href="projekti/pitaj-pametno.html">Sve o projektu</a>
+          </div>
         </div>
       </div>
     </section>
@@ -161,12 +268,14 @@
         <span>ŽIVOTNA SREDINA</span><span class="ticker-star">•</span>
         <span>SPORT</span><span class="ticker-star">•</span>
         <span>#PITAJPAMETNO</span><span class="ticker-star">•</span>
+        <span>PITAJ. PROVERI. PAZI.</span><span class="ticker-star">•</span>
         <span>GOOGLE AI PRO ZA STUDENTE</span><span class="ticker-star">•</span>
         <span>ZDRAV ŽIVOT</span><span class="ticker-star">•</span>
         <span>JEDNAKA PRAVA</span><span class="ticker-star">•</span>
         <span>ŽIVOTNA SREDINA</span><span class="ticker-star">•</span>
         <span>SPORT</span><span class="ticker-star">•</span>
         <span>#PITAJPAMETNO</span><span class="ticker-star">•</span>
+        <span>PITAJ. PROVERI. PAZI.</span><span class="ticker-star">•</span>
       </div>
     </div>
 
@@ -533,7 +642,7 @@
             </div>
             <div class="ai-note-item">
               <span class="small-label">Koristi pametno</span>
-              <p>AI je odličan pomoćnik za učenje, ali uvek proveri izvore i poštuj pravila svog fakulteta. Pročitaj i naš projekat <a href="#pitaj-pametno">#PitajPametno</a>.</p>
+              <p>AI je odličan pomoćnik za učenje, ali uvek proveri izvore i poštuj pravila svog fakulteta. Uradi i naš <a href="projekti/pitaj-pametno.html#kviz">kviz #PitajPametno</a>.</p>
             </div>
           </div>
 
@@ -779,10 +888,10 @@
               </li>
               <li class="history-item">
                 <span class="history-dot" aria-hidden="true"></span>
-                <!-- Aktuelni projekat: tamna kartica, vodi na sekciju Pitaj pametno (bez prozora). -->
+                <!-- Aktuelni projekat: tamna kartica, vodi na stranicu projekta Pitaj pametno (bez prozora). -->
                 <article class="history-card history-card-now reveal">
                   <span class="history-date"><i class="status-dot" aria-hidden="true"></i> U toku</span>
-                  <h3><a class="history-open" href="#pitaj-pametno">Pitaj pametno</a></h3>
+                  <h3><a class="history-open" href="projekti/pitaj-pametno.html">Pitaj pametno</a></h3>
                   <p>Kako veštačku inteligenciju koristiti pametno i bezbedno.</p>
                   <span class="history-more" aria-hidden="true">Pogledaj projekat</span>
                 </article>
@@ -805,78 +914,6 @@
             </ol>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== PROJEKAT "PITAJ PAMETNO" =====
-         Novi tekst dodaješ u dva koraka:
-         1. napraviš novi fajl u folderu blog/ (kopiraj postojeći tekst i promeni sadržaj)
-         2. ovde kopiraš jednu <a class="post-card"> karticu i promeniš link, naslov i opis -->
-    <section class="campaign section-pad" id="pitaj-pametno" aria-labelledby="campaign-title">
-      <div class="wrap">
-
-        <!-- Traka na vrhu: predstavlja "Pitaj pametno" kao projekat organizacije. -->
-        <div class="campaign-banner reveal">
-          <span class="campaign-banner-label"><i class="status-dot" aria-hidden="true"></i> Novi projekat</span>
-          <span class="campaign-banner-tag">#PitajPametno</span>
-        </div>
-
-        <div class="section-heading reveal">
-          <h2 id="campaign-title">Pitaj <span class="mark-word">pametno.</span></h2>
-          <p>Projekat o pametnom i bezbednom<br>korišćenju veštačke inteligencije.</p>
-        </div>
-
-        <!-- Osnovni podaci o projektu. -->
-        <div class="campaign-facts reveal">
-          <div><span>Vrsta</span><strong>Edukativni projekat i kampanja</strong></div>
-          <div><span>Za koga</span><strong>Mladi, deca i roditelji</strong></div>
-          <div><span>Gde</span><strong>Sajt i društvene mreže ERCM Progres</strong></div>
-          <div><span>Status</span><strong>U toku</strong></div>
-        </div>
-
-        <!-- Istaknuta rečenica: ovo je najvažnija poruka projekta. -->
-        <p class="campaign-highlight reveal">Na našim radionicama u 2025. i 2026. godini veštačka inteligencija je bila tema koja je mlade najviše zanimala.</p>
-
-        <div class="campaign-intro reveal">
-          <p class="campaign-lead">Mnogi mladi danas svakodnevno koriste veštačku inteligenciju, za učenje, pisanje, savete i zabavu. Projekat „Pitaj pametno“ nastavlja razgovore koje smo o tome vodili na našim radionicama. Pišemo o tome kako AI koristiti pametno i bezbedno, iz ugla mladih, dece, porodice i zaštite.</p>
-          <ul class="campaign-topics">
-            <li>Kako pravilno koristiti AI</li>
-            <li>Koji sajtovi i alati su bezbedni</li>
-            <li>Deca i AI: da li i kako da istražuju</li>
-            <li>AI u svakodnevici mladih</li>
-            <li>Šta se promenilo poslednjih godina</li>
-          </ul>
-        </div>
-
-        <div class="post-list">
-          <a class="post-card reveal" href="blog/pitaj-pametno-5-pravila.html">
-            <h3>5 pravila za pametno korišćenje veštačke inteligencije</h3>
-            <p>Kako da AI koristiš za učenje, a da ne veruješ svemu, ne deliš previše i ne upadneš u zamku.</p>
-            <span class="post-more">Pročitaj tekst</span>
-          </a>
-          <a class="post-card reveal" href="blog/deca-i-ai.html">
-            <h3>Treba li deci zabraniti veštačku inteligenciju?</h3>
-            <p>Šta pravila popularnih AI alata kažu o uzrastu i kako decu uvesti u svet veštačke inteligencije korak po korak.</p>
-            <span class="post-more">Pročitaj tekst</span>
-          </a>
-          <a class="post-card reveal" href="blog/bezbedni-ai-alati.html">
-            <h3>Koji AI alati su bezbedni i kako to proveriti</h3>
-            <p>Sedam pitanja pre nego što počneš, podešavanja privatnosti u popularnim alatima i kako prepoznati lažne aplikacije.</p>
-            <span class="post-more">Pročitaj tekst</span>
-          </a>
-          <a class="post-card reveal" href="blog/deepfake-i-prevare.html">
-            <h3>Kako da prepoznaš deepfake i AI prevare</h3>
-            <p>Kako da proveriš sumnjiv snimak, glas ili poruku pre nego što reaguješ.</p>
-            <span class="post-more">Pročitaj tekst</span>
-          </a>
-          <a class="post-card reveal" href="blog/ai-u-svakodnevici-mladih.html">
-            <h3>Kako je AI postao deo svakodnevice mladih i šta se promenilo</h3>
-            <p>Vremenska linija od 2022. godine do danas i sedam stvari koje su se promenile.</p>
-            <span class="post-more">Pročitaj tekst</span>
-          </a>
-        </div>
-
-        
       </div>
     </section>
 
