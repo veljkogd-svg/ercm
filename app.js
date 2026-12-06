@@ -144,7 +144,7 @@ function buildRibbons(titles) {
     return ribbon;
   };
   const shifted = [...titles.slice(2), ...titles.slice(0, 2)];
-  stage.append(makeRibbon('ribbon-lime', titles, '✳'), makeRibbon('ribbon-ink', shifted, '↗'));
+  stage.append(makeRibbon('ribbon-lime', titles, '✳'), makeRibbon('ribbon-ink', shifted, '•'));
   stage.hidden = false;
 }
 
@@ -364,3 +364,45 @@ window.addEventListener('scroll', () => {
     scrollFrame = 0;
   });
 }, { passive: true });
+
+// ----- Google AI Pro za studente: interaktivni prikaz mogućnosti -----
+const aiTabs = [...document.querySelectorAll('[data-ai-tab]')];
+const aiPanels = [...document.querySelectorAll('[data-ai-panel]')];
+
+if (aiTabs.length && aiPanels.length) {
+  const activateAiTab = (tab, moveFocus = false) => {
+    const target = tab.dataset.aiTab;
+    aiTabs.forEach(item => {
+      const selected = item === tab;
+      item.classList.toggle('is-active', selected);
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+    });
+    aiPanels.forEach(panel => {
+      const active = panel.dataset.aiPanel === target;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+    if (moveFocus) tab.focus();
+  };
+
+  aiTabs.forEach((tab, index) => {
+    tab.tabIndex = tab.classList.contains('is-active') ? 0 : -1;
+    tab.addEventListener('click', () => activateAiTab(tab));
+    tab.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        activateAiTab(aiTabs[(index + 1) % aiTabs.length], true);
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        activateAiTab(aiTabs[(index - 1 + aiTabs.length) % aiTabs.length], true);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        activateAiTab(aiTabs[0], true);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        activateAiTab(aiTabs[aiTabs.length - 1], true);
+      }
+    });
+  });
+}
