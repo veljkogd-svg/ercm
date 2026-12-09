@@ -6,7 +6,7 @@
   --lime: #b9ed73;
   --line: #d7dbcf;
   --muted: #58665c;
-  --header-height: 168px;
+  --header-height: 126px;
   --ease: cubic-bezier(.2,.75,.2,1);
 }
 
@@ -409,7 +409,7 @@ h2 {
 
 nav {
   display: flex;
-  gap: 30px;
+  gap: 22px;
 }
 
 nav a {
@@ -6168,5 +6168,133 @@ html:has(.project-dialog[open]) {
   .ai-cta-row .button,
   .ai-bottom-cta .button {
     width: 100%;
+  }
+}
+
+/* =========================================================
+   Publikacije i dokumenti (Statut)
+   ========================================================= */
+.publications {
+  border-top: 1px solid var(--line);
+}
+
+.publication-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: center;
+  padding: 36px;
+  background: #ffffff;
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--green);
+  box-shadow: 8px 8px 0 rgba(16, 43, 40, .07);
+}
+
+.publication-badge {
+  width: 96px;
+  height: 112px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.publication-badge span {
+  padding: 3px 8px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.publication-badge small {
+  font-size: 11px;
+  color: #b7c8bc;
+  letter-spacing: .04em;
+}
+
+.publication-body .small-label {
+  display: block;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.publication-body h3 {
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  margin-bottom: 10px;
+}
+
+.publication-body p {
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.publication-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.publication-download {
+  padding: 13px 20px;
+  border: 1px solid var(--ink);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .25s;
+}
+
+.publication-download:hover {
+  background: var(--lime);
+}
+
+@media (max-width: 960px) {
+  .publication-card {
+    grid-template-columns: 80px minmax(0, 1fr);
+    padding: 28px 24px;
+    gap: 22px;
+  }
+  .publication-badge {
+    width: 80px;
+    height: 96px;
+  }
+  .publication-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .publication-actions .button,
+  .publication-download {
+    flex: 1;
+  }
+}
+
+@media (max-width: 580px) {
+  .publication-card {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+  }
+  .publication-badge {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 10px 14px;
+    gap: 12px;
+  }
+  .publication-actions {
+    flex-direction: column;
   }
 }

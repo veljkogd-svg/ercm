@@ -38,23 +38,6 @@ window.matchMedia('(min-width: 851px)').addEventListener('change', event => { if
 // This is the supplied registration total, not a simulated live counter.
 document.querySelectorAll('[data-registration-count]').forEach(node => { node.textContent = String(workshop.registrations); });
 
-const dialog = document.querySelector('#registration-dialog');
-const registrationEmail = document.querySelector('#registration-email');
-const dateInputs = [...dialog.querySelectorAll('[name="workshop-date"]')];
-dateInputs.forEach((input, index) => {
-  if (input.value === 'all' || !workshop.dates[index - 1]) return;
-  input.value = workshop.dates[index - 1];
-});
-const buildEmailLink = () => {
-  const choice = dateInputs.find(input => input.checked)?.value || 'all';
-  const selected = choice === 'all' ? workshop.dates.join(' i ') : choice;
-  const subject = `Prijava za LinkedIn i CV radionicu: ${selected}`;
-  const body = `Zdravo, ERCM Progres!\n\nŽelim da se prijavim za LinkedIn i CV radionicu putem Zooma.\nZanimaju me: ${selected}\n\nIme i prezime: \n\nMolim vas da mi pošaljete detalje radionice.\n\nHvala!`;
-  registrationEmail.href = `mailto:${workshop.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-};
-dateInputs.forEach(input => input.addEventListener('change', buildEmailLink));
-buildEmailLink();
-
 function safeWebUrl(value) {
   if (typeof value !== 'string' || !value.trim()) return null;
   try {
@@ -62,25 +45,45 @@ function safeWebUrl(value) {
     return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
   } catch { return null; }
 }
-const externalRegistration = safeWebUrl(workshop.registrationUrl);
-document.querySelectorAll('[data-register]').forEach(link => {
-  if (externalRegistration) { link.href = externalRegistration; return; }
-  link.href = registrationEmail.href;
-  link.addEventListener('click', event => {
-    if (typeof dialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    closeMenu();
-    dialog.showModal();
+
+const dialog = document.querySelector('#registration-dialog');
+const registrationEmail = document.querySelector('#registration-email');
+if (dialog && registrationEmail) {
+  const dateInputs = [...dialog.querySelectorAll('[name="workshop-date"]')];
+  dateInputs.forEach((input, index) => {
+    if (input.value === 'all' || !workshop.dates[index - 1]) return;
+    input.value = workshop.dates[index - 1];
   });
-});
-dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  const bounds = dialog.getBoundingClientRect();
-  if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
-});
-// Scroll locking also handles the native Escape-to-close dialog behavior.
-const dialogObserver = new MutationObserver(() => { document.documentElement.style.overflow = dialog.open ? 'hidden' : ''; });
-dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  const buildEmailLink = () => {
+    const choice = dateInputs.find(input => input.checked)?.value || 'all';
+    const selected = choice === 'all' ? workshop.dates.join(' i ') : choice;
+    const subject = `Prijava za LinkedIn i CV radionicu: ${selected}`;
+    const body = `Zdravo, ERCM Progres!\n\nŽelim da se prijavim za LinkedIn i CV radionicu putem Zooma.\nZanimaju me: ${selected}\n\nIme i prezime: \n\nMolim vas da mi pošaljete detalje radionice.\n\nHvala!`;
+    registrationEmail.href = `mailto:${workshop.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  dateInputs.forEach(input => input.addEventListener('change', buildEmailLink));
+  buildEmailLink();
+
+  const externalRegistration = safeWebUrl(workshop.registrationUrl);
+  document.querySelectorAll('[data-register]').forEach(link => {
+    if (externalRegistration) { link.href = externalRegistration; return; }
+    link.href = registrationEmail.href;
+    link.addEventListener('click', event => {
+      if (typeof dialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      closeMenu();
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    const bounds = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
+  });
+  // Scroll locking also handles the native Escape-to-close dialog behavior.
+  const dialogObserver = new MutationObserver(() => { document.documentElement.style.overflow = dialog.open ? 'hidden' : ''; });
+  dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+}
 
 // ----- Prozori (popup) sa projektima -----
 // Link na kartici ima data-dialog="id prozora". Klik otvara prozor umesto nove stranice.
