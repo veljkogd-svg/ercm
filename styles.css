@@ -6172,22 +6172,58 @@ html:has(.project-dialog[open]) {
 }
 
 /* =========================================================
-   Publikacije i dokumenti (Statut)
+   Publikacije, pinovan Statut i arhiva javnih poziva
    ========================================================= */
 .publications {
   border-top: 1px solid var(--line);
 }
 
 .publication-card {
+  background: #ffffff;
+  border: 1px solid var(--ink);
+  box-shadow: 8px 8px 0 rgba(16, 43, 40, .08);
+}
+
+.publication-pinned {
+  border-width: 2px;
+  box-shadow: 10px 10px 0 rgba(16, 43, 40, .12);
+}
+
+.publication-pin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 24px;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+
+.pin-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  color: var(--lime);
+}
+
+.pin-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #b7c8bc;
+}
+
+.publication-pinned-main {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr) auto;
   gap: 32px;
   align-items: center;
-  padding: 36px;
-  background: #ffffff;
-  border: 1px solid var(--ink);
-  border-left: 6px solid var(--green);
-  box-shadow: 8px 8px 0 rgba(16, 43, 40, .07);
+  padding: 32px 36px;
 }
 
 .publication-badge {
@@ -6217,12 +6253,6 @@ html:has(.project-dialog[open]) {
   font-size: 11px;
   color: #b7c8bc;
   letter-spacing: .04em;
-}
-
-.publication-body .small-label {
-  display: block;
-  color: var(--green);
-  margin-bottom: 8px;
 }
 
 .publication-body h3 {
@@ -6260,10 +6290,180 @@ html:has(.project-dialog[open]) {
   background: var(--lime);
 }
 
+/* Arhiva objava i poziva po projektima */
+.publications-archive {
+  margin-top: 64px;
+}
+
+.archive-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.archive-head .small-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.archive-head p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.pub-calls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-call-item {
+  display: flex;
+}
+
+.pub-call-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  transition: background .25s, transform .25s var(--ease), box-shadow .25s;
+}
+
+.pub-call-card:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 rgba(16, 43, 40, .09);
+}
+
+.pub-call-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pub-call-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  background: #e6ecdd;
+  color: var(--ink);
+}
+
+.pub-call-period {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--green);
+}
+
+.pub-call-card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+
+.pub-call-trigger {
+  padding: 0;
+  background: none;
+  text-align: left;
+  font-weight: 600;
+  color: inherit;
+}
+
+/* Dugme pokriva celu karticu da klik bilo gde otvori popup */
+.pub-call-trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.pub-call-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.pub-external-link {
+  position: relative;
+  z-index: 2;
+  font-weight: 700;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pub-call-footer {
+  margin-top: auto;
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--ink);
+  transition: color .25s, border-color .25s;
+}
+
+.pub-call-card:hover .pub-call-footer {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+/* Popup obaveštenje za završene projekte */
+.closed-call-badge {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 10px;
+  background: var(--ink);
+  color: var(--lime);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.closed-call-dialog .eyebrow {
+  display: block;
+  color: var(--green);
+}
+
+.closed-call-note {
+  margin-bottom: 28px;
+  padding: 14px 16px;
+  background: #e9efdf;
+  border-left: 3px solid var(--green);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+@media (max-width: 1040px) {
+  .pub-calls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 960px) {
-  .publication-card {
+  .publication-pinned-main {
     grid-template-columns: 80px minmax(0, 1fr);
-    padding: 28px 24px;
+    padding: 26px 24px;
     gap: 22px;
   }
   .publication-badge {
@@ -6281,10 +6481,16 @@ html:has(.project-dialog[open]) {
   }
 }
 
-@media (max-width: 580px) {
-  .publication-card {
+@media (max-width: 640px) {
+  .pub-calls-grid {
     grid-template-columns: 1fr;
-    padding: 22px 20px;
+  }
+  .publication-pin-bar {
+    padding: 10px 16px;
+  }
+  .publication-pinned-main {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
   }
   .publication-badge {
     width: 100%;

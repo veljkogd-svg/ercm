@@ -936,27 +936,158 @@
     <!-- ===== PUBLIKACIJE I DOKUMENTI ===== -->
     <section class="publications section-pad" id="publikacije" aria-labelledby="publications-title">
       <div class="wrap">
-        <div class="section-meta"><span class="eyebrow">Publikacije i dokumenti</span></div>
+        <div class="section-meta"><span class="eyebrow">Publikacije i javni pozivi</span></div>
         <div class="section-heading reveal">
-          <h2 id="publications-title">Javnost rada i<br><span class="mark-word">dokumenti.</span></h2>
-          <p>Zvanična akta i publikacije<br>udruženja ERCM Progres.</p>
+          <h2 id="publications-title">Javnost rada i<br><span class="mark-word">objave.</span></h2>
+          <p>Zvanični dokumenti i arhiva<br>javnih poziva za projekte.</p>
         </div>
 
-        <article class="publication-card reveal">
-          <div class="publication-badge" aria-hidden="true">
-            <span>PDF</span>
-            <small>18 STR.</small>
+        <!-- Pinovan glavni dokument: Statut udruženja -->
+        <article class="publication-card publication-pinned reveal" aria-label="Izdvojen dokument: Statut udruženja">
+          <div class="publication-pin-bar">
+            <span class="pin-indicator">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M9.5 1.5L14.5 6.5L12.5 8.5L10.5 7.5L7.5 10.5L8.5 12.5L7 14L4.5 11.5L1.5 14.5L1 14L4 11L1.5 8.5L3 7L5 8L8 5L7 3L9.5 1.5Z" fill="currentColor"/>
+              </svg>
+              IZDVOJEN DOKUMENT
+            </span>
+            <span class="pin-meta">Opšti akt udruženja · Usvojen 26.10.2024.</span>
           </div>
-          <div class="publication-body">
-            <span class="small-label">Opšti akt udruženja · Usvojen 26.10.2024. u Beogradu</span>
-            <h3>Statut Udruženja građana „Edukativni-razvojni centar za mlade Progres“</h3>
-            <p>Osnovni opšti akt kojim se uređuju ciljevi, oblasti delovanja, članstvo, organi upravljanja i javnost rada udruženja, u skladu sa Zakonom o udruženjima.</p>
-          </div>
-          <div class="publication-actions">
-            <a class="button button-dark" href="assets/statut-ercm-progres.pdf" target="_blank" rel="noopener">Otvori Statut</a>
-            <a class="publication-download" href="assets/statut-ercm-progres.pdf" download="Statut-ERCM-Progres.pdf">Preuzmi PDF</a>
+          <div class="publication-pinned-main">
+            <div class="publication-badge" aria-hidden="true">
+              <span>PDF</span>
+              <small>18 STR.</small>
+            </div>
+            <div class="publication-body">
+              <h3>Statut Udruženja građana „Edukativni-razvojni centar za mlade Progres“</h3>
+              <p>Osnovni opšti akt kojim se uređuju ciljevi, oblasti delovanja, članstvo, organi upravljanja i javnost rada udruženja, u skladu sa Zakonom o udruženjima.</p>
+            </div>
+            <div class="publication-actions">
+              <a class="button button-dark" href="assets/statut-ercm-progres.pdf" target="_blank" rel="noopener">Otvori Statut</a>
+              <a class="publication-download" href="assets/statut-ercm-progres.pdf" download="Statut-ERCM-Progres.pdf">Preuzmi PDF</a>
+            </div>
           </div>
         </article>
+
+        <!-- Hronološka arhiva objava i poziva za učešće (od najstarijeg do najnovijeg) -->
+        <div class="publications-archive">
+          <div class="archive-head reveal">
+            <span class="small-label">Objave i javni pozivi po projektima</span>
+            <p>Pregled objavljenih poziva za prijave učesnika i volontera po projektima i programskim celinama.</p>
+          </div>
+
+          <ol class="pub-calls-grid">
+            <li class="pub-call-item reveal">
+              <article class="pub-call-card">
+                <div class="pub-call-top">
+                  <span class="pub-call-tag">Javni poziv</span>
+                </div>
+                <h3><button type="button" class="pub-call-trigger" data-closed-call data-call-title="Most jednakih prava — Prijave za učesnike">Otvorene prijave za program „Most jednakih prava“</button></h3>
+                <p>Pozivamo učenike, studente i mlade od 18 do 26 godina iz Beograda da se prijave za edukativni program o rodnoj ravnopravnosti, prepoznavanju stereotipa i jednakim šansama za sve mlade.</p>
+                <span class="pub-call-footer" aria-hidden="true">Prijava za učešće</span>
+              </article>
+            </li>
+
+            <li class="pub-call-item reveal">
+              <article class="pub-call-card">
+                <div class="pub-call-top">
+                  <span class="pub-call-tag">Javni poziv</span>
+                </div>
+                <h3><button type="button" class="pub-call-trigger" data-closed-call data-call-title="Sport i inovacije — Prijave za program">Prijave za program „Sport i inovacije“</button></h3>
+                <p>U toku su prijave za mlade koji žele da kroz program povežu fizičku aktivnost, rekreaciju i zdrave svakodnevne navike kao važan deo odrastanja.</p>
+                <span class="pub-call-footer" aria-hidden="true">Prijava za učešće</span>
+              </article>
+            </li>
+
+            <li class="pub-call-item reveal">
+              <article class="pub-call-card">
+                <div class="pub-call-top">
+                  <span class="pub-call-tag">StudRun</span>
+                </div>
+                <h3><button type="button" class="pub-call-trigger" data-closed-call data-call-title="StudRun — Studentska trka">Studentska trka StudRun</button></h3>
+                <p>Poseti sajt <a class="pub-external-link" href="https://www.studrun.rs" target="_blank" rel="noopener">studrun.rs</a>.</p>
+                <span class="pub-call-footer" aria-hidden="true">studrun.rs</span>
+              </article>
+            </li>
+
+            <li class="pub-call-item reveal">
+              <article class="pub-call-card">
+                <div class="pub-call-top">
+                  <span class="pub-call-tag">Javni poziv</span>
+                </div>
+                <h3><button type="button" class="pub-call-trigger" data-closed-call data-call-title="Zelena agenda za mlade — Poziv za učešće">Poziv za učešće u programu „Zelena agenda za mlade“</button></h3>
+                <p>Prijave su otvorene za mlade koji žele da predlože ekološke ideje, razvijaju održive navike i učestvuju u aktivnostima za očuvanje životne sredine u zajednici.</p>
+                <span class="pub-call-footer" aria-hidden="true">Prijava za učešće</span>
+              </article>
+            </li>
+
+            <li class="pub-call-item reveal">
+              <article class="pub-call-card">
+                <div class="pub-call-top">
+                  <span class="pub-call-tag">Javni poziv</span>
+                </div>
+                <h3><button type="button" class="pub-call-trigger" data-closed-call data-call-title="Izaberi zdravlje - mladi bez stresa — Prijave">Prijave za program „Izaberi zdravlje - mladi bez stresa“</button></h3>
+                <p>Otvorene su prijave za edukativne susrete posvećene očuvanju mentalnog i fizičkog zdravlja mladih, zdravim navikama i pravovremenom savladavanju stresa.</p>
+                <span class="pub-call-footer" aria-hidden="true">Prijava za učešće</span>
+              </article>
+            </li>
+
+            <li class="pub-call-item reveal">
+              <article class="pub-call-card">
+                <div class="pub-call-top">
+                  <span class="pub-call-tag">Kultura podrške · Deo I</span>
+                </div>
+                <h3><button type="button" class="pub-call-trigger" data-closed-call data-call-title="Kultura podrške (Deo I) — Obuka mladih volontera">Prijave za obuku mladih volontera na projektu</button></h3>
+                <p>Pozivamo mlade iz Beograda da se prijave za obuku volontera i uključe u organizaciju edukativnih aktivnosti i kampanje posvećene zdravim porodičnim odnosima.</p>
+                <span class="pub-call-footer" aria-hidden="true">Prijava za volontere</span>
+              </article>
+            </li>
+
+            <li class="pub-call-item reveal">
+              <article class="pub-call-card">
+                <div class="pub-call-top">
+                  <span class="pub-call-tag">Kultura podrške · Deo II</span>
+                </div>
+                <h3><button type="button" class="pub-call-trigger" data-closed-call data-call-title="Kultura podrške (Deo II) — Edukativne radionice i obuke">Prijave za radionice za mlade, roditelje i buduće roditelje</button></h3>
+                <p>U toku su prijave za radionice o komunikaciji u porodici, odgovornom roditeljstvu i mentalnom zdravlju, koje vode stručnjaci iz psihologije, pedagogije i socijalnog rada.</p>
+                <span class="pub-call-footer" aria-hidden="true">Prijava za radionice</span>
+              </article>
+            </li>
+
+            <li class="pub-call-item reveal">
+              <article class="pub-call-card">
+                <div class="pub-call-top">
+                  <span class="pub-call-tag">Kultura podrške · Deo III</span>
+                </div>
+                <h3><button type="button" class="pub-call-trigger" data-closed-call data-call-title="Kultura podrške (Deo III) — Paneli i Forum mladih i porodica">Poziv za panel-diskusije i završni Forum mladih i porodica</button></h3>
+                <p>Otvorene su prijave za okrugle stolove i završni Forum mladih i porodica o međugeneracijskoj solidarnosti, empatiji i konstruktivnom rešavanju konflikata.</p>
+                <span class="pub-call-footer" aria-hidden="true">Prijava za Forum</span>
+              </article>
+            </li>
+
+            <li class="pub-call-item reveal">
+              <article class="pub-call-card">
+                <div class="pub-call-top">
+                  <span class="pub-call-tag">Javni poziv</span>
+                </div>
+                <h3><button type="button" class="pub-call-trigger" data-closed-call data-call-title="Porodica kao izbor budućnosti — Prijave za edukaciju">Prijave za program „Porodica kao izbor budućnosti“</button></h3>
+                <p>U toku su prijave za mlade za edukativni program o demografskim izazovima, usklađivanju obrazovanja, posla i porodičnog života i odgovornom planiranju budućnosti.</p>
+                <span class="pub-call-footer" aria-hidden="true">Prijava za učešće</span>
+              </article>
+            </li>
+
+            <li class="pub-call-item reveal">
+              <article class="pub-call-card">
+                <div class="pub-call-top">
+                  <span class="pub-call-tag">StudRun</span>
+                </div>
+                <h3><button type="button" class="pub-call-trigger" data-closed-call data-call-title="StudRun — Studentska trka">Studentska trka StudRun — novi ciklus</button></h3>
+                <p>Poseti sajt <a class="pub-external-link" href="https://www.studrun.rs" target="_blank" rel="noopener">studrun.rs</a>.</p>
+                <span class="pub-call-footer" aria-hidden="true">studrun.rs</span>
+              </article>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -1100,6 +1231,20 @@
       </ul>
       <div class="dialog-actions">
         <a class="button button-dark" href="projekti/kultura-podrske.html">Pročitaj ceo opis</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Prozor za arhivirane javne pozive iz sekcije Publikacije -->
+  <dialog class="project-dialog closed-call-dialog" id="dialog-closed-call" aria-labelledby="closed-call-title">
+    <div class="project-dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Zatvori">×</button>
+      <span class="closed-call-badge">PROJEKAT JE ZAVRŠEN · PRIJAVE SU ZATVORENE</span>
+      <h2 id="closed-call-title">Javni poziv je završen</h2>
+      <p class="dialog-lead">Ovaj javni poziv za prijavu učesnika objavljen je u vreme realizacije projekta. Prijave više nisu aktivne jer je projekat uspešno završen.</p>
+      <p class="closed-call-note">Za nove konkurse, radionice i javne pozive prati aktuelne objave na našem sajtu.</p>
+      <div class="dialog-actions">
+        <button class="button button-dark" type="button" data-close-closed-call>Zatvori obaveštenje</button>
       </div>
     </div>
   </dialog>
