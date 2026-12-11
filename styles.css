@@ -6290,6 +6290,94 @@ html:has(.project-dialog[open]) {
   background: var(--lime);
 }
 
+/* Aktivna objava u sekciji Publikacije (Materinski dom) */
+.publication-active {
+  margin-top: 28px;
+  border-width: 2px;
+  border-color: var(--ink);
+  background: #f3f8ea;
+  box-shadow: 10px 10px 0 rgba(57, 118, 49, .14);
+}
+
+.publication-active-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 11px 24px;
+  background: var(--lime);
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.active-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+.active-indicator .status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+  box-shadow: 0 0 0 4px rgba(16, 43, 40, .15);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.motion-paused .active-indicator .status-dot {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active-indicator .status-dot {
+    animation: none;
+  }
+}
+
+.active-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: #1c3a34;
+}
+
+.publication-active-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 36px;
+  align-items: center;
+  padding: 32px 36px;
+}
+
+.publication-active .publication-body p {
+  max-width: 780px;
+  color: #243c36;
+}
+
+.publication-active-sub {
+  margin-top: 12px;
+  font-size: 14px!important;
+  font-weight: 600;
+  color: var(--ink)!important;
+}
+
+.publication-active .publication-actions {
+  min-width: 220px;
+}
+
+.publication-active .publication-download {
+  background: #ffffff;
+}
+
+.publication-active .publication-download:hover {
+  background: var(--lime);
+}
+
 /* Arhiva objava i poziva po projektima */
 .publications-archive {
   margin-top: 64px;
@@ -6466,6 +6554,11 @@ html:has(.project-dialog[open]) {
     padding: 26px 24px;
     gap: 22px;
   }
+  .publication-active-main {
+    grid-template-columns: 1fr;
+    padding: 26px 24px;
+    gap: 22px;
+  }
   .publication-badge {
     width: 80px;
     height: 96px;
@@ -6485,10 +6578,12 @@ html:has(.project-dialog[open]) {
   .pub-calls-grid {
     grid-template-columns: 1fr;
   }
-  .publication-pin-bar {
+  .publication-pin-bar,
+  .publication-active-bar {
     padding: 10px 16px;
   }
-  .publication-pinned-main {
+  .publication-pinned-main,
+  .publication-active-main {
     grid-template-columns: 1fr;
     padding: 20px 16px;
   }
@@ -6502,5 +6597,695 @@ html:has(.project-dialog[open]) {
   }
   .publication-actions {
     flex-direction: column;
+  }
+}
+
+/* Prilagođavanje navigacije za srednje ekrane sa više sekcija */
+@media (max-width: 1240px) and (min-width: 851px) {
+  nav {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 1080px) and (min-width: 851px) {
+  .nav-cta {
+    display: none;
+  }
+  nav {
+    gap: 12px;
+  }
+  nav a {
+    font-size: 11.5px;
+  }
+}
+
+/* =========================================================
+   Besplatni resursi za mlade (#resursi)
+   ========================================================= */
+.resources {
+  background: #ecefe2;
+  border-top: 1px solid var(--line);
+}
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  transition: background .25s, transform .25s var(--ease), box-shadow .25s;
+}
+
+.resource-card:hover {
+  background: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 7px 7px 0 rgba(16, 43, 40, .1);
+}
+
+.resource-card-featured {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.resource-card-featured:hover {
+  background: #173b34;
+  box-shadow: 7px 7px 0 rgba(185, 237, 115, .28);
+}
+
+.resource-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resource-card-featured .resource-top {
+  border-bottom-color: rgba(246, 245, 238, .18);
+}
+
+.resource-type {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.resource-card-featured .resource-type {
+  color: var(--lime);
+}
+
+.resource-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 2px 8px;
+  background: #e1e8d5;
+  color: var(--ink);
+}
+
+.resource-card-featured .resource-tag {
+  background: rgba(185, 237, 115, .16);
+  color: var(--lime);
+}
+
+.resource-card h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -.018em;
+  margin-bottom: 12px;
+}
+
+.resource-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.resource-card-featured p {
+  color: #c5d4c9;
+}
+
+.resource-go {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border: 1px solid var(--ink);
+  transition: background .25s, color .25s;
+}
+
+.resource-card:hover .resource-go {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.resource-card-featured .resource-go {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.resource-card-featured:hover .resource-go {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* =========================================================
+   Zvanični kanal komunikacije, Lična karta i Press Kit
+   ========================================================= */
+.transparency {
+  border-top: 1px solid var(--line);
+}
+
+.official-channel-banner {
+  padding: 34px 38px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  border-top: 6px solid var(--lime);
+  box-shadow: 10px 10px 0 rgba(16, 43, 40, .1);
+  margin-bottom: 32px;
+}
+
+.official-channel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  background: rgba(185, 237, 115, .12);
+  border: 1px solid rgba(185, 237, 115, .35);
+  color: var(--lime);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  margin-bottom: 20px;
+}
+
+.official-channel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 36px;
+  align-items: center;
+}
+
+.official-channel-grid h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  margin-bottom: 12px;
+}
+
+.official-channel-grid p {
+  max-width: 760px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #cddad0;
+}
+
+.official-channel-grid strong {
+  color: var(--lime);
+}
+
+.official-channel-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 24px;
+  background: #153831;
+  border: 1px solid rgba(185, 237, 115, .35);
+  min-width: 250px;
+}
+
+.official-channel-box .small-label {
+  color: var(--lime);
+}
+
+.official-channel-box strong {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  color: var(--paper);
+}
+
+.official-channel-box a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.transparency-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.legal-card,
+.press-card {
+  display: flex;
+  flex-direction: column;
+  padding: 34px;
+  background: #ffffff;
+  border: 1px solid var(--ink);
+  box-shadow: 8px 8px 0 rgba(16, 43, 40, .06);
+}
+
+.legal-card-head {
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.legal-card-head .small-label {
+  display: block;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+
+.legal-card-head h3 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  letter-spacing: -.02em;
+}
+
+.legal-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.legal-list > div {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.legal-list-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.legal-list dt {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.legal-list dd {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.legal-list code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 2px 7px;
+  background: #edf2e3;
+  color: var(--ink);
+}
+
+/* Kutak za medije (Press / Media Kit) */
+.press-bio-block {
+  margin-bottom: 24px;
+}
+
+.press-bio-block .small-label {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.press-bio-text {
+  margin: 0 0 12px;
+  padding: 16px 18px;
+  background: var(--paper);
+  border-left: 3px solid var(--green);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.press-copy-btn {
+  padding: 9px 16px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .25s;
+}
+
+.press-copy-btn:hover,
+.press-copy-btn.is-copied {
+  background: var(--lime);
+}
+
+.press-brand-block {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 18px;
+  margin-bottom: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.press-logo-preview {
+  width: 108px;
+  height: 86px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  padding: 8px;
+}
+
+.press-logo-preview img {
+  max-height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+
+.press-brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.press-brand-info strong {
+  font-size: 15px;
+}
+
+.press-brand-info span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.press-brand-info .publication-download {
+  align-self: flex-start;
+  padding: 9px 16px;
+  font-size: 12px;
+  background: #ffffff;
+}
+
+.press-contact-note {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.press-contact-note p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.press-contact-note strong {
+  color: var(--ink);
+}
+
+@media (max-width: 1020px) {
+  .resources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .official-channel-grid,
+  .transparency-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .resources-grid,
+  .legal-list-pair,
+  .press-brand-block {
+    grid-template-columns: 1fr;
+  }
+  .official-channel-banner,
+  .legal-card,
+  .press-card {
+    padding: 22px 18px;
+  }
+  .press-logo-preview {
+    width: 100%;
+  }
+  .press-contact-note .button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   Tri interaktivna kviza na početnoj strani (#kvizovi)
+   ========================================================= */
+.home-quizzes {
+  margin-top: 72px;
+  padding-top: 56px;
+  border-top: 1px solid var(--ink);
+}
+
+.home-quizzes-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  margin-bottom: 28px;
+}
+
+.home-quizzes-head .small-label {
+  display: block;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.home-quizzes-head h3 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -.022em;
+}
+
+.home-quizzes-head p {
+  max-width: 400px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.quiz-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.quiz-pick-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 20px 22px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  text-align: left;
+  transition: background .25s, transform .25s var(--ease);
+}
+
+.quiz-pick-btn:hover {
+  background: #ffffff;
+}
+
+.quiz-pick-btn.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 4px solid var(--lime);
+}
+
+.quiz-pick-btn small {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--green);
+}
+
+.quiz-pick-btn.is-active small {
+  color: var(--lime);
+}
+
+.quiz-pick-btn strong {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.quiz-pick-btn span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.quiz-pick-btn.is-active span {
+  color: #c1d1c6;
+}
+
+.home-quiz-stage {
+  margin: 0;
+  border: 1px solid var(--ink);
+  box-shadow: 10px 10px 0 rgba(16, 43, 40, .1);
+}
+
+.home-quiz-stage .quiz-top b {
+  color: var(--lime);
+  font-weight: 500;
+}
+
+.hq-retry-btn {
+  padding: 16px 22px;
+  background: transparent;
+  border: 1px solid rgba(246, 245, 238, .45);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .25s, border-color .25s;
+}
+
+.hq-retry-btn:hover {
+  background: rgba(246, 245, 238, .1);
+  border-color: var(--lime);
+}
+
+/* =========================================================
+   Aktivne humanitarne akcije i kontakti u Srbiji (#humanitarno)
+   ========================================================= */
+.humanitarian {
+  border-top: 1px solid var(--line);
+}
+
+.humanitarian-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hum-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px;
+  background: #ffffff;
+  border: 1px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(16, 43, 40, .05);
+}
+
+.hum-card-highlight {
+  background: #f3f8ea;
+  border-top: 4px solid var(--green);
+}
+
+.hum-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hum-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.hum-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.hum-sms {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.hum-card h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+  margin-bottom: 10px;
+}
+
+.hum-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.hum-contacts {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hum-contacts b {
+  color: var(--ink);
+}
+
+.hum-contacts a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hum-contacts code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  padding: 1px 6px;
+  background: #e9efdf;
+  color: var(--ink);
+}
+
+@media (max-width: 1020px) {
+  .quiz-picker,
+  .humanitarian-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quiz-picker .quiz-pick-btn:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .quiz-picker,
+  .humanitarian-grid {
+    grid-template-columns: 1fr;
+  }
+  .quiz-picker .quiz-pick-btn:last-child {
+    grid-column: auto;
+  }
+  .home-quiz-stage {
+    padding: 22px 18px;
+  }
+  .hq-retry-btn {
+    width: 100%;
+    text-align: center;
   }
 }

@@ -1,4 +1,5 @@
 import { workshop } from './data/site.js';
+import { homeQuizzes } from './data/quizzes.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -135,6 +136,166 @@ if (closedCallDialog) {
   closedCallDialog.querySelector('[data-close-closed-call]')?.addEventListener('click', () => {
     closedCallDialog.close();
   });
+}
+
+// ----- Kutak za medije: kopiranje zvaničnog opisa organizacije -----
+const copyPressBtn = document.querySelector('[data-copy-press]');
+const pressBoilerplate = document.querySelector('#press-boilerplate');
+if (copyPressBtn && pressBoilerplate && navigator.clipboard) {
+  let copyTimer = 0;
+  copyPressBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pressBoilerplate.textContent.trim());
+      copyPressBtn.textContent = 'Opis je kopiran';
+      copyPressBtn.classList.add('is-copied');
+      clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copyPressBtn.textContent = 'Kopiraj zvanični opis';
+        copyPressBtn.classList.remove('is-copied');
+      }, 2400);
+    } catch {
+      // Ako pregledač blokira clipboard, korisnik i dalje može ručno označiti tekst.
+    }
+  });
+}
+
+// ----- Tri dodatna interaktivna kviza na početnoj strani (#kvizovi) -----
+const hqStage = document.querySelector('#home-quiz-stage');
+if (hqStage && homeQuizzes.length) {
+  const pickButtons = [...document.querySelectorAll('[data-quiz-pick]')];
+  const hqPlay = document.querySelector('#hq-play');
+  const hqTopicLabel = document.querySelector('#hq-topic-label');
+  const hqCount = document.querySelector('#hq-count');
+  const hqScore = document.querySelector('#hq-score');
+  const hqBar = document.querySelector('#hq-bar');
+  const hqRule = document.querySelector('#hq-rule');
+  const hqQuestion = document.querySelector('#hq-question');
+  const hqAnswers = document.querySelector('#hq-answers');
+  const hqExplanation = document.querySelector('#hq-explanation');
+  const hqExplanationTitle = document.querySelector('#hq-explanation-title');
+  const hqExplanationText = document.querySelector('#hq-explanation-text');
+  const hqNext = document.querySelector('#hq-next');
+
+  const hqResult = document.querySelector('#hq-result');
+  const hqResultBadge = document.querySelector('#hq-result-badge');
+  const hqResultNumber = document.querySelector('#hq-result-number');
+  const hqResultTotal = document.querySelector('#hq-result-total');
+  const hqResultTitle = document.querySelector('#hq-result-title');
+  const hqResultText = document.querySelector('#hq-result-text');
+  const hqNextQuiz = document.querySelector('#hq-next-quiz');
+  const hqRestart = document.querySelector('#hq-restart');
+
+  let activeQuizIndex = 0;
+  let qIndex = 0;
+  let qScore = 0;
+
+  const renderHomeQuestion = () => {
+    const quiz = homeQuizzes[activeQuizIndex];
+    const item = quiz.questions[qIndex];
+    hqTopicLabel.textContent = quiz.badge;
+    hqCount.textContent = `Pitanje ${qIndex + 1} od ${quiz.questions.length}`;
+    hqScore.textContent = `Tačnih: ${qScore}`;
+    hqBar.style.width = `${(qIndex / quiz.questions.length) * 100}%`;
+    hqRule.textContent = item.rule;
+    hqQuestion.textContent = item.question;
+
+    hqAnswers.innerHTML = '';
+    item.answers.forEach((answerText, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-answer';
+      btn.textContent = answerText;
+      btn.addEventListener('click', () => handleHomeAnswer(idx));
+      hqAnswers.append(btn);
+    });
+
+    hqExplanation.hidden = true;
+    hqNext.hidden = true;
+  };
+
+  const handleHomeAnswer = chosenIdx => {
+    const quiz = homeQuizzes[activeQuizIndex];
+    const item = quiz.questions[qIndex];
+    const buttons = hqAnswers.querySelectorAll('.quiz-answer');
+    buttons.forEach(b => { b.disabled = true; });
+    buttons[item.correct].classList.add('is-correct');
+
+    if (chosenIdx === item.correct) {
+      qScore += 1;
+      hqExplanationTitle.textContent = 'Tačno!';
+    } else {
+      buttons[chosenIdx].classList.add('is-wrong');
+      hqExplanationTitle.textContent = 'Nije tačno.';
+    }
+
+    hqExplanationText.textContent = item.explanation;
+    hqExplanation.hidden = false;
+    hqScore.textContent = `Tačnih: ${qScore}`;
+    hqBar.style.width = `${((qIndex + 1) / quiz.questions.length) * 100}%`;
+
+    hqNext.textContent = qIndex === quiz.questions.length - 1 ? 'Pogledaj rezultat' : 'Sledeće pitanje';
+    hqNext.hidden = false;
+    hqNext.focus();
+  };
+
+  const showHomeQuizResult = () => {
+    const quiz = homeQuizzes[activeQuizIndex];
+    hqPlay.hidden = true;
+    hqResult.hidden = false;
+    hqResultBadge.textContent = `${quiz.badge} · Tvoj rezultat`;
+    hqResultNumber.textContent = String(qScore);
+    hqResultTotal.textContent = String(quiz.questions.length);
+
+    if (qScore >= 6) {
+      hqResultTitle.textContent = 'Odlično znanje!';
+      hqResultText.textContent = 'Prepoznaješ ključne situacije i znaš kako da reaguješ pametno i odgovorno. Isprobaj i sledeću temu iznad!';
+    } else if (qScore >= 4) {
+      hqResultTitle.textContent = 'Vrlo dobro, uz par važnih lekcija.';
+      hqResultText.textContent = 'Većinu situacija dobro procenjuješ, a objašnjenja iz kviza pomoći će ti za one gde je bila dilema.';
+    } else {
+      hqResultTitle.textContent = 'Vredelo je proveriti!';
+      hqResultText.textContent = 'Upravo ovakve situacije najčešće iznenade u praksi. Ponovi kviz još jednom ili pređi na sledeću temu.';
+    }
+
+    const nextQuiz = homeQuizzes[(activeQuizIndex + 1) % homeQuizzes.length];
+    hqNextQuiz.textContent = `Sledeći kviz: ${nextQuiz.title}`;
+    hqResultTitle.focus();
+  };
+
+  const selectHomeQuiz = (index, focusQuestion = false) => {
+    activeQuizIndex = index;
+    qIndex = 0;
+    qScore = 0;
+    pickButtons.forEach((btn, i) => {
+      const active = i === index;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    hqResult.hidden = true;
+    hqPlay.hidden = false;
+    renderHomeQuestion();
+    if (focusQuestion) hqQuestion.focus();
+  };
+
+  pickButtons.forEach((btn, index) => {
+    btn.addEventListener('click', () => selectHomeQuiz(index, true));
+  });
+
+  hqNext.addEventListener('click', () => {
+    const quiz = homeQuizzes[activeQuizIndex];
+    qIndex += 1;
+    if (qIndex < quiz.questions.length) {
+      renderHomeQuestion();
+      hqQuestion.focus();
+    } else {
+      showHomeQuizResult();
+    }
+  });
+
+  hqRestart.addEventListener('click', () => selectHomeQuiz(activeQuizIndex, true));
+  hqNextQuiz.addEventListener('click', () => selectHomeQuiz((activeQuizIndex + 1) % homeQuizzes.length, true));
+
+  selectHomeQuiz(0, false);
 }
 
 // Dve trake se ukrštaju i klize u suprotnim smerovima. Nazivi dolaze sa vremenske linije.

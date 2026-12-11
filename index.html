@@ -42,7 +42,12 @@
     "@type": "NGO",
     "name": "ERCM Progres",
     "legalName": "Udruženje građana „Edukativni-razvojni centar za mlade Progres“",
-    "alternateName": "Edukativni-razvojni centar za mlade Progres",
+    "alternateName": [
+      "Edukativni-razvojni centar za mlade Progres",
+      "Educational and development center for young people Progress"
+    ],
+    "taxID": "114716240",
+    "identifier": "28388365",
     "url": "https://www.ercmprogres.org.rs/",
     "logo": "https://www.ercmprogres.org.rs/assets/ercm-progres-logo.png",
     "email": "ercmprogres@gmail.com",
@@ -89,7 +94,9 @@
         <a href="#projekti">Projekti</a>
         <a href="#plan-2027">Plan 2027</a>
         <a href="#timovi">Timovi</a>
+        <a href="#resursi">Resursi</a>
         <a href="#publikacije">Publikacije</a>
+        <a href="#transparentnost">O udruženju</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
       <a class="nav-cta" href="#kontakt">Saradnja</a>
@@ -951,6 +958,140 @@
       </div>
     </section>
 
+    <!-- ===== BESPLATNI RESURSI ZA MLADE ===== -->
+    <section class="resources section-pad" id="resursi" aria-labelledby="resources-title">
+      <div class="wrap">
+        <div class="section-meta"><span class="eyebrow">Centar znanja i alata</span></div>
+        <div class="section-heading reveal">
+          <h2 id="resources-title">Besplatni resursi<br>za <span class="mark-word">mlade.</span></h2>
+          <p>Kvizovi, interaktivni alati, vodiči za<br>bezbednost i studentske pogodnosti na jednom mestu.</p>
+        </div>
+
+        <div class="resources-grid">
+          <a class="resource-card resource-card-featured reveal" href="projekti/pitaj-pametno.html#kviz">
+            <div class="resource-top">
+              <span class="resource-type">Interaktivni kviz · 2 min</span>
+              <span class="resource-tag">#PitajPametno</span>
+            </div>
+            <h3>Koliko pametno koristiš veštačku inteligenciju?</h3>
+            <p>Prođi kroz 10 situacija iz svakodnevnog života mladih i odmah saznaj šta je bezbedan i pametan potez, a gde se krije greška.</p>
+            <span class="resource-go">Pokreni kviz</span>
+          </a>
+
+          <a class="resource-card reveal" href="projekti/pitaj-pametno.html#sastavi">
+            <div class="resource-top">
+              <span class="resource-type">Praktičan alat</span>
+              <span class="resource-tag">#PitajPametno</span>
+            </div>
+            <h3>Generator za sastavljanje pametnog pitanja</h3>
+            <p>Popuni četiri kratka polja (cilj, kontekst, format i provera) i dobij jasno pitanje spremno za Gemini, ChatGPT ili Claude.</p>
+            <span class="resource-go">Otvori alat</span>
+          </a>
+
+          <a class="resource-card reveal" href="#google-ai-pro">
+            <div class="resource-top">
+              <span class="resource-type">Studentska pogodnost</span>
+              <span class="resource-tag">Srbija · 18+</span>
+            </div>
+            <h3>Vodič za Google AI Pro studentski popust</h3>
+            <p>Detaljno uputstvo u 5 koraka za SheerID verifikaciju studenata iz Srbije i pregled svih alata u paketu (NotebookLM, Deep Research, 2 TB).</p>
+            <span class="resource-go">Pogledaj vodič</span>
+          </a>
+
+          <a class="resource-card reveal" href="blog/deepfake-i-prevare.html">
+            <div class="resource-top">
+              <span class="resource-type">Vodič za bezbednost</span>
+              <span class="resource-tag">Sajber zaštita</span>
+            </div>
+            <h3>Kako prepoznati deepfake snimke i AI prevare</h3>
+            <p>Konkretni znaci upozorenja i koraci kako da proveriš sumnjiv video, glasovnu poruku ili hitan zahtev pre nego što reaguješ.</p>
+            <span class="resource-go">Pročitaj vodič</span>
+          </a>
+
+          <a class="resource-card reveal" href="blog/bezbedni-ai-alati.html">
+            <div class="resource-top">
+              <span class="resource-type">Zaštita privatnosti</span>
+              <span class="resource-tag">Podešavanja</span>
+            </div>
+            <h3>Koji AI alati su bezbedni i kako zaštititi podatke</h3>
+            <p>Sedam pitanja pre korišćenja novog alata, tabela podešavanja privatnosti i saveti kako da prepoznaš lažne aplikacije.</p>
+            <span class="resource-go">Pročitaj vodič</span>
+          </a>
+
+          <a class="resource-card reveal" href="projekti/pitaj-pametno.html#izazov">
+            <div class="resource-top">
+              <span class="resource-type">Porodični izazov</span>
+              <span class="resource-tag">7 dana</span>
+            </div>
+            <h3>Izazov: 7 dana pametnog korišćenja AI-ja</h3>
+            <p>Sedam kratkih dnevnih zadataka za mlade i roditelje kroz koje se u praksi uči provera izvora, zaštita podataka i kritičko razmišljanje.</p>
+            <span class="resource-go">Pogledaj izazov</span>
+          </a>
+        </div>
+
+        <!-- ===== TRI DODATNA INTERAKTIVNA KVIZA NA POČETNOJ STRANI ===== -->
+        <div class="home-quizzes" id="kvizovi">
+          <div class="home-quizzes-head reveal">
+            <div>
+              <span class="small-label">Proveri znanje odmah · 3 dodatna kviza</span>
+              <h3>Izaberi temu i uradi kratak kviz</h3>
+            </div>
+            <p>Svaki kviz ima 7 stvarnih situacija i kratko objašnjenje posle svakog odgovora. Ništa se ne šalje niti čuva.</p>
+          </div>
+
+          <div class="quiz-picker reveal" role="tablist" aria-label="Izbor teme kviza">
+            <button type="button" class="quiz-pick-btn is-active" role="tab" aria-selected="true" data-quiz-pick="bezbednost">
+              <small>Kviz 01 · Sajber zaštita</small>
+              <strong>Prepoznaj internet prevaru</strong>
+              <span>Fišing SMS, krađa naloga, javni Wi-Fi i oglasi</span>
+            </button>
+            <button type="button" class="quiz-pick-btn" role="tab" aria-selected="false" data-quiz-pick="zdravlje">
+              <small>Kviz 02 · Zdrav život</small>
+              <strong>Stres, navike i ravnoteža</strong>
+              <span>San pred ispit, digitalni umor, granice i podrška</span>
+            </button>
+            <button type="button" class="quiz-pick-btn" role="tab" aria-selected="false" data-quiz-pick="vrednosti">
+              <small>Kviz 03 · Mediji i društvo</small>
+              <strong>Kritičko mišljenje i dijalog</strong>
+              <span>Lažne vesti, algoritmi, stereotipi i komunikacija</span>
+            </button>
+          </div>
+
+          <div class="quiz home-quiz-stage reveal" id="home-quiz-stage" aria-live="polite">
+            <div id="hq-play">
+              <div class="quiz-top">
+                <span id="hq-topic-label">Kviz 01 · Sajber bezbednost</span>
+                <span><span id="hq-count">Pitanje 1 od 7</span> · <b id="hq-score">Tačnih: 0</b></span>
+              </div>
+              <div class="quiz-bar" aria-hidden="true"><span id="hq-bar"></span></div>
+
+              <span class="quiz-rule" id="hq-rule">Fišing poruka</span>
+              <p class="quiz-question" id="hq-question" tabindex="-1">Kviz se učitava...</p>
+              <div class="quiz-answers" id="hq-answers"></div>
+
+              <div class="quiz-explanation" id="hq-explanation" hidden>
+                <b id="hq-explanation-title">Tačno!</b>
+                <span id="hq-explanation-text"></span>
+              </div>
+              <button class="button button-lime quiz-next" id="hq-next" type="button" hidden>Sledeće pitanje</button>
+            </div>
+
+            <div class="quiz-result" id="hq-result" hidden>
+              <span class="small-label" id="hq-result-badge">Rezultat kviza</span>
+              <p class="quiz-result-score"><b id="hq-result-number">0</b> / <span id="hq-result-total">7</span></p>
+              <p class="quiz-result-title" id="hq-result-title" tabindex="-1"></p>
+              <p class="quiz-result-text" id="hq-result-text"></p>
+              <div class="quiz-result-actions">
+                <button class="button button-lime" id="hq-next-quiz" type="button">Sledeći kviz</button>
+                <button class="hq-retry-btn" id="hq-restart" type="button">Ponovi ovaj kviz</button>
+                <a class="quiz-result-link" href="projekti/pitaj-pametno.html#kviz">Glavni AI kviz (10 pitanja)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== PUBLIKACIJE I DOKUMENTI ===== -->
     <section class="publications section-pad" id="publikacije" aria-labelledby="publications-title">
       <div class="wrap">
@@ -969,7 +1110,7 @@
               </svg>
               IZDVOJEN DOKUMENT
             </span>
-            <span class="pin-meta">Opšti akt udruženja · Usvojen 26.10.2024.</span>
+            <span class="pin-meta">Opšti akt udruženja</span>
           </div>
           <div class="publication-pinned-main">
             <div class="publication-badge" aria-hidden="true">
@@ -983,6 +1124,28 @@
             <div class="publication-actions">
               <a class="button button-dark" href="assets/statut-ercm-progres.pdf" target="_blank" rel="noopener">Otvori Statut</a>
               <a class="publication-download" href="assets/statut-ercm-progres.pdf" download="Statut-ERCM-Progres.pdf">Preuzmi PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Aktivna humanitarna akcija: donacija za Materinski dom -->
+        <article class="publication-card publication-active reveal" aria-label="Aktivna akcija: Donacija za Materinski dom u Zvečanskoj">
+          <div class="publication-active-bar">
+            <span class="active-indicator">
+              <i class="status-dot" aria-hidden="true"></i>
+              AKTIVNO TRENUTNO · HUMANITARNA AKCIJA
+            </span>
+            <span class="active-meta">Nastavak projekata „Kultura podrške“ i „Porodica kao izbor budućnosti“</span>
+          </div>
+          <div class="publication-active-main">
+            <div class="publication-body">
+              <h3>Prikupljanje donacije za „Materinski dom“ u Zvečanskoj</h3>
+              <p>Kroz projekte „Kultura podrške - mladi za zdravu porodicu“ i „Porodica kao izbor budućnosti“ radili smo na jačanju podrške porodici i solidarnosti među mladima. Kao nastavak tog rada, želimo i konkretno da pomognemo tamo gde je najpotrebnije — pokrenuli smo prikupljanje donacije za podršku majkama i deci u Materinskom domu (Centar za zaštitu odojčadi, dece i omladine u Zvečanskoj), za kupovinu potrebnih stvari u dogovoru sa rukovodstvom doma i majkama koje u njemu borave.</p>
+              <p class="publication-active-sub">Želiš da podržiš akciju ili se uključiš? Javi nam se putem mejla, a zvanično pismo o namerama možeš pogledati u nastavku.</p>
+            </div>
+            <div class="publication-actions">
+              <a class="button button-dark" href="mailto:ercmprogres@gmail.com?subject=Donacija%20za%20Materinski%20dom">Javi nam se za učešće</a>
+              <a class="publication-download" href="assets/pismo-o-namerama-materinski-dom.pdf" target="_blank" rel="noopener">Pismo o namerama (PDF)</a>
             </div>
           </div>
         </article>
@@ -1109,6 +1272,103 @@
       </div>
     </section>
 
+    <!-- ===== ZVANIČNI KANAL KOMUNIKACIJE, LIČNA KARTA I KUTAK ZA MEDIJE ===== -->
+    <section class="transparency section-pad" id="transparentnost" aria-labelledby="transparency-title">
+      <div class="wrap">
+        <div class="section-meta"><span class="eyebrow">O udruženju · Javnost rada i mediji</span></div>
+        <div class="section-heading reveal">
+          <h2 id="transparency-title">Zvanični podaci i<br><span class="mark-word">komunikacija.</span></h2>
+          <p>Pravna lična karta udruženja, zvanični<br>kanali komunikacije i podaci za medije.</p>
+        </div>
+
+        <!-- Zvanični kanal komunikacije (Član 54. Statuta) -->
+        <div class="official-channel-banner reveal">
+          <div class="official-channel-badge">
+            <i class="status-dot" aria-hidden="true"></i>
+            <span>ČLAN 54. STATUTA · ZVANIČNI KANAL KOMUNIKACIJE</span>
+          </div>
+          <div class="official-channel-grid">
+            <div>
+              <h3>Ovaj internet sajt je zvanično glasilo i kanal komunikacije udruženja.</h3>
+              <p>U skladu sa članom 54. i članom 57. Statuta, internet stranica <strong>www.ercmprogres.org.rs</strong> i elektronska adresa <strong>ercmprogres@gmail.com</strong> predstavljaju zvanične kanale komunikacije i obaveštavanja javnosti o radu Udruženja građana „Edukativni-razvojni centar za mlade Progres“. Sva opšta akta, javni pozivi za projekte, odluke i zvanična saopštenja objavljuju se na ovom sajtu.</p>
+            </div>
+            <div class="official-channel-box">
+              <span class="small-label">Zvanične adrese</span>
+              <strong>www.ercmprogres.org.rs</strong>
+              <a href="mailto:ercmprogres@gmail.com">ercmprogres@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dve kolone: Lična karta udruženja (levo) i Kutak za medije i partnere (desno) -->
+        <div class="transparency-grid">
+          <article class="legal-card reveal" aria-labelledby="legal-card-title">
+            <div class="legal-card-head">
+              <span class="small-label">Podaci iz registra</span>
+              <h3 id="legal-card-title">Lična karta udruženja</h3>
+            </div>
+            <dl class="legal-list">
+              <div>
+                <dt>Pun naziv</dt>
+                <dd>Udruženje građana „Edukativni-razvojni centar za mlade Progres“</dd>
+              </div>
+              <div>
+                <dt>Naziv na engleskom</dt>
+                <dd>Educational and development center for young people Progress</dd>
+              </div>
+              <div>
+                <dt>Skraćeni naziv</dt>
+                <dd>ERCM Progres</dd>
+              </div>
+              <div>
+                <dt>Pravni oblik</dt>
+                <dd>Dobrovoljno, nevladino i neprofitno udruženje građana</dd>
+              </div>
+              <div class="legal-list-pair">
+                <div>
+                  <dt>Matični broj</dt>
+                  <dd><code>28388365</code></dd>
+                </div>
+                <div>
+                  <dt>PIB</dt>
+                  <dd><code>114716240</code></dd>
+                </div>
+              </div>
+            </dl>
+          </article>
+
+          <article class="press-card reveal" aria-labelledby="press-card-title">
+            <div class="legal-card-head">
+              <span class="small-label">Press / Media Kit</span>
+              <h3 id="press-card-title">Kutak za medije i partnere</h3>
+            </div>
+
+            <div class="press-bio-block">
+              <span class="small-label">Zvanični opis organizacije (za medije i najave)</span>
+              <blockquote class="press-bio-text" id="press-boilerplate">Udruženje građana „Edukativni-razvojni centar za mlade Progres“ (ERCM Progres) je nevladina i neprofitna organizacija iz Beograda, posvećena unapređenju položaja, neformalnog obrazovanja, bezbednosti na internetu i zdravih stilova života mladih u Republici Srbiji kroz edukativne projekte, javne kampanje, sportske manifestacije i humanitarne akcije.</blockquote>
+              <button type="button" class="press-copy-btn" data-copy-press>Kopiraj zvanični opis</button>
+            </div>
+
+            <div class="press-brand-block">
+              <div class="press-logo-preview">
+                <img src="assets/ercm-progres-logo.png" alt="Zvanični logotip ERCM Progres" width="1448" height="1086" loading="lazy">
+              </div>
+              <div class="press-brand-info">
+                <strong>Zvanični logotip udruženja</strong>
+                <span>PNG visoke rezolucije (1448 × 1086 px) za medijske objave i partnerske materijale.</span>
+                <a class="publication-download" href="assets/ercm-progres-logo.png" download="ERCM-Progres-Logo.png">Preuzmi logotip (PNG)</a>
+              </div>
+            </div>
+
+            <div class="press-contact-note">
+              <p><strong>Izjave i saopštenja (član 56. Statuta):</strong> Zvanične stavove udruženja iznose ovlašćeni zastupnici. Za medijske upite, gostovanja i predloge partnerstva pišite na našu zvaničnu adresu.</p>
+              <a class="button button-dark" href="mailto:ercmprogres@gmail.com?subject=Upit%20za%20medije%20i%20partnerstvo%20-%20ERCM%20Progres">Kontakt za medije i partnere</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== KONTAKT ===== -->
     <section class="contact section-pad" id="kontakt" aria-labelledby="contact-title">
       <div class="wrap">
@@ -1138,12 +1398,107 @@
         <a class="button button-dark" href="mailto:ercmprogres@gmail.com?subject=Novogodi%C5%A1nji%20paketi%C4%87i">ercmprogres@gmail.com</a>
       </div>
     </section>
+
+    <!-- ===== AKTIVNE HUMANITARNE AKCIJE I KONTAKTI U SRBIJI ===== -->
+    <section class="humanitarian section-pad" id="humanitarno" aria-labelledby="humanitarian-title">
+      <div class="wrap">
+        <div class="section-meta"><span class="eyebrow">Solidarnost u zajednici · Kontakti</span></div>
+        <div class="section-heading reveal">
+          <h2 id="humanitarian-title">Aktivne humanitarne<br><span class="mark-word">akcije i ustanove.</span></h2>
+          <p>Provereni kontakti ustanova i humanitarnih<br>organizacija u Srbiji kojima možeš direktno pomoći.</p>
+        </div>
+
+        <div class="humanitarian-grid">
+          <article class="hum-card hum-card-highlight reveal">
+            <div class="hum-top">
+              <span class="hum-tag">Majke i deca · Beograd</span>
+              <span class="hum-badge">I naša akcija u toku</span>
+            </div>
+            <h3>Materinski dom — Zvečanska 52</h3>
+            <p>Radna jedinica Centra za zaštitu odojčadi, dece i omladine koja pruža smeštaj i podršku trudnicama i majkama sa bebama i malom decom.</p>
+            <div class="hum-contacts">
+              <span><b>Telefon:</b> 011 / 2648-365 · 011 / 2648-722</span>
+              <span><b>Email:</b> <a href="mailto:office@czodo.rs">office@czodo.rs</a></span>
+              <span><b>Sajt:</b> <a href="https://www.zvecanska.org.rs" target="_blank" rel="noopener">zvecanska.org.rs</a></span>
+            </div>
+          </article>
+
+          <article class="hum-card hum-card-highlight reveal">
+            <div class="hum-top">
+              <span class="hum-tag">Podrška deci · Beograd</span>
+              <span class="hum-badge">Paketići u toku</span>
+            </div>
+            <h3>Svratište za decu (Centar za integraciju mladih)</h3>
+            <p>Stalna podrška, obroci, odeća i školski pribor za decu od 5 do 15 godina na dve lokacije: Krfska 7a (Zvezdara) i Bul. Arsenija Čarnojevića 145 (Novi Beograd).</p>
+            <div class="hum-contacts">
+              <span><b>Telefon:</b> 011 / 339-0258</span>
+              <span><b>Email:</b> <a href="mailto:office@cim.org.rs">office@cim.org.rs</a></span>
+              <span><b>Sajt:</b> <a href="https://cim.org.rs" target="_blank" rel="noopener">cim.org.rs</a></span>
+            </div>
+          </article>
+
+          <article class="hum-card reveal">
+            <div class="hum-top">
+              <span class="hum-tag">Podrška na lečenju</span>
+              <span class="hum-sms">SMS: 1 na 1150</span>
+            </div>
+            <h3>NURDOR</h3>
+            <p>Nacionalno udruženje roditelja dece obolele od raka — podrška porodicama i održavanje Roditeljskih kuća širom Srbije.</p>
+            <div class="hum-contacts">
+              <span><b>SMS donacija:</b> pošalji <code>1</code> na <code>1150</code> (sve mreže)</span>
+              <span><b>Besplatan poziv:</b> 0800 33 22 32</span>
+              <span><b>Sajt:</b> <a href="https://www.nurdor.org" target="_blank" rel="noopener">nurdor.org</a></span>
+            </div>
+          </article>
+
+          <article class="hum-card reveal">
+            <div class="hum-top">
+              <span class="hum-tag">Humanitarna fondacija</span>
+              <span class="hum-sms">SMS na 3030</span>
+            </div>
+            <h3>Fondacija „Budi human“</h3>
+            <p>Aktivne humanitarne akcije za lečenje dece, mladih i odraslih, terapije i medicinska pomagala u zemlji i inostranstvu.</p>
+            <div class="hum-contacts">
+              <span><b>SMS donacija:</b> broj korisnika na <code>3030</code></span>
+              <span><b>Telefon:</b> 011 / 412-30-30</span>
+              <span><b>Sajt:</b> <a href="https://www.budihuman.rs" target="_blank" rel="noopener">budihuman.rs</a></span>
+            </div>
+          </article>
+
+          <article class="hum-card reveal">
+            <div class="hum-top">
+              <span class="hum-tag">Humanitarna pomoć i krv</span>
+            </div>
+            <h3>Crveni krst Srbije</h3>
+            <p>Stalne akcije dobrovoljnog davanja krvi, pomoć socijalno ugroženim porodicama, narodne kuhinje i volontiranje mladih (Simina 19, Beograd).</p>
+            <div class="hum-contacts">
+              <span><b>Telefon:</b> 011 / 3032-125</span>
+              <span><b>Email:</b> <a href="mailto:serbia@redcross.org.rs">serbia@redcross.org.rs</a></span>
+              <span><b>Sajt:</b> <a href="https://www.redcross.org.rs" target="_blank" rel="noopener">redcross.org.rs</a></span>
+            </div>
+          </article>
+
+          <article class="hum-card reveal">
+            <div class="hum-top">
+              <span class="hum-tag">Deca i mladi</span>
+            </div>
+            <h3>SOS Dečija sela Srbija</h3>
+            <p>Programi brige o deci bez roditeljskog staranja, podrška porodicama u riziku i pomoć mladima pri osamostaljivanju.</p>
+            <div class="hum-contacts">
+              <span><b>Telefon:</b> 011 / 3989-776</span>
+              <span><b>Email:</b> <a href="mailto:fondacija@sos-decijasela.rs">fondacija@sos-decijasela.rs</a></span>
+              <span><b>Sajt:</b> <a href="https://sos-decijasela.rs" target="_blank" rel="noopener">sos-decijasela.rs</a></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer wrap">
     <a class="footer-brand" href="#pocetak">ERCM <strong>PROGRES</strong></a>
-    <span>Beograd, Srbija</span>
-    <span>© 2026 Udruženje građana „Edukativni-razvojni centar za mlade Progres“</span>
+    <span>Beograd, Srbija · PIB: 114716240 · MB: 28388365</span>
+    <span>© 2026 Udruženje građana „Edukativni-razvojni centar za mlade Progres“ · Zvanični internet sajt</span>
     <a class="back-to-top" href="#pocetak">Nazad na vrh</a>
   </footer>
 
