@@ -117,27 +117,6 @@ document.querySelectorAll('.project-dialog').forEach(projectDialog => {
   });
 });
 
-// ----- Arhivirani javni pozivi u sekciji Publikacije -----
-const closedCallDialog = document.querySelector('#dialog-closed-call');
-if (closedCallDialog) {
-  const closedTitle = closedCallDialog.querySelector('#closed-call-title');
-
-  document.querySelectorAll('[data-closed-call]').forEach(trigger => {
-    trigger.addEventListener('click', () => {
-      if (closedTitle && trigger.dataset.callTitle) {
-        closedTitle.textContent = trigger.dataset.callTitle;
-      }
-      if (typeof closedCallDialog.showModal === 'function') {
-        closedCallDialog.showModal();
-      }
-    });
-  });
-
-  closedCallDialog.querySelector('[data-close-closed-call]')?.addEventListener('click', () => {
-    closedCallDialog.close();
-  });
-}
-
 // ----- Kutak za medije: kopiranje zvaničnog opisa organizacije -----
 const copyPressBtn = document.querySelector('[data-copy-press]');
 const pressBoilerplate = document.querySelector('#press-boilerplate');

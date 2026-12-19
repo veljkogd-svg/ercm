@@ -1187,7 +1187,8 @@ nav a.active:after {
   transform: translate(5px,-5px);
 }
 
-.contact-workshop {
+/* Traka u Kontaktu: link na PDF ponudu za partnere (assets/ercm-progres-ponuda-za-partnere.pdf) */
+.contact-offer {
   border-top: 1px solid #f6f5ee25;
   padding-top: 24px;
   display: flex;
@@ -1199,16 +1200,16 @@ nav a.active:after {
   line-height: 1.8;
 }
 
-.contact-workshop .status-dot {
+.contact-offer .status-dot {
   margin-right: 12px;
 }
 
-.contact-workshop>a {
+.contact-offer>a {
   color: var(--lime);
   white-space: nowrap;
 }
 
-.contact-workshop>a>span {
+.contact-offer>a>span {
   margin-left: 20px;
   font-size: 17px;
 }
@@ -1913,10 +1914,10 @@ nav a.active:after {
   .email-link {
     font-size: 32px;
   }
-  .contact-workshop {
+  .contact-offer {
     font-size: 11px;
   }
-  .contact-workshop>a>span {
+  .contact-offer>a>span {
     margin-left: 5px;
   }
   .footer {
@@ -2284,22 +2285,22 @@ nav a.active:after {
   .email-link span {
     margin-left: 0;
   }
-  .contact-workshop {
+  .contact-offer {
     font-size: 11px;
     align-items: flex-start;
     flex-direction: column;
     gap: 13px;
     padding-top: 19px;
   }
-  .contact-workshop .status-dot {
+  .contact-offer .status-dot {
     margin-right: 6px;
     width: 4px;
     height: 4px;
   }
-  .contact-workshop>a {
+  .contact-offer>a {
     font-size: 12px;
   }
-  .contact-workshop>a>span {
+  .contact-offer>a>span {
     margin-left: 15px;
   }
   .footer {
@@ -2478,7 +2479,7 @@ nav a.active:after {
   .area-content>.small-label {
     font-size: 11px;
   }
-  .contact-workshop {
+  .contact-offer {
     font-size: 12px;
   }
   .footer {
@@ -6378,174 +6379,169 @@ html:has(.project-dialog[open]) {
   background: var(--lime);
 }
 
-/* Arhiva objava i poziva po projektima */
-.publications-archive {
+/* Arhiva završenih javnih poziva.
+   <details> se otvara i zatvara klikom, bez JavaScript-a (kao Česta pitanja). */
+.calls-archive {
   margin-top: 64px;
-}
-
-.archive-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  margin-bottom: 32px;
-  padding-bottom: 16px;
+  border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
 
-.archive-head .small-label {
+.calls-archive-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 32px;
+  padding: 22px 0;
+  list-style: none;
+}
+
+/* Sakrivamo podrazumevanu strelicu koju pregledač stavlja ispred <summary> */
+.calls-archive-summary::-webkit-details-marker {
+  display: none;
+}
+
+.calls-archive-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calls-archive-heading .small-label {
   color: var(--ink);
   font-weight: 600;
 }
 
-.archive-head p {
+.calls-archive-intro {
   font-size: 14px;
+  line-height: 1.6;
   color: var(--muted);
 }
 
-.pub-calls-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+/* Dugme "Prikaži arhivu" sa znakom + koji se okrene u x kad se arhiva otvori */
+.calls-archive-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .25s;
+}
+
+.calls-archive-toggle::after {
+  content: '+';
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform .3s;
+}
+
+.calls-archive-summary:hover .calls-archive-toggle {
+  background: var(--lime);
+}
+
+.calls-archive[open] .calls-archive-toggle::after {
+  transform: rotate(45deg);
+}
+
+/* Zatvorena arhiva: piše "Prikaži arhivu". Otvorena arhiva: piše "Sakrij arhivu". */
+.calls-archive-hide {
+  display: none;
+}
+
+.calls-archive[open] .calls-archive-show {
+  display: none;
+}
+
+.calls-archive[open] .calls-archive-hide {
+  display: inline;
+}
+
+.calls-archive-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.pub-call-item {
-  display: flex;
+/* Jedan red arhive: levo period projekta, desno opis poziva */
+.calls-archive-item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 6px 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
 }
 
-.pub-call-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding: 24px;
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  transition: background .25s, transform .25s var(--ease), box-shadow .25s;
+.calls-archive-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
-.pub-call-card:hover {
-  background: #ffffff;
-  transform: translateY(-3px);
-  box-shadow: 6px 6px 0 rgba(16, 43, 40, .09);
-}
-
-.pub-call-top {
+/* Gornji red: naziv projekta levo, oznaka "Zatvoreno" desno */
+.calls-archive-top {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  align-items: center;
   flex-wrap: wrap;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
+  gap: 8px 16px;
+  margin-bottom: 6px;
 }
 
-.pub-call-tag {
+.calls-archive-tag {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 3px 8px;
-  background: #e6ecdd;
-  color: var(--ink);
-}
-
-.pub-call-period {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
   color: var(--green);
 }
 
-.pub-call-card h3 {
-  margin-bottom: 10px;
-  font-size: 18px;
-  line-height: 1.3;
-  letter-spacing: -.015em;
+/* Oznaka "Zatvoreno": siva tačka i tanak siv okvir, da se odmah vidi da poziv nije aktivan */
+.calls-archive-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
 }
 
-.pub-call-trigger {
-  padding: 0;
-  background: none;
-  text-align: left;
-  font-weight: 600;
-  color: inherit;
-}
-
-/* Dugme pokriva celu karticu da klik bilo gde otvori popup */
-.pub-call-trigger::after {
+.calls-archive-status::before {
   content: '';
-  position: absolute;
-  inset: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a3aba2;
 }
 
-.pub-call-card p {
+.calls-archive-body h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+
+.calls-archive-body p {
+  max-width: 720px;
+  margin: 0;
   font-size: 14px;
   line-height: 1.65;
   color: var(--muted);
-  margin-bottom: 20px;
 }
 
-.pub-external-link {
-  position: relative;
-  z-index: 2;
-  font-weight: 700;
+/* Link na studrun.rs u arhivi */
+.calls-archive-link {
+  font-weight: 600;
   color: var(--green);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.pub-call-footer {
-  margin-top: auto;
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 12px;
-  font-weight: 700;
-  padding-bottom: 3px;
-  border-bottom: 1px solid var(--ink);
-  transition: color .25s, border-color .25s;
-}
-
-.pub-call-card:hover .pub-call-footer {
-  color: var(--green);
-  border-color: var(--green);
-}
-
-/* Popup obaveštenje za završene projekte */
-.closed-call-badge {
-  display: inline-block;
-  margin-bottom: 14px;
-  padding: 5px 10px;
-  background: var(--ink);
-  color: var(--lime);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .04em;
-}
-
-.closed-call-dialog .eyebrow {
-  display: block;
-  color: var(--green);
-}
-
-.closed-call-note {
-  margin-bottom: 28px;
-  padding: 14px 16px;
-  background: #e9efdf;
-  border-left: 3px solid var(--green);
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--ink);
-}
-
-@media (max-width: 1040px) {
-  .pub-calls-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 960px) {
@@ -6575,7 +6571,12 @@ html:has(.project-dialog[open]) {
 }
 
 @media (max-width: 640px) {
-  .pub-calls-grid {
+  /* Na telefonu: dugme ide ispod teksta, a period iznad opisa poziva */
+  .calls-archive-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .calls-archive-item {
     grid-template-columns: 1fr;
   }
   .publication-pin-bar,
