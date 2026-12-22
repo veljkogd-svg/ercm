@@ -3804,6 +3804,135 @@ a.post-card:hover .post-more span {
   }
 }
 
+/* ---------- AI i posao (početna, sekcija #ai-i-posao) ---------- */
+.ai-work {
+  background: #e9efdf;
+}
+
+/* Tri velika broja, jedan pored drugog. */
+.ai-work-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.ai-work-stats div {
+  padding-top: 20px;
+  border-top: 4px solid var(--green);
+}
+
+.ai-work-stats strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: clamp(44px, 5.4vw, 80px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+
+.ai-work-stats p {
+  max-width: 340px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.ai-work-subtitle {
+  margin-bottom: 24px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+/* Kartice sa poslovima. */
+.ai-work-jobs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 64px;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-work-jobs li {
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+.ai-work-jobs strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.ai-work-jobs p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Naše mišljenje: tamna kartica sa krupnom rečenicom. */
+.ai-work-opinion {
+  padding: 44px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ai-work-opinion .small-label {
+  color: var(--lime);
+}
+
+.ai-work-opinion p {
+  max-width: 760px;
+  margin-bottom: 28px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d7e2d9;
+}
+
+.ai-work-opinion .ai-work-opinion-main {
+  max-width: 900px;
+  margin: 14px 0 18px;
+  font-size: clamp(26px, 3.4vw, 46px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--paper);
+}
+
+.ai-work-sources {
+  margin-top: 24px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.ai-work-sources a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .ai-work-stats {
+    grid-template-columns: 1fr;
+  }
+  .ai-work-jobs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .ai-work-jobs {
+    grid-template-columns: 1fr;
+  }
+  .ai-work-opinion {
+    padding: 28px 22px;
+  }
+}
+
 /* ---------- Plan za 2027. ---------- */
 .plan {
   background: #e9efdf;
@@ -4911,11 +5040,6 @@ html:has(.project-dialog[open]) {
   .dialog-actions .button {
     width: 100%;
   }
-}
-
-/* Link u osnovnim podacima projekta (npr. sajt studrun.rs). */
-.project-facts a {
-  text-decoration: underline;
 }
 
 /* =========================================================
@@ -6469,18 +6593,8 @@ html:has(.project-dialog[open]) {
 
 /* Jedan red arhive: levo period projekta, desno opis poziva */
 .calls-archive-item {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 6px 32px;
   padding: 20px 0;
   border-top: 1px solid var(--line);
-}
-
-.calls-archive-date {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--muted);
 }
 
 /* Gornji red: naziv projekta levo, oznaka "Zatvoreno" desno */
@@ -6575,9 +6689,6 @@ html:has(.project-dialog[open]) {
   .calls-archive-summary {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .calls-archive-item {
-    grid-template-columns: 1fr;
   }
   .publication-pin-bar,
   .publication-active-bar {

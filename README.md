@@ -60,14 +60,14 @@ U sekciji `#projekti` u `index.html` je vremenska linija „Projekti kroz godine
 | --- | --- | --- | --- |
 | Most jednakih prava | mart – jun 2025. | ne navodi se | `projekti/most-jednakih-prava.html` |
 | Sport i inovacije | jul – avgust 2025. | ne navodi se | nema (namerno samo kratka kartica) |
-| StudRun 2025 | jul – novembar 2025. | Ministarstvo turizma i omladine | `projekti/studrun.html` |
+| StudRun 2025 | jul – novembar 2025. | Ministarstvo turizma i omladine | nema (vodi na studrun.rs) |
 | Zelena agenda za mlade | tokom 2025. | nije dostavljena | nema (kratka kartica) |
 | Izaberi zdravlje – mladi bez stresa | tokom 2025. | nije dostavljena | nema (kratka kartica) |
 | Kultura podrške | decembar 2025 – jul 2026. | Ministarstvo za brigu o porodici i demografiju | `projekti/kultura-podrske.html` |
 | Porodica kao izbor budućnosti | 1. jul – 31. avgust 2026. | Ministarstvo za brigu o porodici i demografiju | `projekti/porodica-kao-izbor-buducnosti.html` |
-| StudRun 2026 | jul – oktobar 2026. | Ministarstvo turizma i omladine | `projekti/studrun.html#studrun-2026` |
+| StudRun 2026 | jul – oktobar 2026. | Ministarstvo turizma i omladine | nema (vodi na studrun.rs) |
 
-StudRun 2025 i 2026 dele jednu stranicu; deo za 2026. ima `id="studrun-2026"`. Kada stigne izveštaj za 2026, u prozor `dialog-studrun-2026` dodaj rezultate.
+StudRun namerno nema svoju stranicu: iz oba prozora link vodi na sajt trke, studrun.rs.
 
 **Ko je podržao projekat ne piše na karticama.** Vidi se tek kad se klikne: u prozoru (`dialog-support`) i na stranici projekta (`project-support` i „Podrška“ u osnovnim podacima). Za Most jednakih prava i Sport i inovacije podrška se namerno ne navodi nigde.
 
@@ -80,8 +80,8 @@ Kako radi:
 
 Novi realizovan projekat dodaješ u četiri koraka:
 
-1. Kopiraj stranicu iz `projekti/` (na primer `studrun.html`), promeni ime fajla, `<title>`, `description`, canonical i `og:` adrese i tekst. Red `<meta name="robots" content="noindex, follow">` ostavi kako jeste.
-2. U `index.html` kopiraj jedan `<li class="history-item">` i promeni datum, naziv, opis, link i `data-dialog`.
+1. Kopiraj stranicu iz `projekti/` (na primer `kultura-podrske.html`), promeni ime fajla, `<title>`, `description`, canonical i `og:` adrese i tekst. Red `<meta name="robots" content="noindex, follow">` ostavi kako jeste.
+2. U `index.html` kopiraj jedan `<li class="history-item">` i promeni naziv, opis, link i `data-dialog`. Period ne ide na karticu, nego samo u prozor i na stranicu projekta.
 3. Na dnu `index.html` kopiraj jedan `<dialog class="project-dialog">`, daj mu isti `id` kao u `data-dialog` i upiši podršku i rezultate.
 4. **Ne** dodaj stranicu u `sitemap.xml` (u pretrazi je samo početna, vidi „Google i SEO“).
 
@@ -95,9 +95,9 @@ Sve pokreće jedna CSS promenljiva `--progress` (od 0 do 1) koju računa `update
 
 ## Kratke kartice
 
-**Sport i inovacije** namerno ima samo kratku karticu (datum, naziv, jedna rečenica): bez prozora, bez stranice i bez podrške. Tako je Veljko tražio, pa se to ne dopunjuje.
+**Sport i inovacije** namerno ima samo kratku karticu (naziv i jedna rečenica): bez prozora, bez stranice i bez podrške. Tako je Veljko tražio, pa se to ne dopunjuje.
 
-Zelena agenda za mlade i Izaberi zdravlje su realizovani tokom 2025, ali za njih još nemamo mesece, podršku ni izveštaj. Zato imaju kratku karticu (`history-card-short`): datum „Tokom 2025.“, naziv i jednu rečenicu, bez prozora i bez stranice. Kada stignu podaci, kartica dobija link sa `data-dialog`, „Pogledaj projekat“, prozor i stranicu u `projekti/` (koraci iznad), a klasa `history-card-short` se briše.
+Zelena agenda za mlade i Izaberi zdravlje su realizovani tokom 2025, ali za njih još nemamo mesece, podršku ni izveštaj. Zato imaju kratku karticu (`history-card-short`): naziv i jednu rečenicu, bez prozora i bez stranice. Kada stignu podaci, kartica dobija link sa `data-dialog`, „Pogledaj projekat“, prozor i stranicu u `projekti/` (koraci iznad), a klasa `history-card-short` se briše.
 
 Svi projekti su sada na vremenskoj liniji; ranija lista kartica iz `data/projects.js` je uklonjena. Nema izmišljenih rezultata ili projekata.
 
@@ -151,7 +151,7 @@ U tekstovima stoje samo proverljive tvrdnje: svaka brojka ima izvor na dnu tekst
 
 ## Stranice realizovanih projekata
 
-Detaljan opis projekta ide u folder `projekti/`. Stranica koristi iste stilove kao blog. Stranice su povezane linkom „Sledeći projekat“ na dnu: Most jednakih prava → StudRun → Kultura podrške → Porodica kao izbor budućnosti → Pitaj pametno (`projekti/pitaj-pametno.html`).
+Detaljan opis projekta ide u folder `projekti/`. Stranica koristi iste stilove kao blog. Stranice su povezane linkom „Sledeći projekat“ na dnu: Most jednakih prava → Kultura podrške → Porodica kao izbor budućnosti → Pitaj pametno (`projekti/pitaj-pametno.html`).
 
 Tekst za „Porodica kao izbor budućnosti“ je **okvirni**: napisan je prema nazivu projekta (ciljevi i teme, bez rezultata). Kada stigne izveštaj, proveri ga i dopuni rezultatima, i na stranici i u prozoru `dialog-porodica`.
 
